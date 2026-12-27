@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v1.1.0 HTML版</title>
+<title>晓寒进销存平台 v1.4.0 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f3f5f4}
 #app{display:flex;min-height:100vh}nav{width:118px;background:#06351f;color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -19,14 +19,14 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#fff;padding:18px;border-radius:6px}.metric b{font-size:26px;color:#159947}
 @media(max-width:700px){nav{width:76px}.sub{left:100%}.btns,.form,.metrics{grid-template-columns:repeat(2,1fr)}}</style></head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v1.1.0</b><span>账套：默认公司</span><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v1.4.0</b><span>账套：默认公司</span><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
 const GROUPS={
-"采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购明细表","采购汇总表","采购付款一览表","采购排行表"]]],
+"采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"]]],
 "销售":[["销售单据",["销售订单","销售出库单","销售退货单"]],["销售列表",["销售订单列表","销售出库单列表","销售退货单列表"]],["销售报表",["销售订单跟踪表","销售明细表","销售汇总表","销售收款一览表","销售利润表","销售排行表"]],["电商订单",["电商订单列表","电商售后单列表","电商基础资料"]]],
-"库存":[["库存单据",["库存盘点单","调拨单","报损单","报溢单"]],["库存查询",["库存查询","库存盘点列表","调拨单列表"]],["库存报表",["库存报表","出入库明细表","库存预警表"]]],
-"资金":[["资金单据",["收款单","付款单","费用单"]],["资金列表",["收款单列表","付款单列表","费用单列表"]],["资金报表",["资金账户","资金报表","应收应付表"]]],
-"资料":[["基础资料",["商品资料","客户资料","供应商资料","仓库资料","员工资料","计量单位"]]],
+"库存":[["库存单据",["调拨单","盘点单","其他入库单","其他出库单","BOM表","组装单","拆卸单"]],["库存列表",["调拨单列表","盘点单列表","其他入库单列表","其他出库单列表","BOM表列表","组装单列表","拆卸单列表"]],["库存报表",["商品库存余额表","纵向库存余额表","商品收发明细表","商品收发汇总表"]],["存货核算",["成本调整单","成本调整单列表","重算成本","成本计算表","入库成本调整","结存成本异常查询"]]],
+"资金":[["资金单据",["收款单","付款单","核销单","其他收入单","其他支出单","转账单"]],["资金列表",["收款单列表","付款单列表","核销单列表","其他收入单列表","其他支出单列表","转账单列表"]],["资金报表",["往来单位欠款表","往来单位一览表","客户对账单","供应商对账单","应收账款明细表","应付账款明细表","其他收支明细表","现金银行报表","利润表","采购销售费用表"]]],
+"资料":[["基础资料",["商品","仓库","客户","供应商","职员","账户管理","辅助资料","计量单位","辅助属性","客户商品资料"]],["价格设置",["商品价格资料","价格查询","价格取数规则"]],["期初录入",["商品期初库存","客户期初余额","供应商期初余额"]]],
 "设置":[["系统设置",["系统参数","权限设置","打印模板","编码规则设置","高级打印模板","操作日志","备份与恢复","结账/反结账","回收站","重新初始化","快捷键","帮助","开发者文档"]]]};
 const MENUS={"首页":[]};for(let k in GROUPS)MENUS[k]=GROUPS[k].flatMap(g=>g[1]);
 let cur="首页",sub="",tabs=["首页"],subMenu="";
@@ -43,12 +43,12 @@ function openTab(t){for(let k in MENUS)if(k==t||MENUS[k].includes(t)){cur=k;sub=
 function contact(e){if(e.detail>=3)go("设置","开发者文档");else{navigator.clipboard&&navigator.clipboard.writeText("710013903");alert("作者QQ 710013903 已复制，三击打开开发者文档")}}
 function render(){let v=document.getElementById("view");
 if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].reduce((a,r)=>a+ +r.amt,0),buy=[...rows("采购入库"),...rows("采购入库单")].reduce((a,r)=>a+ +r.amt,0);
-v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${rows("商品资料").length}</b></div><div class="metric">客户数量<br><b>${rows("客户资料").length}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','库存查询')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
+v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${(rows("商品").length+rows("商品资料").length)}</b></div><div class="metric">客户数量<br><b>${(rows("客户").length+rows("客户资料").length)}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','库存查询')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
 if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除，数据保存在本机。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.1.0 修复子菜单按钮点击无反应，悬停/点击浮层真实跳转。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 修复子菜单按钮点击无反应，悬停/点击浮层真实跳转。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};save();render()}">清空数据</button></div></div>`;return}
-if(sub=="库存查询"||sub=="库存报表"){let stock={};[...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
+if(sub=="库存查询"||sub=="库存报表"||sub=="商品库存余额表"){let stock={};[...rows("商品期初库存"),...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
 
 if(sub=="系统参数"||sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统参数</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"><input id="tax" placeholder="税率%" value="${db.tax||13}"></div><div class="btns"><button onclick="db.company=co.value;db.tax=tax.value;save();logOp('保存系统参数');alert('已保存')">保存参数</button></div></div>`;return}
@@ -60,6 +60,87 @@ if(sub=="备份与恢复"){v.innerHTML=`<div class="card"><h2>备份与恢复</h
 if(sub=="结账/反结账"){v.innerHTML=`<div class="card"><h2>结账/反结账</h2><p>当前状态：${db.closed?'已结账':'未结账'}</p><div class="btns"><button onclick="db.closed=true;save();logOp('结账');render()">结账</button><button class="alt" onclick="db.closed=false;save();logOp('反结账');render()">反结账</button></div></div>`;return}
 if(sub=="回收站"){v.innerHTML=`<div class="card"><h2>回收站</h2><table><tr><th>来源</th><th>名称</th><th>操作</th></tr>${rows("_trash").map((r,i)=>`<tr><td>${r.from}</td><td>${r.name}</td><td><button onclick="restoreRow(${i})">恢复</button> <button onclick="rows('_trash').splice(${i},1);save();render()">彻底删除</button></td></tr>`).join("")||'<tr><td colspan="3">回收站为空</td></tr>'}</table></div>`;return}
 if(sub=="重新初始化"){v.innerHTML=`<div class="card"><h2>重新初始化</h2><p>清空全部单据与资料，恢复初始状态。</p><div class="btns"><button style="background:#c0392b" onclick="if(confirm('确定重新初始化？全部数据清空')){db={};save();go('首页','')}">重新初始化</button></div></div>`;return}
+
+if(sub=="价格查询"){let q=(db._pq||"");let list=[...rows("商品价格资料"),...rows("商品")].filter(r=>!q||r.name.includes(q));
+v.innerHTML=`<div class="card"><h2>价格查询</h2><div class="form"><input id="pq" placeholder="商品名称关键字" value="${q}"></div><div class="btns"><button onclick="db._pq=document.getElementById('pq').value;save();render()">查询价格</button><button class="alt" onclick="go('资料','商品价格资料')">维护商品价格资料</button></div><table><tr><th>商品</th><th>价格</th><th>来源</th></tr>${list.map(r=>`<tr><td>${r.name}</td><td>¥${money(r.amt)}</td><td>价格资料</td></tr>`).join("")||'<tr><td colspan="3">暂无价格，先到商品价格资料新增</td></tr>'}</table></div>`;return}
+if(sub=="价格取数规则"){v.innerHTML=`<div class="card"><h2>价格取数规则</h2><div class="form"><input id="pr" placeholder="取数顺序" value="${db.priceRule||'客户商品资料价 > 商品价格资料价 > 商品资料价'}"></div><div class="btns"><button onclick="db.priceRule=document.getElementById('pr').value;save();logOp('保存价格取数规则');alert('已保存')">保存规则</button></div><p>销售开单取价按此顺序，客户专属价优先。</p></div>`;return}
+if(sub=="客户期初余额"||sub=="供应商期初余额"){
+function sumK(ks){return ks.flatMap(k=>rows(k)).reduce((a,r)=>a+ +r.amt,0)}
+function aggPartner(){let m={};let get=n=>m[n]||(m[n]={name:n,recvOpen:0,payOpen:0,sale:0,buy:0,receipt:0,payment:0,writeoff:0});
+rows("客户期初余额").forEach(r=>get(r.name).recvOpen+=+r.amt);rows("供应商期初余额").forEach(r=>get(r.name).payOpen+=+r.amt);
+[...rows("销售出库单"),...rows("销售出库")].forEach(r=>get(r.partner||r.name).sale+=+r.amt);
+[...rows("采购入库单"),...rows("采购入库")].forEach(r=>get(r.partner||r.name).buy+=+r.amt);rows("采购退货单").forEach(r=>get(r.partner||r.name).buy-=+r.amt);
+rows("收款单").forEach(r=>get(r.partner||r.name).receipt+=+r.amt);rows("付款单").forEach(r=>get(r.partner||r.name).payment+=+r.amt);rows("核销单").forEach(r=>get(r.partner||r.name).writeoff+=+r.amt);
+Object.values(m).forEach(x=>{x.recv=x.recvOpen+x.sale-x.receipt-x.writeoff;x.pay=x.payOpen+x.buy-x.payment});return Object.values(m)}
+function stockMap(){let m={};let get=n=>m[n]||(m[n]={name:n,open:0,inQty:0,outQty:0,inAmt:0,outAmt:0,adj:0});
+let add=(ks,dir)=>ks.flatMap(k=>rows(k)).forEach(r=>{let x=get(r.name);if(dir>0){x.inQty+=+r.qty;x.inAmt+=+r.amt}else{x.outQty+=+r.qty;x.outAmt+=+r.amt}});
+rows("商品期初库存").forEach(r=>{let x=get(r.name);x.open+=+r.qty;x.inAmt+=+r.amt});
+add(["采购入库单","采购入库","其他入库单","组装单","拆卸单"],1);add(["销售出库单","销售出库","其他出库单","盘点单","采购退货单"],-1);
+rows("成本调整单").forEach(r=>get(r.name).adj+=+r.amt);rows("入库成本调整").forEach(r=>get(r.name).adj+=+r.amt);
+Object.values(m).forEach(x=>{x.qty=x.open+x.inQty-x.outQty;x.cost=x.qty?Math.max(0,(x.inAmt+x.adj-x.outAmt))/Math.max(1,x.open+x.inQty):0;x.amt=x.qty*x.cost});return Object.values(m)}
+const PUR_REPORTS=["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"];
+if(PUR_REPORTS.includes(sub)){let ord=rows("采购订单"),inn=[...rows("采购入库单"),...rows("采购入库")],ret=rows("采购退货单"),pay=rows("付款单");let body="";
+if(sub=="采购订单跟踪表")body=`<table><tr><th>日期</th><th>商品</th><th>供应商</th><th>订单数量</th><th>已入库</th><th>未入库</th><th>订单金额</th><th>状态</th></tr>${ord.map(r=>{let done=inn.filter(x=>x.name==r.name).reduce((a,x)=>a+ +x.qty,0);return `<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${done}</td><td>${Math.max(0,r.qty-done)}</td><td>¥${money(r.amt)}</td><td>${done>=r.qty?"已入库":done>0?"部分入库":"未入库"}</td></tr>`}).join("")||'<tr><td colspan="8">暂无采购订单，先到采购订单新增</td></tr>'}</table>`;
+else if(sub=="采购明细表")body=`<table><tr><th>单据</th><th>日期</th><th>商品</th><th>供应商</th><th>数量</th><th>金额</th></tr>${[["采购订单",ord],["采购入库单",inn],["采购退货单",ret]].flatMap(([k,rs])=>rs.map(r=>[k,r])).map(([k,r])=>`<tr><td>${k}</td><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>¥${money(r.amt)}</td></tr>`).join("")||'<tr><td colspan="6">暂无采购单据</td></tr>'}</table>`;
+else if(sub=="采购汇总表"){let m={};inn.forEach(r=>{let x=m[r.name]||(m[r.name]={name:r.name,qty:0,amt:0});x.qty+=+r.qty;x.amt+=+r.amt});ret.forEach(r=>{let x=m[r.name]||(m[r.name]={name:r.name,qty:0,amt:0});x.qty-=+r.qty;x.amt-=+r.amt});body=`<table><tr><th>商品</th><th>净入库数量</th><th>净采购金额</th></tr>${Object.values(m).map(x=>`<tr><td>${x.name}</td><td>${x.qty}</td><td>¥${money(x.amt)}</td></tr>`).join("")||'<tr><td colspan="3">暂无采购入库</td></tr>'}</table><p>净采购合计：¥${money(Object.values(m).reduce((a,x)=>a+x.amt,0))}（入库−退货）</p>`}
+else{let ps=aggPartner().filter(x=>x.payOpen||x.buy||x.payment);body=`<table><tr><th>供应商</th><th>期初应付</th><th>采购净额(入库−退货)</th><th>已付款</th><th>未付余额</th></tr>${ps.map(x=>`<tr><td>${x.name}</td><td>¥${money(x.payOpen)}</td><td>¥${money(x.buy)}</td><td>¥${money(x.payment)}</td><td>¥${money(x.pay)}</td></tr>`).join("")||'<tr><td colspan="5">暂无应付，先做采购入库</td></tr>'}</table>`}
+v.innerHTML=`<div class="card"><h2>${sub}</h2>${body}<div class="btns"><button onclick="render()">刷新报表 (F3)</button><button class="alt" onclick="window.print()">打印</button></div></div>`;return}
+const FUND_REPORTS=["往来单位欠款表","往来单位一览表","客户对账单","供应商对账单","应收账款明细表","应付账款明细表","其他收支明细表","现金银行报表","利润表","采购销售费用表"];
+if(FUND_REPORTS.includes(sub)){let ps=aggPartner(),sale=sumK(["销售出库单","销售出库"]),buy=sumK(["采购入库单","采购入库"]),oi=sumK(["其他收入单"]),oe=sumK(["其他支出单","费用单"]),rc=sumK(["收款单"]),py=sumK(["付款单"]),tr=sumK(["转账单"]);
+let body="";
+if(sub=="往来单位欠款表"||sub=="往来单位一览表")body=`<table><tr><th>往来单位</th><th>应收余额</th><th>应付余额</th><th>净欠款(应收-应付)</th></tr>${ps.map(x=>`<tr><td>${x.name}</td><td>¥${money(x.recv)}</td><td>¥${money(x.pay)}</td><td>¥${money(x.recv-x.pay)}</td></tr>`).join("")||'<tr><td colspan="4">暂无往来，先开销售/采购单或录期初余额</td></tr>'}</table>`;
+else if(sub=="客户对账单")body=`<table><tr><th>客户</th><th>期初应收</th><th>销售出库</th><th>已收款</th><th>核销</th><th>应收余额</th></tr>${ps.filter(x=>x.recvOpen||x.sale||x.receipt).map(x=>`<tr><td>${x.name}</td><td>¥${money(x.recvOpen)}</td><td>¥${money(x.sale)}</td><td>¥${money(x.receipt)}</td><td>¥${money(x.writeoff)}</td><td>¥${money(x.recv)}</td></tr>`).join("")}</table>`;
+else if(sub=="供应商对账单")body=`<table><tr><th>供应商</th><th>期初应付</th><th>采购入库</th><th>已付款</th><th>应付余额</th></tr>${ps.filter(x=>x.payOpen||x.buy||x.payment).map(x=>`<tr><td>${x.name}</td><td>¥${money(x.payOpen)}</td><td>¥${money(x.buy)}</td><td>¥${money(x.payment)}</td><td>¥${money(x.pay)}</td></tr>`).join("")}</table>`;
+else if(sub=="应收账款明细表")body=`<table><tr><th>客户</th><th>期初</th><th>本期销售</th><th>本期收款/核销</th><th>期末应收</th></tr>${ps.map(x=>`<tr><td>${x.name}</td><td>¥${money(x.recvOpen)}</td><td>¥${money(x.sale)}</td><td>¥${money(x.receipt+x.writeoff)}</td><td>¥${money(x.recv)}</td></tr>`).join("")}</table>`;
+else if(sub=="应付账款明细表")body=`<table><tr><th>供应商</th><th>期初</th><th>本期采购</th><th>本期付款</th><th>期末应付</th></tr>${ps.map(x=>`<tr><td>${x.name}</td><td>¥${money(x.payOpen)}</td><td>¥${money(x.buy)}</td><td>¥${money(x.payment)}</td><td>¥${money(x.pay)}</td></tr>`).join("")}</table>`;
+else if(sub=="其他收支明细表")body=`<table><tr><th>类型</th><th>日期</th><th>名称</th><th>往来单位</th><th>金额</th></tr>${[...rows("其他收入单").map(r=>["其他收入",r]),...rows("其他支出单").map(r=>["其他支出",r]),...rows("费用单").map(r=>["其他支出",r])].map(([t,r])=>`<tr><td>${t}</td><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>¥${money(r.amt)}</td></tr>`).join("")}</table><p>其他收入 ¥${money(oi)} − 其他支出 ¥${money(oe)} = 净额 ¥${money(oi-oe)}</p>`;
+else if(sub=="现金银行报表")body=`<table><tr><th>项目</th><th>金额</th></tr>${[["收款单",rc],["其他收入单",oi],["付款单",-py],["其他支出单",-oe],["转账单(账户间,净额0)",tr],["现金银行净流入",rc+oi-py-oe]].map(r=>`<tr><td>${r[0]}</td><td>¥${money(r[1])}</td></tr>`).join("")}</table>`;
+else if(sub=="利润表")body=`<table><tr><th>项目</th><th>金额</th></tr>${[["销售收入",sale],["采购成本(入库)",-buy],["其他收入",oi],["其他支出/费用",-oe],["利润",sale-buy+oi-oe]].map(r=>`<tr><td>${r[0]}</td><td>¥${money(r[1])}</td></tr>`).join("")}</table>`;
+else body=`<table><tr><th>项目</th><th>金额</th></tr>${[["采购入库",buy],["销售出库",sale],["其他支出/费用",oe],["毛利(销售-采购)",sale-buy]].map(r=>`<tr><td>${r[0]}</td><td>¥${money(r[1])}</td></tr>`).join("")}</table>`;
+v.innerHTML=`<div class="card"><h2>${sub}</h2>${body}<div class="btns"><button onclick="render()">刷新报表 (F3)</button><button class="alt" onclick="window.print()">打印</button></div></div>`;return}
+const STOCK_REPORTS=["商品库存余额表","纵向库存余额表","商品收发明细表","商品收发汇总表","成本计算表","结存成本异常查询","重算成本"];
+if(STOCK_REPORTS.includes(sub)){let ss=stockMap();
+let body=sub=="商品收发明细表"?`<table><tr><th>单据</th><th>日期</th><th>商品</th><th>数量</th><th>金额</th></tr>${["采购入库单","其他入库单","组装单","销售出库单","其他出库单","盘点单","拆卸单"].flatMap(k=>rows(k).map(r=>[k,r])).map(([k,r])=>`<tr><td>${k}</td><td>${r.date}</td><td>${r.name}</td><td>${r.qty}</td><td>¥${money(r.amt)}</td></tr>`).join("")}</table>`
+:`<table><tr><th>商品</th><th>期初</th><th>入库</th><th>出库</th><th>结存数量</th><th>单位成本</th><th>结存金额</th>${sub=="结存成本异常查询"?"<th>异常</th>":""}</tr>${ss.map(x=>`<tr><td>${x.name}</td><td>${x.open}</td><td>${x.inQty}</td><td>${x.outQty}</td><td>${x.qty}</td><td>¥${money(x.cost)}</td><td>¥${money(x.amt)}</td>${sub=="结存成本异常查询"?`<td>${x.qty<0?"负库存":x.qty>0&&x.cost==0?"有量无成本":"正常"}</td>`:""}</tr>`).join("")||'<tr><td colspan="8">暂无库存数据</td></tr>'}</table>`;
+v.innerHTML=`<div class="card"><h2>${sub}</h2>${sub=="重算成本"?'<p>已按期初+入库金额+成本调整重算移动平均成本。</p>':''}${body}<div class="btns"><button onclick="render()">刷新/重算 (F3)</button><button class="alt" onclick="window.print()">打印</button></div></div>`;return}
+if(sub.endsWith("列表")&&["资金","库存","采购","销售"].includes(cur)){let src=sub.replace(/列表$/,"");let list=rows(src);
+v.innerHTML=`<div class="card"><h2>${sub}</h2><div class="btns"><button onclick="go('${cur}','${src}')">新增${src}</button><button class="alt" onclick="exportCsv('${src}')">导出CSV</button></div><table><tr><th>日期</th><th>名称/商品</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>¥${money(r.amt)}</td><td><button onclick="editRow('${src}',${i})">编辑</button> <button onclick="delRow('${src}',${i})">删除</button></td></tr>`).join("")||'<tr><td colspan="6">暂无单据，点新增</td></tr>'}</table><p>合计：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`;return}
+let k=sub,list=rows(k);
+v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="${sub.startsWith('客户')?'客户名称':'供应商名称'}"><input id="f_partner" placeholder="备注"><input id="f_qty" type="hidden" value="0"><input id="f_amt" type="number" placeholder="期初余额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button></div><table><tr><th>日期</th><th>名称</th><th>备注</th><th>期初余额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>¥${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>期初余额合计：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`;return}
+
+function sumK(ks){return ks.flatMap(k=>rows(k)).reduce((a,r)=>a+ +r.amt,0)}
+function aggPartner(){let m={};let get=n=>m[n]||(m[n]={name:n,recvOpen:0,payOpen:0,sale:0,buy:0,receipt:0,payment:0,writeoff:0});
+rows("客户期初余额").forEach(r=>get(r.name).recvOpen+=+r.amt);rows("供应商期初余额").forEach(r=>get(r.name).payOpen+=+r.amt);
+[...rows("销售出库单"),...rows("销售出库")].forEach(r=>get(r.partner||r.name).sale+=+r.amt);
+[...rows("采购入库单"),...rows("采购入库")].forEach(r=>get(r.partner||r.name).buy+=+r.amt);rows("采购退货单").forEach(r=>get(r.partner||r.name).buy-=+r.amt);
+rows("收款单").forEach(r=>get(r.partner||r.name).receipt+=+r.amt);rows("付款单").forEach(r=>get(r.partner||r.name).payment+=+r.amt);rows("核销单").forEach(r=>get(r.partner||r.name).writeoff+=+r.amt);
+Object.values(m).forEach(x=>{x.recv=x.recvOpen+x.sale-x.receipt-x.writeoff;x.pay=x.payOpen+x.buy-x.payment});return Object.values(m)}
+function stockMap(){let m={};let get=n=>m[n]||(m[n]={name:n,open:0,inQty:0,outQty:0,inAmt:0,outAmt:0,adj:0});
+let add=(ks,dir)=>ks.flatMap(k=>rows(k)).forEach(r=>{let x=get(r.name);if(dir>0){x.inQty+=+r.qty;x.inAmt+=+r.amt}else{x.outQty+=+r.qty;x.outAmt+=+r.amt}});
+rows("商品期初库存").forEach(r=>{let x=get(r.name);x.open+=+r.qty;x.inAmt+=+r.amt});
+add(["采购入库单","采购入库","其他入库单","组装单","拆卸单"],1);add(["销售出库单","销售出库","其他出库单","盘点单","采购退货单"],-1);
+rows("成本调整单").forEach(r=>get(r.name).adj+=+r.amt);rows("入库成本调整").forEach(r=>get(r.name).adj+=+r.amt);
+Object.values(m).forEach(x=>{x.qty=x.open+x.inQty-x.outQty;x.cost=x.qty?Math.max(0,(x.inAmt+x.adj-x.outAmt))/Math.max(1,x.open+x.inQty):0;x.amt=x.qty*x.cost});return Object.values(m)}
+const FUND_REPORTS=["往来单位欠款表","往来单位一览表","客户对账单","供应商对账单","应收账款明细表","应付账款明细表","其他收支明细表","现金银行报表","利润表","采购销售费用表"];
+if(FUND_REPORTS.includes(sub)){let ps=aggPartner(),sale=sumK(["销售出库单","销售出库"]),buy=sumK(["采购入库单","采购入库"]),oi=sumK(["其他收入单"]),oe=sumK(["其他支出单","费用单"]),rc=sumK(["收款单"]),py=sumK(["付款单"]),tr=sumK(["转账单"]);
+let body="";
+if(sub=="往来单位欠款表"||sub=="往来单位一览表")body=`<table><tr><th>往来单位</th><th>应收余额</th><th>应付余额</th><th>净欠款(应收-应付)</th></tr>${ps.map(x=>`<tr><td>${x.name}</td><td>¥${money(x.recv)}</td><td>¥${money(x.pay)}</td><td>¥${money(x.recv-x.pay)}</td></tr>`).join("")||'<tr><td colspan="4">暂无往来，先开销售/采购单或录期初余额</td></tr>'}</table>`;
+else if(sub=="客户对账单")body=`<table><tr><th>客户</th><th>期初应收</th><th>销售出库</th><th>已收款</th><th>核销</th><th>应收余额</th></tr>${ps.filter(x=>x.recvOpen||x.sale||x.receipt).map(x=>`<tr><td>${x.name}</td><td>¥${money(x.recvOpen)}</td><td>¥${money(x.sale)}</td><td>¥${money(x.receipt)}</td><td>¥${money(x.writeoff)}</td><td>¥${money(x.recv)}</td></tr>`).join("")}</table>`;
+else if(sub=="供应商对账单")body=`<table><tr><th>供应商</th><th>期初应付</th><th>采购入库</th><th>已付款</th><th>应付余额</th></tr>${ps.filter(x=>x.payOpen||x.buy||x.payment).map(x=>`<tr><td>${x.name}</td><td>¥${money(x.payOpen)}</td><td>¥${money(x.buy)}</td><td>¥${money(x.payment)}</td><td>¥${money(x.pay)}</td></tr>`).join("")}</table>`;
+else if(sub=="应收账款明细表")body=`<table><tr><th>客户</th><th>期初</th><th>本期销售</th><th>本期收款/核销</th><th>期末应收</th></tr>${ps.map(x=>`<tr><td>${x.name}</td><td>¥${money(x.recvOpen)}</td><td>¥${money(x.sale)}</td><td>¥${money(x.receipt+x.writeoff)}</td><td>¥${money(x.recv)}</td></tr>`).join("")}</table>`;
+else if(sub=="应付账款明细表")body=`<table><tr><th>供应商</th><th>期初</th><th>本期采购</th><th>本期付款</th><th>期末应付</th></tr>${ps.map(x=>`<tr><td>${x.name}</td><td>¥${money(x.payOpen)}</td><td>¥${money(x.buy)}</td><td>¥${money(x.payment)}</td><td>¥${money(x.pay)}</td></tr>`).join("")}</table>`;
+else if(sub=="其他收支明细表")body=`<table><tr><th>类型</th><th>日期</th><th>名称</th><th>往来单位</th><th>金额</th></tr>${[...rows("其他收入单").map(r=>["其他收入",r]),...rows("其他支出单").map(r=>["其他支出",r]),...rows("费用单").map(r=>["其他支出",r])].map(([t,r])=>`<tr><td>${t}</td><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>¥${money(r.amt)}</td></tr>`).join("")}</table><p>其他收入 ¥${money(oi)} − 其他支出 ¥${money(oe)} = 净额 ¥${money(oi-oe)}</p>`;
+else if(sub=="现金银行报表")body=`<table><tr><th>项目</th><th>金额</th></tr>${[["收款单",rc],["其他收入单",oi],["付款单",-py],["其他支出单",-oe],["转账单(账户间,净额0)",tr],["现金银行净流入",rc+oi-py-oe]].map(r=>`<tr><td>${r[0]}</td><td>¥${money(r[1])}</td></tr>`).join("")}</table>`;
+else if(sub=="利润表")body=`<table><tr><th>项目</th><th>金额</th></tr>${[["销售收入",sale],["采购成本(入库)",-buy],["其他收入",oi],["其他支出/费用",-oe],["利润",sale-buy+oi-oe]].map(r=>`<tr><td>${r[0]}</td><td>¥${money(r[1])}</td></tr>`).join("")}</table>`;
+else body=`<table><tr><th>项目</th><th>金额</th></tr>${[["采购入库",buy],["销售出库",sale],["其他支出/费用",oe],["毛利(销售-采购)",sale-buy]].map(r=>`<tr><td>${r[0]}</td><td>¥${money(r[1])}</td></tr>`).join("")}</table>`;
+v.innerHTML=`<div class="card"><h2>${sub}</h2>${body}<div class="btns"><button onclick="render()">刷新报表 (F3)</button><button class="alt" onclick="window.print()">打印</button></div></div>`;return}
+const STOCK_REPORTS=["商品库存余额表","纵向库存余额表","商品收发明细表","商品收发汇总表","成本计算表","结存成本异常查询","重算成本"];
+if(STOCK_REPORTS.includes(sub)){let ss=stockMap();
+let body=sub=="商品收发明细表"?`<table><tr><th>单据</th><th>日期</th><th>商品</th><th>数量</th><th>金额</th></tr>${["采购入库单","其他入库单","组装单","销售出库单","其他出库单","盘点单","拆卸单"].flatMap(k=>rows(k).map(r=>[k,r])).map(([k,r])=>`<tr><td>${k}</td><td>${r.date}</td><td>${r.name}</td><td>${r.qty}</td><td>¥${money(r.amt)}</td></tr>`).join("")}</table>`
+:`<table><tr><th>商品</th><th>期初</th><th>入库</th><th>出库</th><th>结存数量</th><th>单位成本</th><th>结存金额</th>${sub=="结存成本异常查询"?"<th>异常</th>":""}</tr>${ss.map(x=>`<tr><td>${x.name}</td><td>${x.open}</td><td>${x.inQty}</td><td>${x.outQty}</td><td>${x.qty}</td><td>¥${money(x.cost)}</td><td>¥${money(x.amt)}</td>${sub=="结存成本异常查询"?`<td>${x.qty<0?"负库存":x.qty>0&&x.cost==0?"有量无成本":"正常"}</td>`:""}</tr>`).join("")||'<tr><td colspan="8">暂无库存数据</td></tr>'}</table>`;
+v.innerHTML=`<div class="card"><h2>${sub}</h2>${sub=="重算成本"?'<p>已按期初+入库金额+成本调整重算移动平均成本。</p>':''}${body}<div class="btns"><button onclick="render()">刷新/重算 (F3)</button><button class="alt" onclick="window.print()">打印</button></div></div>`;return}
+if(sub.endsWith("列表")&&["资金","库存","采购","销售"].includes(cur)){let src=sub.replace(/列表$/,"");let list=rows(src);
+v.innerHTML=`<div class="card"><h2>${sub}</h2><div class="btns"><button onclick="go('${cur}','${src}')">新增${src}</button><button class="alt" onclick="exportCsv('${src}')">导出CSV</button></div><table><tr><th>日期</th><th>名称/商品</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>¥${money(r.amt)}</td><td><button onclick="editRow('${src}',${i})">编辑</button> <button onclick="delRow('${src}',${i})">删除</button></td></tr>`).join("")||'<tr><td colspan="6">暂无单据，点新增</td></tr>'}</table><p>合计：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`;return}
 let k=sub,list=rows(k);
 v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
 function logOp(s){rows("_log").unshift({date:new Date().toLocaleString(),name:s});save()}
@@ -70,8 +151,8 @@ function addRow(k){if(db.closed)return alert("已结账，请先反结账");let 
 function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.1.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v1.1.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.4.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v1.4.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
 document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();let b=document.querySelector(".btns button");b&&b.click()}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
 </script></body></html>
