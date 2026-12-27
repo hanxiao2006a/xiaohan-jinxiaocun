@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v1.0.1 HTML版</title>
+<title>晓寒进销存平台 v1.1.0 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f3f5f4}
 #app{display:flex;min-height:100vh}nav{width:118px;background:#06351f;color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -19,16 +19,22 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#fff;padding:18px;border-radius:6px}.metric b{font-size:26px;color:#159947}
 @media(max-width:700px){nav{width:76px}.sub{left:100%}.btns,.form,.metrics{grid-template-columns:repeat(2,1fr)}}</style></head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v1.0.1</b><span>账套：默认公司</span><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v1.1.0</b><span>账套：默认公司</span><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
-const MENUS={"首页":[],"采购":["采购订单","采购入库","采购退货","采购报表"],"销售":["销售订单","销售出库单","销售退货单","销售订单列表","销售出库单列表","销售退货单列表","销售订单跟踪表","销售明细表","销售汇总表","销售收款一览表","销售利润表","销售排行表","电商订单列表","电商售后单列表","电商基础资料"],"库存":["库存查询","库存盘点","调拨单","库存报表"],"资金":["收款单","付款单","资金账户","资金报表"],"资料":["商品资料","客户资料","供应商资料","仓库资料"],"设置":["系统设置","快捷键","帮助","开发者文档"]};
-const SALES_GROUPS=[["销售单据",["销售订单","销售出库单","销售退货单"]],["销售列表",["销售订单列表","销售出库单列表","销售退货单列表"]],["销售报表",["销售订单跟踪表","销售明细表","销售汇总表","销售收款一览表","销售利润表","销售排行表"]],["电商订单",["电商订单列表","电商售后单列表","电商基础资料"]]];
+const GROUPS={
+"采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购明细表","采购汇总表","采购付款一览表","采购排行表"]]],
+"销售":[["销售单据",["销售订单","销售出库单","销售退货单"]],["销售列表",["销售订单列表","销售出库单列表","销售退货单列表"]],["销售报表",["销售订单跟踪表","销售明细表","销售汇总表","销售收款一览表","销售利润表","销售排行表"]],["电商订单",["电商订单列表","电商售后单列表","电商基础资料"]]],
+"库存":[["库存单据",["库存盘点单","调拨单","报损单","报溢单"]],["库存查询",["库存查询","库存盘点列表","调拨单列表"]],["库存报表",["库存报表","出入库明细表","库存预警表"]]],
+"资金":[["资金单据",["收款单","付款单","费用单"]],["资金列表",["收款单列表","付款单列表","费用单列表"]],["资金报表",["资金账户","资金报表","应收应付表"]]],
+"资料":[["基础资料",["商品资料","客户资料","供应商资料","仓库资料","员工资料","计量单位"]]],
+"设置":[["系统设置",["系统参数","权限设置","打印模板","编码规则设置","高级打印模板","操作日志","备份与恢复","结账/反结账","回收站","重新初始化","快捷键","帮助","开发者文档"]]]};
+const MENUS={"首页":[]};for(let k in GROUPS)MENUS[k]=GROUPS[k].flatMap(g=>g[1]);
 let cur="首页",sub="",tabs=["首页"],subMenu="";
 let db=JSON.parse(localStorage.getItem("jxc-v100")||"{}");
 function save(){localStorage.setItem("jxc-v100",JSON.stringify(db))}
 function rows(k){return db[k]||(db[k]=[])}
 function money(n){return Number(n||0).toFixed(2)}
-function renderNav(){document.getElementById("nav").innerHTML=Object.keys(MENUS).map(k=>`<div class="navitem ${subMenu==k?'open':''}"><button class="${cur==k?'on':''}" data-menu="${k}">${k}</button>${k=="销售"?`<div class="sub cols">${SALES_GROUPS.map(g=>`<div><h4>${g[0]}</h4>${g[1].map(x=>`<button class="${sub==x?'on':''}" data-menu="${k}" data-sub="${x}">${x}</button>`).join("")}</div>`).join("")}</div>`:MENUS[k].length?`<div class="sub">${MENUS[k].map(x=>`<button class="${sub==x?'on':''}" data-menu="${k}" data-sub="${x}">${x}</button>`).join("")}</div>`:""}</div>`).join("");
+function renderNav(){document.getElementById("nav").innerHTML=Object.keys(MENUS).map(k=>`<div class="navitem ${subMenu==k?'open':''}"><button class="${cur==k?'on':''}" data-menu="${k}">${k}</button>${MENUS[k].length?`<div class="sub cols" style="grid-template-columns:repeat(${Math.min(GROUPS[k].length,4)},150px)">${GROUPS[k].map(g=>`<div><h4>${g[0]}</h4>${g[1].map(x=>`<button class="${sub==x?'on':''}" data-menu="${k}" data-sub="${x}">${x}</button>`).join("")}</div>`).join("")}</div>`:""}</div>`).join("");
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();let k=b.dataset.menu,x=b.dataset.sub;if(x){go(k,x)}else if(MENUS[k].length){subMenu=subMenu==k?"":k;renderNav()}else go(k,"")}));
 document.getElementById("tabs").innerHTML=tabs.map(t=>`<span class="tab ${t==(sub||cur)?'on':''}" onclick="openTab('${t}')">${t}</span>`).join("")}
 function showSub(k){subMenu=MENUS[k].length?k:"";renderNav()}
@@ -36,22 +42,36 @@ function go(k,s){cur=k;sub=s;subMenu="";let t=s||k;if(!tabs.includes(t))tabs.pus
 function openTab(t){for(let k in MENUS)if(k==t||MENUS[k].includes(t)){cur=k;sub=k==t?"":t;break}renderNav();render()}
 function contact(e){if(e.detail>=3)go("设置","开发者文档");else{navigator.clipboard&&navigator.clipboard.writeText("710013903");alert("作者QQ 710013903 已复制，三击打开开发者文档")}}
 function render(){let v=document.getElementById("view");
-if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].reduce((a,r)=>a+ +r.amt,0),buy=rows("采购入库").reduce((a,r)=>a+ +r.amt,0);
+if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].reduce((a,r)=>a+ +r.amt,0),buy=[...rows("采购入库"),...rows("采购入库单")].reduce((a,r)=>a+ +r.amt,0);
 v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${rows("商品资料").length}</b></div><div class="metric">客户数量<br><b>${rows("客户资料").length}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','库存查询')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
 if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除，数据保存在本机。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.0.1 修复子菜单按钮点击无反应，悬停/点击浮层真实跳转。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.1.0 修复子菜单按钮点击无反应，悬停/点击浮层真实跳转。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};save();render()}">清空数据</button></div></div>`;return}
-if(sub=="库存查询"||sub=="库存报表"){let stock={};rows("采购入库").forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
+if(sub=="库存查询"||sub=="库存报表"){let stock={};[...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
+
+if(sub=="系统参数"||sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统参数</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"><input id="tax" placeholder="税率%" value="${db.tax||13}"></div><div class="btns"><button onclick="db.company=co.value;db.tax=tax.value;save();logOp('保存系统参数');alert('已保存')">保存参数</button></div></div>`;return}
+if(sub=="权限设置"){let roles=db.roles||(db.roles={管理员:true,销售:true,采购:true,仓库:true,财务:true});v.innerHTML=`<div class="card"><h2>权限设置</h2>${Object.keys(roles).map(r=>`<label style="display:block;padding:10px"><input type="checkbox" style="width:auto" ${roles[r]?'checked':''} onchange="db.roles['${r}']=this.checked;save();logOp('权限 '+ '${r}')"> ${r} 可操作</label>`).join("")}</div>`;return}
+if(sub=="打印模板"||sub=="高级打印模板"){v.innerHTML=`<div class="card"><h2>${sub}</h2><div class="form"><input id="tpl" placeholder="模板名称" value="${db.tpl||'标准单据模板'}"><input id="tpl2" placeholder="页眉文字" value="${db.tpl2||''}"></div><div class="btns"><button onclick="db.tpl=tpl.value;db.tpl2=tpl2.value;save();alert('模板已保存')">保存模板</button><button class="alt" onclick="window.print()">打印预览</button></div></div>`;return}
+if(sub=="编码规则设置"){v.innerHTML=`<div class="card"><h2>编码规则设置</h2><div class="form"><input id="codePre" placeholder="单据前缀" value="${db.codePre||'JXC'}"><input id="codeLen" placeholder="流水位数" value="${db.codeLen||4}"></div><div class="btns"><button onclick="db.codePre=codePre.value;db.codeLen=codeLen.value;save();alert('已保存，下张单号 '+db.codePre+'0001')">保存规则</button></div></div>`;return}
+if(sub=="操作日志"){v.innerHTML=`<div class="card"><h2>操作日志</h2><table><tr><th>时间</th><th>操作</th></tr>${rows("_log").map(r=>`<tr><td>${r.date}</td><td>${r.name}</td></tr>`).join("")||'<tr><td colspan="2">暂无日志</td></tr>'}</table></div>`;return}
+if(sub=="备份与恢复"){v.innerHTML=`<div class="card"><h2>备份与恢复</h2><div class="btns"><button onclick="backup()">导出备份</button><label class="alt" style="text-align:center;padding:12px;border:1px solid #159947;border-radius:5px;cursor:pointer">导入恢复<input type="file" hidden onchange="restore(this)"></label></div></div>`;return}
+if(sub=="结账/反结账"){v.innerHTML=`<div class="card"><h2>结账/反结账</h2><p>当前状态：${db.closed?'已结账':'未结账'}</p><div class="btns"><button onclick="db.closed=true;save();logOp('结账');render()">结账</button><button class="alt" onclick="db.closed=false;save();logOp('反结账');render()">反结账</button></div></div>`;return}
+if(sub=="回收站"){v.innerHTML=`<div class="card"><h2>回收站</h2><table><tr><th>来源</th><th>名称</th><th>操作</th></tr>${rows("_trash").map((r,i)=>`<tr><td>${r.from}</td><td>${r.name}</td><td><button onclick="restoreRow(${i})">恢复</button> <button onclick="rows('_trash').splice(${i},1);save();render()">彻底删除</button></td></tr>`).join("")||'<tr><td colspan="3">回收站为空</td></tr>'}</table></div>`;return}
+if(sub=="重新初始化"){v.innerHTML=`<div class="card"><h2>重新初始化</h2><p>清空全部单据与资料，恢复初始状态。</p><div class="btns"><button style="background:#c0392b" onclick="if(confirm('确定重新初始化？全部数据清空')){db={};save();go('首页','')}">重新初始化</button></div></div>`;return}
 let k=sub,list=rows(k);
 v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
-function addRow(k){let name=document.getElementById("f_name").value.trim();if(!name)return alert("请填名称");rows(k).push({date:new Date().toLocaleDateString(),name,partner:document.getElementById("f_partner").value,qty:+document.getElementById("f_qty").value||0,amt:+document.getElementById("f_amt").value||0});save();render()}
-function delRow(k,i){if(confirm("删除这条？")){rows(k).splice(i,1);save();render()}}
+function logOp(s){rows("_log").unshift({date:new Date().toLocaleString(),name:s});save()}
+function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));a.download="进销存备份.json";a.click();logOp("导出备份")}
+function restore(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{db=JSON.parse(t);save();logOp("导入恢复");render();alert("恢复成功")})}
+function restoreRow(i){let r=rows("_trash").splice(i,1)[0];rows(r.from).push(r);save();render()}
+function addRow(k){if(db.closed)return alert("已结账，请先反结账");let name=document.getElementById("f_name").value.trim();if(!name)return alert("请填名称");rows(k).push({date:new Date().toLocaleDateString(),name,partner:document.getElementById("f_partner").value,qty:+document.getElementById("f_qty").value||0,amt:+document.getElementById("f_amt").value||0});save();render()}
+function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.0.1 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v1.0.1";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.1.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v1.1.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
 document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();let b=document.querySelector(".btns button");b&&b.click()}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
 </script></body></html>
