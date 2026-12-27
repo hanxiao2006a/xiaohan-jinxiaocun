@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v1.5.0 HTML版</title>
+<title>晓寒进销存平台 v1.6.1 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f3f5f4}
 #app{display:flex;min-height:100vh}nav{width:118px;background:#06351f;color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -30,7 +30,7 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 .newacct{background:#1a9be0;color:#fff;border:0;border-radius:4px;padding:10px 22px;font-size:15px;cursor:pointer}
 @media(max-width:700px){nav{width:76px}.sub{left:100%}.btns,.form,.metrics{grid-template-columns:repeat(2,1fr)}}</style></head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v1.5.0</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v1.6.1</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
 const GROUPS={
 "采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"]]],
@@ -95,14 +95,14 @@ if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].
 v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${(rows("商品").length+rows("商品资料").length)}</b></div><div class="metric">客户数量<br><b>${(rows("客户").length+rows("客户资料").length)}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','库存查询')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
 if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除，数据保存在本机。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.5.0 账套管理（新建/切换/密码锁/删除，数据隔离）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v1.6.1 打印模板左侧单据补全拆卸/Bom/收付款/核销/其他收支/转账（新建/切换/密码锁/删除，数据隔离）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};save();render()}">清空数据</button></div></div>`;return}
 if(sub=="库存查询"||sub=="库存报表"||sub=="商品库存余额表"){let stock={};[...rows("商品期初库存"),...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
 
 if(sub=="系统参数"||sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统参数</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"><input id="tax" placeholder="税率%" value="${db.tax||13}"></div><div class="btns"><button onclick="db.company=co.value;db.tax=tax.value;save();logOp('保存系统参数');alert('已保存')">保存参数</button></div></div>`;return}
 if(sub=="权限设置"){let roles=db.roles||(db.roles={管理员:true,销售:true,采购:true,仓库:true,财务:true});v.innerHTML=`<div class="card"><h2>权限设置</h2>${Object.keys(roles).map(r=>`<label style="display:block;padding:10px"><input type="checkbox" style="width:auto" ${roles[r]?'checked':''} onchange="db.roles['${r}']=this.checked;save();logOp('权限 '+ '${r}')"> ${r} 可操作</label>`).join("")}</div>`;return}
-if(sub=="打印模板"||sub=="高级打印模板"){v.innerHTML=`<div class="card"><h2>${sub}</h2><div class="form"><input id="tpl" placeholder="模板名称" value="${db.tpl||'标准单据模板'}"><input id="tpl2" placeholder="页眉文字" value="${db.tpl2||''}"></div><div class="btns"><button onclick="db.tpl=tpl.value;db.tpl2=tpl2.value;save();alert('模板已保存')">保存模板</button><button class="alt" onclick="window.print()">打印预览</button></div></div>`;return}
+if(sub=="打印模板"||sub=="高级打印模板"){renderTpl(v);return}
 if(sub=="编码规则设置"){v.innerHTML=`<div class="card"><h2>编码规则设置</h2><div class="form"><input id="codePre" placeholder="单据前缀" value="${db.codePre||'JXC'}"><input id="codeLen" placeholder="流水位数" value="${db.codeLen||4}"></div><div class="btns"><button onclick="db.codePre=codePre.value;db.codeLen=codeLen.value;save();alert('已保存，下张单号 '+db.codePre+'0001')">保存规则</button></div></div>`;return}
 if(sub=="操作日志"){v.innerHTML=`<div class="card"><h2>操作日志</h2><table><tr><th>时间</th><th>操作</th></tr>${rows("_log").map(r=>`<tr><td>${r.date}</td><td>${r.name}</td></tr>`).join("")||'<tr><td colspan="2">暂无日志</td></tr>'}</table></div>`;return}
 if(sub=="备份与恢复"){v.innerHTML=`<div class="card"><h2>备份与恢复</h2><div class="btns"><button onclick="backup()">导出备份</button><label class="alt" style="text-align:center;padding:12px;border:1px solid #159947;border-radius:5px;cursor:pointer">导入恢复<input type="file" hidden onchange="restore(this)"></label></div></div>`;return}
@@ -200,8 +200,22 @@ function addRow(k){if(db.closed)return alert("已结账，请先反结账");let 
 function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.5.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v1.5.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.6.1 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v1.6.1";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
 document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();let b=document.querySelector(".btns button");b&&b.click()}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
+
+let tplDoc="采购订单";
+const TPL_DOCS=["采购订单","采购入库单","采购退货单","销售订单","销售出库单","销售退货单","调拨单","盘点单","其他入库单","其他出库单","成本调整单","组装单","拆卸单","Bom","收款单","付款单","核销单","其他收入单","其他支出单","转账单"];
+function tplList(doc){db._tpl=db._tpl||{};if(!db._tpl[doc])db._tpl[doc]=[{name:"默认打印模板",head:"",showAmt:true,showDisc:true,def:true},{name:"不打印金额",head:"",showAmt:false,showDisc:true,def:false},{name:"不打印折扣率和折扣额",head:"",showAmt:true,showDisc:false,def:false}];return db._tpl[doc]}
+function renderTpl(v){let list=tplList(tplDoc);v.innerHTML=`<div class="card"><div style="display:flex;gap:16px;align-items:center;margin-bottom:14px"><button onclick="addTpl()">新增模板</button><span>现有高级打印模板功能更强大，支持自定义模板内容，前往 <a href="#" onclick="go('设置','高级打印模板');return false">高级打印模板</a> 查看</span></div>
+<div style="display:grid;grid-template-columns:220px 1fr;gap:16px"><div><h3 style="text-align:center;background:#f5f5f5;padding:10px;margin:0">单据</h3>${TPL_DOCS.map(d=>`<button style="display:block;width:100%;text-align:left;background:${d==tplDoc?'#e6f4ff':'#fff'};color:#222;border:1px solid #eee" onclick="tplDoc='${d}';render()">${d}</button>`).join("")}</div>
+<div><table><tr><th>模板名称</th><th>打印金额</th><th>打印折扣</th><th>操作</th></tr>${list.map((t,i)=>`<tr><td>${t.name}${t.def?' <b style="color:#159947">（默认）</b>':''}</td><td>${t.showAmt?'是':'否'}</td><td>${t.showDisc?'是':'否'}</td><td><button onclick="editTpl(${i})">编辑</button> <button onclick="copyTpl(${i})">复制</button> <button onclick="delTpl(${i})">删除</button> <button onclick="defTpl(${i})">设为默认</button></td></tr>`).join("")||'<tr><td colspan="4">暂无模板，点新增模板</td></tr>'}</table>
+<div class="btns" style="margin-top:12px"><button class="alt" onclick="previewTpl()">打印预览（默认模板）</button></div></div></div></div>`}
+function addTpl(){let n=prompt("模板名称");if(!n)return;tplList(tplDoc).push({name:n,head:"",showAmt:true,showDisc:true,def:false});save();logOp("新增打印模板 "+tplDoc+" "+n);render()}
+function editTpl(i){let t=tplList(tplDoc)[i];let n=prompt("模板名称",t.name);if(n===null)return;t.name=n||t.name;t.head=prompt("页眉文字",t.head||"")||"";t.showAmt=confirm("打印金额？确定=打印，取消=不打印");t.showDisc=confirm("打印折扣率和折扣额？确定=打印，取消=不打印");save();logOp("编辑打印模板 "+t.name);render()}
+function copyTpl(i){let t=tplList(tplDoc)[i];tplList(tplDoc).push({...t,name:t.name+" 副本",def:false});save();render()}
+function delTpl(i){let list=tplList(tplDoc);if(list[i].def&&list.length>1){alert("默认模板不能删除，先把其他模板设为默认");return}if(!confirm("删除模板 "+list[i].name+"？"))return;list.splice(i,1);save();render()}
+function defTpl(i){tplList(tplDoc).forEach((t,j)=>t.def=j==i);db.tpl=tplList(tplDoc)[i].name;save();logOp("设为默认打印模板 "+tplDoc);render()}
+function previewTpl(){let t=tplList(tplDoc).find(x=>x.def)||tplList(tplDoc)[0];if(!t){alert("暂无模板");return}let w=window.open("","_blank");w.document.write(`<h2>${t.head||db.company||""} ${tplDoc}</h2><p>模板：${t.name}</p><table border="1" cellspacing="0" cellpadding="8"><tr><th>商品</th><th>数量</th>${t.showAmt?"<th>金额</th>":""}${t.showDisc?"<th>折扣率</th><th>折扣额</th>":""}</tr><tr><td>示例商品</td><td>1</td>${t.showAmt?"<td>100.00</td>":""}${t.showDisc?"<td>0%</td><td>0.00</td>":""}</tr></table>`);w.document.close();w.print()}
 </script></body></html>
