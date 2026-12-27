@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v2.4.0 HTML版</title>
+<title>晓寒进销存平台 v2.5.0 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#eef2f8}
 #app{display:flex;min-height:100vh}nav{width:128px;background:linear-gradient(180deg,#0a2e63,#123f7d);color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -30,7 +30,7 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 .newacct{background:#1a9be0;color:#fff;border:0;border-radius:4px;padding:10px 22px;font-size:15px;cursor:pointer}
 @media(max-width:700px){nav{width:76px}.sub{left:100%}.btns,.form,.metrics{grid-template-columns:repeat(2,1fr)}}</style>
 <style id="mobile210">
-/* v2.4.0 手机比例适配 */
+/* v2.5.0 手机比例适配 */
 #mobileBar{display:none}
 @media(max-width:820px){
  body{font-size:15px;padding-bottom:64px}
@@ -68,7 +68,7 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 #scanModal{display:none;position:fixed;inset:0;background:#000a;z-index:100;align-items:center;justify-content:center}
 #scanModal .box{background:#fff;border-radius:8px;padding:16px;width:min(92vw,420px);max-height:90vh;overflow:auto}
 #scanVideo{width:100%;border-radius:6px;background:#000}
-/* v2.4.0 二折叠/三折叠屏适配 */
+/* v2.5.0 二折叠/三折叠屏适配 */
 @media (horizontal-viewport-segments:2){main{padding-right:env(viewport-segment-width 0 0,0)} .card{max-width:calc(100vw - 130px)}}
 @media (horizontal-viewport-segments:3){.metrics{grid-template-columns:repeat(4,1fr)} .btns{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:821px) and (max-width:1180px){nav{width:96px}.metrics{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:repeat(3,1fr)}}
@@ -78,7 +78,7 @@ body.fold-closed .metrics{grid-template-columns:repeat(2,1fr)}
 </style>
 </head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v2.4.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v2.5.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
 const GROUPS={
 "采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"]]],
@@ -86,11 +86,11 @@ const GROUPS={
 "库存":[["库存单据",["调拨单","盘点单","其他入库单","其他出库单","BOM表","组装单","拆卸单"]],["库存列表",["调拨单列表","盘点单列表","其他入库单列表","其他出库单列表","BOM表列表","组装单列表","拆卸单列表"]],["库存报表",["商品库存余额表","纵向库存余额表","商品收发明细表","商品收发汇总表"]],["存货核算",["成本调整单","成本调整单列表","重算成本","成本计算表","入库成本调整","结存成本异常查询"]]],
 "资金":[["资金单据",["收款单","付款单","核销单","其他收入单","其他支出单","转账单"]],["资金列表",["收款单列表","付款单列表","核销单列表","其他收入单列表","其他支出单列表","转账单列表"]],["资金报表",["往来单位欠款表","往来单位一览表","客户对账单","供应商对账单","应收账款明细表","应付账款明细表","其他收支明细表","现金银行报表","利润表","采购销售费用表"]]],
 "资料":[["基础资料",["商品","仓库","客户","供应商","职员","账户管理","辅助资料","计量单位","辅助属性","客户商品资料"]],["价格设置",["商品价格资料","价格查询","价格取数规则"]],["期初录入",["商品期初库存","客户期初余额","供应商期初余额"]]],
-"设置":[["系统设置",["账套管理","系统参数","权限设置","打印模板","编码规则设置","高级打印模板","操作日志","备份与恢复","结账/反结账","回收站","重新初始化","本机数据管理","使用教程","快捷键","帮助","开发者文档"]]]};
+"设置":[["系统设置",["账套管理","系统参数","权限设置","打印模板","编码规则设置","高级打印模板","操作日志","备份与恢复","结账/反结账","回收站","重新初始化","本机数据管理","缓存设置","使用教程","快捷键","帮助","开发者文档"]]]};
 const MENUS={"首页":[]};for(let k in GROUPS)MENUS[k]=GROUPS[k].flatMap(g=>g[1]);
 let cur="首页",sub="",tabs=["首页"],subMenu="";
 
-/* ===== v2.4.0 HTML单机版：本地数据（localStorage），不连服务器、不登录、断网可用 ===== */
+/* ===== v2.5.0 HTML单机版：本地数据（localStorage），不连服务器、不登录、断网可用 ===== */
 const LS_KEY="xiaohan-jinxiaocun-standalone-workspace";
 let lsOK=true;try{localStorage.setItem("__jxc_test__","1");localStorage.removeItem("__jxc_test__")}catch(e){lsOK=false}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -153,6 +153,7 @@ function go(k,s){cur=k;sub=s;subMenu="";let t=s||k;if(!tabs.includes(t))tabs.pus
 function openTab(t){for(let k in MENUS)if(k==t||MENUS[k].includes(t)){cur=k;sub=k==t?"":t;break}renderNav();render()}
 function contact(e){if(e.detail>=3)go("设置","开发者文档");else{navigator.clipboard&&navigator.clipboard.writeText("710013903");alert("作者QQ 710013903 已复制，三击打开开发者文档")}}
 function render(){let v=document.getElementById("view");if(sub=="本机数据管理"){renderLocal(v);return}
+if(sub=="缓存设置"){renderCache(v);return}
 if(sub=="账套管理"){v.innerHTML=`<div class="card"><div style="display:flex;gap:18px;align-items:center;margin-bottom:16px"><button class="newacct" onclick="newAccount()">新建账套</button><span>当前账套数量 <b style="color:#1a9be0">${acctStore.accounts.length}</b> 个</span></div>
 <div class="acctgrid">${acctStore.accounts.map(a=>`<div class="acctcard">${a.id==acctStore.currentId?'<div class="ribbon">使用中</div>':''}<h3>${a.name}${a.lock?' 🔒':''}</h3><p>服务类型：进销存</p><p>启用时间：${a.created}</p>
 <div class="ops">${a.id!=acctStore.currentId?`<button onclick="switchAccount('${a.id}')">切换账套</button>`:''}<button onclick="lockAccount('${a.id}')">密码锁</button><button onclick="delAccount('${a.id}')">删除账套</button></div></div>`).join("")}</div>
@@ -161,8 +162,8 @@ if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].
 v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${(rows("商品").length+rows("商品资料").length)}</b></div><div class="metric">客户数量<br><b>${(rows("客户").length+rows("客户资料").length)}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库单')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','商品库存余额表')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="使用教程"){v.innerHTML=`<div class="card"><h2>使用教程（文档版）</h2><pre style="white-space:pre-wrap;line-height:1.8">${TUTORIAL}</pre><div class="btns"><button onclick="exportTutorial()">导出TXT</button><button class="alt" onclick="window.print()">打印教程</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
-if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v2.4.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.2.0/v2.4.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v2.5.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.3.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留；v2.5.0 设置→缓存设置、缓存一键备份到各大云盘、打开弹窗提醒缓存设置、已设置跳过。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};workspace.dbs[curAcct().id]=db;save();render()}">清空数据</button></div></div>`;return}
 if(sub=="库存查询"||sub=="库存报表"||sub=="商品库存余额表"){let stock={};[...rows("商品期初库存"),...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
@@ -172,7 +173,7 @@ if(sub=="权限设置"){let roles=db.roles||(db.roles={管理员:true,销售:tru
 if(sub=="打印模板"||sub=="高级打印模板"){renderTpl(v);return}
 if(sub=="编码规则设置"){v.innerHTML=`<div class="card"><h2>编码规则设置</h2><div class="form"><input id="codePre" placeholder="单据前缀" value="${db.codePre||'JXC'}"><input id="codeLen" placeholder="流水位数" value="${db.codeLen||4}"></div><div class="btns"><button onclick="db.codePre=codePre.value;db.codeLen=codeLen.value;save();alert('已保存，下张单号 '+db.codePre+'0001')">保存规则</button></div></div>`;return}
 if(sub=="操作日志"){v.innerHTML=`<div class="card"><h2>操作日志</h2><table><tr><th>时间</th><th>操作</th></tr>${rows("_log").map(r=>`<tr><td>${r.date}</td><td>${r.name}</td></tr>`).join("")||'<tr><td colspan="2">暂无日志</td></tr>'}</table></div>`;return}
-if(sub=="备份与恢复"){v.innerHTML=`<div class="card"><h2>备份与恢复（本机数据）</h2><p>单机版数据存在本机浏览器里。换电脑、换浏览器、清缓存前，先导出备份；到新环境再导入恢复。建议定期导出一份到U盘/网盘。</p><div class="btns"><button onclick="backupAll()">导出全部账套备份</button><button class="alt" onclick="backup()">导出当前账套</button><label style="text-align:center;padding:12px;border:1px solid #1677ff;border-radius:5px;cursor:pointer;color:#1677ff">导入恢复（全部/当前自动识别）<input type="file" accept=".json,application/json" hidden onchange="restore(this)"></label><button class="alt" onclick="go('设置','本机数据管理')">本机数据管理</button></div></div>`;return}
+if(sub=="备份与恢复"){v.innerHTML=`<div class="card"><h2>备份与恢复（本机数据）</h2><p>单机版数据存在本机浏览器里。换电脑、换浏览器、清缓存前，先导出备份；到新环境再导入恢复。建议定期导出一份到U盘/网盘。</p><div class="btns"><button onclick="backupAll()">导出全部账套备份</button><button class="alt" onclick="backup()">导出当前账套</button><label style="text-align:center;padding:12px;border:1px solid #1677ff;border-radius:5px;cursor:pointer;color:#1677ff">导入恢复（全部/当前自动识别）<input type="file" accept=".json,application/json" hidden onchange="restore(this)"></label><button class="alt" onclick="go('设置','本机数据管理')">本机数据管理</button></div><div class="btns"><button onclick="go('设置','缓存设置')">缓存设置</button><button class="alt" onclick="cloudBackupDefault()">一键备份到默认云盘</button><button class="alt" onclick="showCacheReminder(true)">弹窗提醒缓存设置</button><button class="alt" onclick="cacheSkip()">已设置，跳过提醒</button></div></div>`;return}
 if(sub=="结账/反结账"){v.innerHTML=`<div class="card"><h2>结账/反结账</h2><p>当前状态：${db.closed?'已结账':'未结账'}</p><div class="btns"><button onclick="db.closed=true;save();logOp('结账');render()">结账</button><button class="alt" onclick="db.closed=false;save();logOp('反结账');render()">反结账</button></div></div>`;return}
 if(sub=="回收站"){v.innerHTML=`<div class="card"><h2>回收站</h2><table><tr><th>来源</th><th>名称</th><th>操作</th></tr>${rows("_trash").map((r,i)=>`<tr><td>${r.from}</td><td>${r.name}</td><td><button onclick="restoreRow(${i})">恢复</button> <button onclick="rows('_trash').splice(${i},1);save();render()">彻底删除</button></td></tr>`).join("")||'<tr><td colspan="3">回收站为空</td></tr>'}</table></div>`;return}
 if(sub=="重新初始化"){v.innerHTML=`<div class="card"><h2>重新初始化</h2><p>清空全部单据与资料，恢复初始状态。</p><div class="btns"><button style="background:#c0392b" onclick="if(confirm('确定重新初始化？全部数据清空')){db={};workspace.dbs[curAcct().id]=db;save();go('首页','')}">重新初始化</button></div></div>`;return}
@@ -261,8 +262,8 @@ let k=sub,list=rows(k);
 v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
 function logOp(s){rows("_log").unshift({date:new Date().toLocaleString(),name:s});save()}
 function downloadJson(obj,name){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v2.4.0.json");logOp("导出当前账套备份")}
-function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"2.4.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v2.4.0.json");logOp("导出全部账套备份")}
+function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v2.5.0.json");logOp("导出当前账套备份")}
+function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"2.5.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v2.5.0.json");logOp("导出全部账套备份")}
 function restore(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{let o;try{o=JSON.parse(t)}catch(e){alert("导入失败：不是有效的备份JSON文件");return}
   let w=o&&o.workspace?o.workspace:o;
   if(validWorkspace(w)){if(!confirm("检测到全部账套备份（"+w.acctStore.accounts.length+" 个账套），导入将覆盖本机全部数据，确定吗？"))return;
@@ -276,23 +277,24 @@ function addRow(k){if(db.closed)return alert("已结账，请先反结账");let 
 function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-const TUTORIAL=`晓寒进销存平台 v2.4.0 HTML单机版 使用教程
-一、打开就用：双击「晓寒进销存-v2.4.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
+const TUTORIAL=`晓寒进销存平台 v2.5.0 HTML单机版 使用教程
+一、打开就用：双击「晓寒进销存-v2.5.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
 二、数据存哪：全部数据自动保存在本机浏览器（localStorage），每次保存顶栏显示「已存本机+时间」。注意：数据跟浏览器走，换电脑/换浏览器/清理浏览器缓存前，必须先导出备份。
 三、备份恢复：设置→备份与恢复→导出全部账套备份（JSON文件存U盘/网盘）；新电脑打开单机版后在同一页导入恢复。设置→本机数据管理可看占用大小、立即保存、清空本机数据。
+缓存设置与云盘备份：打开单机版时弹窗提醒缓存设置（手机端为底部横幅，不强制弹窗），点「已设置，跳过」后不再每次提醒；设置→缓存设置可设默认云盘、备份提醒天数、开关提醒，并一键备份到百度网盘/阿里云盘/夸克网盘/腾讯微云/115网盘/迅雷网盘/Google云盘/OneDrive——点击后自动下载缓存备份文件并打开对应网盘网页，把刚下载的文件上传到网盘即可（网页不能替你登录网盘直接上传）；恢复时从网盘下载备份文件，再到设置→备份与恢复导入。
 四、账套：顶栏切换账套，设置→账套管理新建/密码锁/删除；每个账套数据独立。旧单机版（v1.5~v2.1）同浏览器打开会自动迁移旧账套数据。
 五、采购：采购订单→入库单→退货单，列表查单，报表看订单跟踪/明细/汇总/付款一览。
 六、销售：销售订单→出库单→退货单，报表看明细/汇总/收款一览/利润/排行；电商订单单独管理。
 七、库存：入库/出库/调拨/盘点/BOM/组装拆卸，库存=期初+入库-出库，调拨不改总量；负库存/有量无成本在结存成本异常查询里提示。
 八、资金：收款/付款/核销/转账/其他收支，应收=期初+销售-已收，应付=期初+采购-已付。
 九、资料：商品/仓库/客户/供应商/职员/账户/计量单位/价格/期初，先建资料再开单。
-十、设置：账套管理/系统参数/权限/打印模板/编码规则/日志/备份恢复/结账反结账/回收站/本机数据管理/使用教程。结账后不能新增单据，反结账恢复。
+十、设置：账套管理/系统参数/权限/打印模板/编码规则/日志/备份恢复/结账反结账/回收站/本机数据管理/缓存设置/使用教程。结账后不能新增单据，反结账恢复。
 十一、手机与折叠屏：手机单栏、二折叠展开双栏、三折叠展开宽屏，展开/折叠自动适配，内容不丢失；底部上滑/扫码/下滑。扫码摄像头在本地文件打开时可能被浏览器限制，可手动粘贴编码。
 十二、常见问题：数据不见了先确认是不是换了浏览器/清了缓存，有备份就导入恢复；保存失败多半是浏览器存储满，先导出备份再清理；不要同时开两个窗口改同一账套。`;
 function exportTutorial(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([TUTORIAL],{type:"text/plain"}));a.download="晓寒进销存-使用教程.txt";a.click()}
 function foldState(){let r=innerWidth/Math.max(innerHeight,1);document.body.classList.toggle("fold-open",innerWidth>820&&r>0.65);document.body.classList.toggle("fold-closed",innerWidth<=820)}addEventListener("resize",foldState);addEventListener("orientationchange",foldState);foldState();
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v2.4.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v2.4.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v2.5.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v2.5.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
 document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();let b=document.querySelector(".btns button");b&&b.click()}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
 
@@ -310,7 +312,7 @@ function delTpl(i){let list=tplList(tplDoc);if(list[i].def&&list.length>1){alert
 function defTpl(i){tplList(tplDoc).forEach((t,j)=>t.def=j==i);db.tpl=tplList(tplDoc)[i].name;save();logOp("设为默认打印模板 "+tplDoc);render()}
 function previewTpl(){let t=tplList(tplDoc).find(x=>x.def)||tplList(tplDoc)[0];if(!t){alert("暂无模板");return}let w=window.open("","_blank");w.document.write(`<h2>${t.head||db.company||""} ${tplDoc}</h2><p>模板：${t.name}</p><table border="1" cellspacing="0" cellpadding="8"><tr><th>商品</th><th>数量</th>${t.showAmt?"<th>金额</th>":""}${t.showDisc?"<th>折扣率</th><th>折扣额</th>":""}</tr><tr><td>示例商品</td><td>1</td>${t.showAmt?"<td>100.00</td>":""}${t.showDisc?"<td>0%</td><td>0.00</td>":""}</tr></table>`);w.document.close();w.print()}
 
-/* ===== v2.4.0 98页清单1:1复刻增强层 ===== */
+/* ===== v2.5.0 98页清单1:1复刻增强层 ===== */
 const DOCS200=["采购订单","采购入库单","采购退货单","销售订单","销售出库单","销售退货单","调拨单","盘点单","其他入库单","其他出库单","BOM表","组装单","拆卸单","成本调整单","收款单","付款单","核销单","其他收入单","其他支出单","转账单","电商订单列表","电商售后单列表"];
 const PARTNER200={"采购":"供应商","销售":"客户","资金":"往来单位/账户","库存":"仓库","资料":"分类/备注"};
 let page200=1;
@@ -363,7 +365,7 @@ function useScan210(txt){txt=(txt||'').trim();if(!txt)return alert('内容为空
 </script>
 
 <script>
-/* v2.4.0 单机版顶栏状态 + 本机数据管理 */
+/* v2.5.0 单机版顶栏状态 + 本机数据管理 */
 (function(){let topEl=document.querySelector(".top");if(topEl){let s=document.createElement("span");s.id="saveBadge";s.style.cssText="color:#159947;font-weight:bold;padding:8px 2px";s.textContent=lsOK?"● 单机版·数据存本机":"⚠ 本机存储不可用，请导出备份";topEl.appendChild(s)}})();
 save();
 function localStats(){let raw=lsGet(LS_KEY)||"";let rowsTotal=0,keys=0;
@@ -387,5 +389,117 @@ function localClearAll(){if(!confirm("清空本机全部账套数据？清空前
   if(!confirm("再次确认：全部账套、单据、资料都会删除，不可恢复！"))return;
   workspace=defaultWorkspace();acctStore=workspace.acctStore;db=workspace.dbs.default;save();
   cur="首页";sub="";tabs=["首页"];renderAcctSel();renderNav();render();alert("本机数据已清空，恢复默认账套")}
+</script>
+
+<script>
+/* ===== v2.5.0 缓存设置 + 一键备份各大云盘 + 打开弹窗提醒/已设置跳过 ===== */
+const CACHE_KEY="xiaohan-jinxiaocun-cache-settings-v250";
+const CLOUDS250=[
+ ["百度网盘","https://pan.baidu.com/"],
+ ["阿里云盘","https://www.alipan.com/"],
+ ["夸克网盘","https://pan.quark.cn/"],
+ ["腾讯微云","https://www.weiyun.com/"],
+ ["115网盘","https://115.com/"],
+ ["迅雷网盘","https://pan.xunlei.com/"],
+ ["Google云盘","https://drive.google.com/"],
+ ["OneDrive","https://onedrive.live.com/"]];
+function cacheDefaults(){return{done:false,remind:true,freqDays:7,defaultCloud:"百度网盘",lastBackup:"",lastCloud:"",setAt:"",skipUntil:0}}
+function cacheLoad(){try{let o=JSON.parse(lsGet(CACHE_KEY)||"null");if(o&&typeof o=="object")return Object.assign(cacheDefaults(),o)}catch(e){}return cacheDefaults()}
+function cacheSave(s){try{localStorage.setItem(CACHE_KEY,JSON.stringify(s))}catch(e){}return s}
+function cacheShouldRemind(now){let s=cacheLoad();now=now||Date.now();
+ if(!s.remind)return false;
+ if(!s.done)return true;
+ if(s.skipUntil&&now<s.skipUntil)return false;
+ if(!s.freqDays)return false;
+ let base=s.lastBackup?Date.parse(s.lastBackup):(s.setAt?Date.parse(s.setAt):0);
+ if(!base)return true;
+ return now-base>=s.freqDays*86400000}
+function cacheFileName(){let d=new Date(),p=n=>String(n).padStart(2,"0");
+ return "晓寒进销存缓存备份-全部账套-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-v2.5.0.json"}
+function cacheBackupObj(){workspace.dbs[curAcct().id]=db;save();
+ return{app:"晓寒进销存平台",version:"2.5.0",kind:"standalone-all",cacheBackup:true,exportedAt:new Date().toISOString(),workspace}}
+function cloudBackup(name){let c=CLOUDS250.find(x=>x[0]==name)||CLOUDS250[0];
+ let fname=cacheFileName();
+ try{window.open(c[1],"_blank")}catch(e){}
+ downloadJson(cacheBackupObj(),fname);
+ if(navigator.clipboard)navigator.clipboard.writeText(fname).catch(()=>{});
+ let s=cacheLoad();s.done=true;s.defaultCloud=c[0];s.lastBackup=new Date().toISOString();s.lastCloud=c[0];if(!s.setAt)s.setAt=s.lastBackup;cacheSave(s);
+ logOp("缓存一键备份到"+c[0]);
+ alert("已生成缓存备份文件："+fname+"\n已为你打开【"+c[0]+"】网页（文件名已复制）。\n请在网盘页面点「上传」，选择刚下载的这个文件上传即可。\n说明：网页不能替你登录网盘直接上传，所以是「自动下载备份+打开网盘」一步完成。");
+ if(sub=="缓存设置")render()}
+function cloudBackupDefault(){cloudBackup(cacheLoad().defaultCloud)}
+function shareCacheBackup(){let fname=cacheFileName();
+ let file=null;try{file=new File([JSON.stringify(cacheBackupObj(),null,2)],fname,{type:"application/json"})}catch(e){}
+ if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({title:"晓寒进销存缓存备份",text:fname,files:[file]}).then(()=>{
+     let s=cacheLoad();s.done=true;s.lastBackup=new Date().toISOString();s.lastCloud="系统分享";cacheSave(s);logOp("缓存备份系统分享");if(sub=="缓存设置")render()
+   }).catch(()=>{});return}
+ downloadJson(cacheBackupObj(),fname);
+ alert("当前浏览器不支持直接分享文件，已下载缓存备份文件："+fname+"\n请把它上传到你的网盘（百度/阿里/夸克/微云等）。")}
+function cacheSkip(){let s=cacheLoad();s.done=true;if(!s.setAt)s.setAt=new Date().toISOString();
+ s.skipUntil=Date.now()+(s.freqDays||7)*86400000;cacheSave(s);closeCacheReminder();
+ setSaveBadge("● 单机版·缓存已设置，已跳过提醒");logOp("缓存设置已设置跳过提醒");
+ if(sub=="缓存设置")render()}
+function closeCacheReminder(){let m=document.getElementById("cacheModal250");if(m)m.remove();
+ let b=document.getElementById("cacheBanner250");if(b)b.remove()}
+function showCacheReminder(force){closeCacheReminder();let s=cacheLoad();
+ let overdue=s.done&&s.freqDays;
+ let title=overdue?"缓存备份提醒":"缓存设置提醒";
+ let text=overdue?("单机版数据存在本机浏览器缓存里，清理缓存/换浏览器会丢数据。你已超过 "+s.freqDays+" 天没备份到云盘，建议现在一键备份到【"+s.defaultCloud+"】。")
+   :"单机版数据存在本机浏览器缓存里，清理缓存/换电脑/换浏览器会丢数据。建议先做缓存设置，并一键备份到云盘。已经设置好的，点「已设置，跳过」以后不再每次弹窗。";
+ let btns=`<div class="btns" style="grid-template-columns:repeat(2,1fr)">
+  <button onclick="closeCacheReminder();go('设置','缓存设置')">去设置缓存</button>
+  <button onclick="closeCacheReminder();cloudBackupDefault()">一键备份到${s.defaultCloud}</button>
+  <button class="alt" onclick="cacheSkip()">已设置，跳过</button>
+  <button class="alt" onclick="closeCacheReminder()">稍后再说</button></div>`;
+ if(innerWidth<=820&&!force){ /* 手机端免强制弹窗：底部横幅可关闭 */
+   let b=document.createElement("div");b.id="cacheBanner250";
+   b.style.cssText="position:fixed;left:8px;right:8px;bottom:64px;z-index:90;background:#fff;border:2px solid #1677ff;border-radius:8px;padding:12px;box-shadow:0 4px 18px #0003";
+   b.innerHTML=`<b>${title}</b><p style="margin:8px 0">${text}</p>${btns}`;
+   document.body.appendChild(b);return}
+ let m=document.createElement("div");m.id="cacheModal250";
+ m.style.cssText="position:fixed;inset:0;background:#000a;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px";
+ m.innerHTML=`<div style="background:#fff;border-radius:10px;padding:20px;width:min(94vw,520px);max-height:92vh;overflow:auto">
+  <h2 style="margin:0 0 10px">${title}</h2><p style="line-height:1.8">${text}</p>${btns}
+  <p style="color:#888">一键备份说明：点击后自动下载缓存备份文件并打开对应网盘网页，把文件上传到网盘即可；网页不能替你登录网盘直接上传。</p></div>`;
+ m.addEventListener("click",e=>{if(e.target==m)closeCacheReminder()});
+ document.body.appendChild(m)}
+function saveCacheSettings(){let s=cacheLoad();
+ s.defaultCloud=document.getElementById("cacheCloud").value;
+ s.freqDays=+document.getElementById("cacheFreq").value;
+ s.remind=document.getElementById("cacheRemind").checked;
+ s.done=true;s.setAt=new Date().toISOString();s.skipUntil=0;cacheSave(s);
+ logOp("保存缓存设置 默认云盘"+s.defaultCloud);alert("缓存设置已保存。打开时不再每次弹窗；超过 "+(s.freqDays?s.freqDays+" 天":"（不提醒）")+" 没备份到云盘时再提醒。");render()}
+function resetCacheSettings(){if(!confirm("恢复缓存默认设置？下次打开会再次弹窗提醒。"))return;
+ cacheSave(cacheDefaults());logOp("恢复缓存默认设置");render();alert("已恢复默认，下次打开弹窗提醒缓存设置")}
+function renderCache(v){let s=cacheLoad(),st=(typeof localStats=="function")?localStats():{kb:"?",accounts:acctStore.accounts.length,rowsTotal:"?"};
+ v.innerHTML=`<div class="card"><h2>缓存设置（HTML单机版）</h2>
+ <p>单机版全部数据存在本机浏览器缓存（localStorage）里。清理浏览器缓存、换电脑、换浏览器前，必须先把缓存备份到云盘；恢复时从网盘下载备份文件，再到 设置→备份与恢复 导入。</p>
+ <table><tr><th>项目</th><th>内容</th></tr>
+ <tr><td>缓存状态</td><td>${lsOK?"正常":"⚠ 不可用（浏览器禁用本地存储）"}，占用 ${st.kb} KB，${st.accounts} 个账套，${st.rowsTotal} 条单据/资料</td></tr>
+ <tr><td>是否已设置</td><td>${s.done?"✅ 已设置"+(s.setAt?"（"+new Date(s.setAt).toLocaleString()+"）":""):"⚠ 还没设置，打开时会弹窗提醒"}</td></tr>
+ <tr><td>上次云盘备份</td><td>${s.lastBackup?new Date(s.lastBackup).toLocaleString()+" → "+s.lastCloud:"还没备份过"}</td></tr>
+ <tr><td>默认云盘</td><td>${s.defaultCloud}</td></tr>
+ <tr><td>备份提醒</td><td>${s.remind?(s.freqDays?"超过 "+s.freqDays+" 天没备份就弹窗提醒":"只在未设置时提醒"):"已关闭提醒"}</td></tr></table>
+ <div class="form" style="grid-template-columns:repeat(2,1fr)">
+  <label>默认云盘<select id="cacheCloud" style="width:100%;padding:10px">${CLOUDS250.map(c=>`<option ${c[0]==s.defaultCloud?"selected":""}>${c[0]}</option>`).join("")}</select></label>
+  <label>备份提醒天数<select id="cacheFreq" style="width:100%;padding:10px">${[[1,"1天"],[3,"3天"],[7,"7天"],[14,"14天"],[30,"30天"],[0,"不按天数提醒"]].map(o=>`<option value="${o[0]}" ${o[0]==s.freqDays?"selected":""}>${o[1]}</option>`).join("")}</select></label>
+  <label style="padding:10px"><input type="checkbox" id="cacheRemind" style="width:auto" ${s.remind?"checked":""}> 打开时弹窗提醒缓存设置</label>
+  <label style="padding:10px">手机端为底部横幅提醒，不强制弹窗</label></div>
+ <div class="btns"><button onclick="saveCacheSettings()">保存缓存设置</button>
+ <button class="alt" onclick="cacheSkip()">已设置，跳过提醒</button>
+ <button class="alt" onclick="showCacheReminder(true)">测试弹窗提醒</button>
+ <button class="alt" onclick="resetCacheSettings()">恢复默认设置</button></div>
+ <h3>缓存一键备份到各大云盘</h3>
+ <p>点任意云盘：自动下载缓存备份文件（全部账套）+ 打开该云盘网页，把刚下载的文件上传上去即可。网页不能替你登录网盘直接上传；手机可点「系统分享备份文件」直接选网盘 App。</p>
+ <div class="btns"><button style="grid-column:1/-1" onclick="cloudBackupDefault()">⚡ 一键备份到默认云盘（${s.defaultCloud}）</button></div>
+ <div class="btns">${CLOUDS250.map(c=>`<button class="alt" onclick="cloudBackup('${c[0]}')">${c[0]}</button>`).join("")}</div>
+ <div class="btns"><button onclick="shareCacheBackup()">系统分享备份文件</button>
+ <button class="alt" onclick="backupAll()">只导出缓存备份文件</button>
+ <label style="text-align:center;padding:12px;border:1px solid #1677ff;border-radius:5px;cursor:pointer;color:#1677ff">从云盘文件导入恢复<input type="file" accept=".json,application/json" hidden onchange="restore(this)"></label>
+ <button class="alt" onclick="go('设置','本机数据管理')">本机数据管理</button></div>
+ <p style="color:#888">提示：备份文件含全部账套数据，请只存自己的云盘，不要发给陌生人。</p></div>`}
+/* 打开时弹窗提醒（未设置，或超过提醒天数没备份）；已设置跳过后不再每次弹 */
+setTimeout(()=>{try{if(cacheShouldRemind())showCacheReminder(false)}catch(e){}},600);
 </script>
 </body></html>
