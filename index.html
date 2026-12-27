@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晓寒进销存平台 v1.0.0 HTML版</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f3f5f4}
+#app{display:flex;min-height:100vh}nav{width:118px;background:#06351f;color:#fff;flex-shrink:0;padding:10px 0;position:relative}
+nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
+nav button{display:block;width:100%;padding:13px 8px 13px 22px;background:none;border:0;color:#fff;font-size:15px;cursor:pointer;text-align:left}
+nav button.on,nav button:hover{background:#159947}
+.sub{position:absolute;left:118px;top:70px;background:#fff;min-width:190px;box-shadow:0 4px 18px #0003;z-index:9;padding:6px 0}
+.sub button{color:#222;padding:11px 18px}.sub button:hover,.sub button.on{background:#159947;color:#fff}
+main{flex:1;padding:0 18px 30px;min-width:0}.top{background:#fff;margin:0 -18px 14px;padding:12px 18px;display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ddd}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{background:#e8f5ec;padding:7px 14px;border-radius:4px;cursor:pointer}.tab.on{background:#159947;color:#fff}
+.card{background:#fff;border-radius:6px;padding:18px;margin-bottom:14px}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.btns button{padding:12px;background:#159947;color:#fff;border:0;border-radius:5px;font-size:15px;cursor:pointer;width:100%}
+.btns button.alt{background:#fff;color:#159947;border:1px solid #159947}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#eaf4ee;padding:10px;text-align:left}td{padding:9px 10px;border-bottom:1px solid #eee}
+input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#fff;padding:18px;border-radius:6px}.metric b{font-size:26px;color:#159947}
+@media(max-width:700px){nav{width:76px}.sub{left:76px}.btns,.form,.metrics{grid-template-columns:repeat(2,1fr)}}</style></head>
+<body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
+<main><div class="top"><b>晓寒进销存平台 v1.0.0</b><span>账套：默认公司</span><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<script>
+const MENUS={"首页":[],"采购":["采购订单","采购入库","采购退货","采购报表"],"销售":["销售订单","销售出库","销售退货","销售报表"],"库存":["库存查询","库存盘点","调拨单","库存报表"],"资金":["收款单","付款单","资金账户","资金报表"],"资料":["商品资料","客户资料","供应商资料","仓库资料"],"设置":["系统设置","快捷键","帮助","开发者文档"]};
+let cur="首页",sub="",tabs=["首页"],subMenu="";
+let db=JSON.parse(localStorage.getItem("jxc-v100")||"{}");
+function save(){localStorage.setItem("jxc-v100",JSON.stringify(db))}
+function rows(k){return db[k]||(db[k]=[])}
+function money(n){return Number(n||0).toFixed(2)}
+function renderNav(){document.getElementById("nav").innerHTML=Object.keys(MENUS).map(k=>`<button class="${cur==k?'on':''}" onmouseenter="showSub('${k}')" onclick="go('${k}','${MENUS[k][0]||''}')">${k}</button>`).join("")+(subMenu?`<div class="sub">${MENUS[subMenu].map(s=>`<button class="${sub==s?'on':''}" onclick="go('${subMenu}','${s}')">${s}</button>`).join("")}</div>`:"");
+document.getElementById("tabs").innerHTML=tabs.map(t=>`<span class="tab ${t==(sub||cur)?'on':''}" onclick="openTab('${t}')">${t}</span>`).join("")}
+function showSub(k){subMenu=MENUS[k].length?k:"";renderNav()}
+function go(k,s){cur=k;sub=s;subMenu="";let t=s||k;if(!tabs.includes(t))tabs.push(t);renderNav();render()}
+function openTab(t){for(let k in MENUS)if(k==t||MENUS[k].includes(t)){cur=k;sub=k==t?"":t;break}renderNav();render()}
+function contact(e){if(e.detail>=3)go("设置","开发者文档");else{navigator.clipboard&&navigator.clipboard.writeText("710013903");alert("作者QQ 710013903 已复制，三击打开开发者文档")}}
+function render(){let v=document.getElementById("view");
+if(cur=="首页"){let sale=rows("销售出库").reduce((a,r)=>a+ +r.amt,0),buy=rows("采购入库").reduce((a,r)=>a+ +r.amt,0);
+v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${rows("商品资料").length}</b></div><div class="metric">客户数量<br><b>${rows("客户资料").length}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库')">采购入库</button><button onclick="go('销售','销售出库')">销售出库</button><button onclick="go('库存','库存查询')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
+if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
+if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除，数据保存在本机。库存=采购入库-销售出库自动计算。</p></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC，1:1复刻柠檬云进销存结构，单据真实增删改本地存储，按钮等分对称，快捷键表。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};save();render()}">清空数据</button></div></div>`;return}
+if(sub=="库存查询"||sub=="库存报表"){let stock={};rows("采购入库").forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);rows("销售出库").forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
+v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
+let k=sub,list=rows(k);
+v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
+function addRow(k){let name=document.getElementById("f_name").value.trim();if(!name)return alert("请填名称");rows(k).push({date:new Date().toLocaleDateString(),name,partner:document.getElementById("f_partner").value,qty:+document.getElementById("f_qty").value||0,amt:+document.getElementById("f_amt").value||0});save();render()}
+function delRow(k,i){if(confirm("删除这条？")){rows(k).splice(i,1);save();render()}}
+function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
+function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.0.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v1.0.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();let b=document.querySelector(".btns button");b&&b.click()}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
+renderNav();render();
+</script></body></html>
