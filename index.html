@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v2.9.0 HTML版</title>
+<title>晓寒进销存平台 v3.0.0 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#eef2f8}
 #app{display:flex;min-height:100vh}nav{width:128px;background:linear-gradient(180deg,#0a2e63,#123f7d);color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -127,7 +127,7 @@ body.fold-closed .metrics{grid-template-columns:repeat(2,1fr)}
 @media(max-width:820px){.empbar .ebtn{min-height:44px}.empsearch{margin-left:0;width:100%}.empcolrow{grid-template-columns:1fr 110px auto auto}.empcolrow .mv{padding:7px 6px}}
 </style>
 <style id="code290">
-/* v2.9.0 编码规则设置超详细1:1 */
+/* v3.0.0 编码规则设置超详细1:1 */
 .codetabs{display:flex;justify-content:center;gap:8px;border-bottom:1px solid #e8e8e8;margin:4px 0 16px;flex-wrap:wrap}
 .codetabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 26px;font-size:15px;cursor:pointer;color:#333;min-height:44px}
 .codetabs button.on{color:#1677ff;border-bottom-color:#1677ff;font-weight:bold}
@@ -150,9 +150,10 @@ body.fold-closed .metrics{grid-template-columns:repeat(2,1fr)}
 .codeerr{color:#e5484d;min-height:20px;margin-top:8px}
 @media(max-width:820px){.codelayout{grid-template-columns:1fr}.codeside{display:flex;flex-wrap:wrap}.codeside h4{width:100%}.codeside button{width:auto;flex:1 1 33%;text-align:center;padding:12px 6px}.codetabs button{padding:10px 14px;flex:1}.codehelp{margin-left:0;width:100%}}
 </style>
+<style id="bank300">.bankswitch{position:relative;display:inline-block;width:44px;height:24px;vertical-align:middle;cursor:pointer}.bankswitch input{display:none}.bankswitch span{position:absolute;inset:0;background:#ccc;border-radius:24px;transition:.2s}.bankswitch span:before{content:"";position:absolute;width:20px;height:20px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.bankswitch input:checked+span{background:#1677ff}.bankswitch input:checked+span:before{transform:translateX(20px)}#bankDefault{padding:7px 10px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px;background:#fff}@media(max-width:820px){#bankDefault{min-height:44px}.bankswitch{width:52px;height:30px}.bankswitch span:before{width:26px;height:26px}.bankswitch input:checked+span:before{transform:translateX(22px)}}</style>
 </head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v2.9.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v3.0.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
 const GROUPS={
 "采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"]]],
@@ -601,7 +602,7 @@ function roleDelete(){if(ROLE_DEF.includes(roleCur))return alert("系统预置�
  if(!confirm("删除角色「"+roleCur+"」？"))return;db.roleNames=db.roleNames.filter(r=>r!=roleCur);delete db.rolePermDetail[roleCur];
  roleCur=db.roleNames[0];roleLoadDraft();save();permClose();render()}
 
-/* ===== v2.9.0 编码规则设置超详细1:1：一级页签/左侧子集/新增规则/批量删除校验/刷新/帮助/表格/使用中/默认只读/基础资料/编辑删除/表单预览下拉 ===== */
+/* ===== v3.0.0 编码规则设置超详细1:1：一级页签/左侧子集/新增规则/批量删除校验/刷新/帮助/表格/使用中/默认只读/基础资料/编辑删除/表单预览下拉 ===== */
 const CODE_GROUPS={"采购":["采购订单","采购入库单","采购退货单"],"销售":["销售订单","销售出库单","销售退货单"],"库存":["调拨单","盘点单","其他入库单","其他出库单","组装单","拆卸单","成本调整单"],"资金":["收款单","付款单","核销单","其他收入单","其他支出单","转账单"],"基础资料":["商品","仓库","客户","供应商","职员","账户管理"]};
 const CODE_PREFIX={"采购订单":"CGDD","采购入库单":"CGRK","采购退货单":"CGTH","销售订单":"XSDD","销售出库单":"XSCK","销售退货单":"XSTH","调拨单":"DB","盘点单":"PD","其他入库单":"QTRK","其他出库单":"QTCK","组装单":"ZZ","拆卸单":"CX","成本调整单":"CBTZ","收款单":"SK","付款单":"FK","核销单":"HX","其他收入单":"QTSR","其他支出单":"QTZC","转账单":"ZZD","商品":"SP","仓库":"CK","客户":"KH","供应商":"GYS","职员":"ZY","账户管理":"ZH"};
 let codeGroup="采购",codeType="采购订单",codeSel=new Set(),codeEditId="";
@@ -784,7 +785,232 @@ function codeBatchDel(){codeNormalize();
  let n=picked.length;codeSel.clear();codeNormalize();
  save();logOp("批量删除编码规则 "+n+"条");render();alert("已批量删除 "+n+" 条编码规则，进回收站可恢复")}
 
-function render(){let v=document.getElementById("view");if(sub=="角色权限设置"){renderRolePerm(v);return}if(sub=="编码规则设置"){renderCodeRules(v);return}if(sub=="权限设置"){renderPerm(v);return}if(sub=="职员"){renderEmp(v);return}if(sub=="本机数据管理"){renderLocal(v);return}
+
+/* ===== v3.0.0 账户管理1:1复刻柠檬云 ===== */
+let bankQ="",bankShowOff=true,bankPage=1,bankPageSize=300,bankSel=new Set(),bankEditId="",bankPageIds=[],bankColDraft=null;
+const BANK_COLS_DEF=[{key:"code",label:"账户编码"},{key:"name",label:"账户名称"},{key:"balance",label:"当前余额"},{key:"opening",label:"期初余额"},{key:"initDate",label:"初始余额日期"},{key:"remark",label:"备注"},{key:"status",label:"启用状态"},{key:"ops",label:"操作"}];
+function bankCols(){let c=db._bankCols;
+ if(!Array.isArray(c)||!c.length)return BANK_COLS_DEF.map(x=>({key:x.key,label:x.label,alias:"",show:true}));
+ let out=c.filter(x=>x&&BANK_COLS_DEF.some(d=>d.key==x.key)).map(x=>{let d=BANK_COLS_DEF.find(d=>d.key==x.key);return{key:x.key,label:d.label,alias:x.alias||"",show:x.show!==false}});
+ BANK_COLS_DEF.forEach(d=>{if(!out.some(x=>x.key==d.key))out.push({key:d.key,label:d.label,alias:"",show:true})});
+ return out}
+function bankToday(){return new Date().toISOString().slice(0,10)}
+function bankNormalize(){let list=rows("账户管理");
+ if(!list.length&&!db._bankSeeded){db._bankSeeded=1;
+  list.push({id:"bank_cash",code:"001",name:"现金",opening:0,initDate:bankToday(),remark:"",enabled:true});
+  list.push({id:"bank_bank",code:"002",name:"银行存款",opening:0,initDate:bankToday(),remark:"",enabled:true});}
+ let codes=new Set(list.map(r=>r.code).filter(Boolean));let n=1;
+ list.forEach((r,i)=>{if(!r.id)r.id="bank"+Date.now()+"_"+i+"_"+Math.floor(Math.random()*1e6);
+  if(r.opening==null)r.opening=+r.amt||0;
+  if(!r.initDate)r.initDate=r.date||bankToday();
+  if(r.remark==null)r.remark=(r.partner&&r.partner!=r.name)?r.partner:"";
+  if(r.enabled==null)r.enabled=!(r.status=="禁用"||r.status=="停用"||r.disabled);
+  if(!r.code){while(codes.has(String(n).padStart(3,"0")))n++;r.code=String(n).padStart(3,"0");codes.add(r.code)}});
+ if(!list.some(r=>r.id==db._defaultBankId&&r.enabled)){let f=list.find(r=>r.enabled)||list[0];db._defaultBankId=f?f.id:""}
+ return list}
+function bankFlow(r){let bal=+r.opening||0;let keys=[r.name,r.code];
+ let hit=x=>x&&keys.includes(String(x).trim());
+ [["收款单",1],["其他收入单",1],["付款单",-1],["其他支出单",-1],["费用单",-1]].forEach(([k,s])=>{
+  rows(k).forEach(d=>{if(hit(d.account)||hit(d.bank)||hit(d["账户"])||hit(d["结算账户"]))bal+=s*(+d.amt||0)})});
+ rows("转账单").forEach(d=>{let amt=+d.amt||0;
+  if(hit(d.to)||hit(d["转入账户"])||hit(d.inAccount))bal+=amt;
+  if(hit(d.from)||hit(d["转出账户"])||hit(d.outAccount))bal-=amt});
+ return bal}
+function bankFiltered(){let q=bankQ.trim().toLowerCase();
+ return bankNormalize().filter(r=>(bankShowOff||r.enabled)&&(!q||[r.code,r.name,r.remark].join(" ").toLowerCase().includes(q)))}
+function bankCell(r,key){
+ if(key=="code")return escEmp(r.code);
+ if(key=="name")return escEmp(r.name)+(r.id==db._defaultBankId?' <span style="color:#1677ff;font-size:12px">默认</span>':"");
+ if(key=="balance")return "¥"+money(bankFlow(r));
+ if(key=="opening")return "¥"+money(r.opening);
+ if(key=="initDate")return escEmp(r.initDate);
+ if(key=="remark")return escEmp(r.remark);
+ if(key=="status")return `<label class="bankswitch" title="${r.enabled?"启用中，点击禁用":"已禁用，点击启用"}"><input type="checkbox" ${r.enabled?"checked":""} onchange="bankToggleEnabled('${r.id}')"><span></span></label>`;
+ if(key=="ops")return `<span class="empops"><button onclick="bankEdit('${r.id}')">编辑</button><button class="del" onclick="bankDelete('${r.id}')">删除</button></span>`;
+ return ""}
+function renderBank(v){let list=bankFiltered();let cols=bankCols().filter(c=>c.show);let all=bankNormalize();
+ let pages=Math.max(1,Math.ceil(list.length/bankPageSize));if(bankPage>pages)bankPage=pages;if(bankPage<1)bankPage=1;
+ let pageRows=list.slice((bankPage-1)*bankPageSize,bankPage*bankPageSize);bankPageIds=pageRows.map(r=>r.id);
+ let allChecked=pageRows.length&&pageRows.every(r=>bankSel.has(r.id));
+ let from=list.length?(bankPage-1)*bankPageSize+1:0,to=(bankPage-1)*bankPageSize+pageRows.length;
+ v.innerHTML=`<div class="card">
+ <div class="empbar">
+  <button class="ebtn pri" onclick="bankAdd()">新增</button>
+  <span class="empdrop"><button class="ebtn" onclick="bankMenu('bankMenuImport',event)">导入 ▾</button>
+   <span class="empmenu" id="bankMenuImport">
+    <button onclick="document.getElementById('bankImportFile').click()">导入账户（CSV/JSON）</button>
+    <button onclick="bankTemplate()">下载导入模板</button>
+    <button onclick="bankExport()">导出账户CSV</button>
+   </span></span>
+  <input type="file" id="bankImportFile" accept=".csv,.json,text/csv,application/json" hidden onchange="bankImport(this)">
+  <span class="empdrop"><button class="ebtn" onclick="bankMenu('bankMenuEnable',event)">启用 ▾</button>
+   <span class="empmenu" id="bankMenuEnable">
+    <button onclick="bankBatchEnabled(true)">启用所选账户</button>
+    <button onclick="bankBatchEnabled(false)">禁用所选账户</button>
+   </span></span>
+  <button class="ebtn" onclick="bankBatchDelete()">批量删除</button>
+  <label class="emplabel">默认银行账户：<select id="bankDefault" onchange="bankSetDefault(this.value)">${all.filter(r=>r.enabled).map(r=>`<option value="${r.id}" ${r.id==db._defaultBankId?"selected":""}>${escEmp(r.name)}</option>`).join("")||'<option value="">无启用账户</option>'}</select></label>
+  <button class="emprefresh" title="默认银行账户：收款/付款等单据默认使用的结算账户，只能选启用中的账户" onclick="bankHelp()">?</button>
+  <label class="emplabel"><input type="checkbox" ${bankShowOff?"checked":""} onchange="bankToggleOff(this)">显示禁用账户</label>
+  <button class="emprefresh" title="刷新" onclick="render()">↻</button>
+  <span class="empsearch"><input id="bankSearch" placeholder="输入账户编码/名称/备注等关键字搜索" value="${escEmp(bankQ)}" oninput="bankSearch(this)"><span>🔍</span></span>
+ </div>
+ <table class="emptable"><tr><th style="width:44px"><input type="checkbox" ${allChecked?"checked":""} onchange="bankCheckAll(this)"></th>${cols.map(c=>`<th>${escEmp(c.alias||c.label)}</th>`).join("")}<th style="width:44px;text-align:center"><button class="emprefresh" title="列设置" onclick="bankColSettings()">⚙</button></th></tr>
+ ${pageRows.map(r=>`<tr><td><input type="checkbox" ${bankSel.has(r.id)?"checked":""} onchange="bankCheck('${r.id}',this)"></td>${cols.map(c=>`<td>${bankCell(r,c.key)}</td>`).join("")}<td></td></tr>`).join("")||`<tr><td class="empempty" colspan="${cols.length+2}">暂无数据</td></tr>`}
+ </table>
+ <div class="empfoot"><span>显示${from}-${to},共${list.length}条记录${bankSel.size?`，已选${bankSel.size}条`:""}</span>
+  <span class="right">
+   <select onchange="bankSetPageSize(this.value)">${[10,20,50,100,300].map(n=>`<option value="${n}" ${n==bankPageSize?"selected":""}>${n}</option>`).join("")}</select>
+   <button class="pgbtn" ${bankPage<=1?"disabled":""} onclick="bankGoPage(1)">|◀</button>
+   <button class="pgbtn" ${bankPage<=1?"disabled":""} onclick="bankGoPage(${bankPage-1})">◀</button>
+   <span>第 <input class="pginput" value="${bankPage}" onchange="bankJump(this)"> 页 共${pages}页</span>
+   <button class="pgbtn" ${bankPage>=pages?"disabled":""} onclick="bankGoPage(${bankPage+1})">▶</button>
+   <button class="pgbtn" ${bankPage>=pages?"disabled":""} onclick="bankGoPage(${pages})">▶|</button>
+  </span></div>
+ <div id="bankModalWrap"></div></div>`}
+function bankMenu(id,e){if(e)e.stopPropagation();
+ ["bankMenuImport","bankMenuEnable"].forEach(x=>{let m=document.getElementById(x);if(m)m.style.display=(x==id&&m.style.display!="block")?"block":"none"})}
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest(".empdrop"))["bankMenuImport","bankMenuEnable"].forEach(x=>{let m=document.getElementById(x);if(m)m.style.display="none"})});
+function bankHelp(){alert("默认银行账户：收款单、付款单等资金单据默认使用的结算账户。\n只能选择启用中的账户；禁用默认账户时会自动改选另一个启用账户。")}
+function bankSetDefault(id){let r=bankNormalize().find(x=>x.id==id);
+ if(!r||!r.enabled)return alert("默认银行账户只能选启用中的账户");
+ db._defaultBankId=id;save();logOp("设置默认银行账户 "+r.name);render()}
+function bankSearch(el){bankQ=el.value;bankPage=1;let pos=el.selectionStart;render();
+ let n=document.getElementById("bankSearch");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+function bankToggleOff(cb){bankShowOff=cb.checked;bankPage=1;render()}
+function bankSetPageSize(n){bankPageSize=+n||300;bankPage=1;render()}
+function bankGoPage(p){bankPage=p;render()}
+function bankJump(inp){bankPage=parseInt(inp.value)||1;render()}
+function bankCheck(id,cb){if(cb.checked)bankSel.add(id);else bankSel.delete(id);render()}
+function bankCheckAll(cb){bankPageIds.forEach(id=>cb.checked?bankSel.add(id):bankSel.delete(id));render()}
+function bankForm(r){bankEditId=r?r.id:"";let w=document.getElementById("bankModalWrap");if(!w)return;
+ w.innerHTML=`<div class="empmodal" onclick="if(event.target==this)bankCloseModal()"><div class="box">
+ <h3>${r?"编辑账户":"新增账户"}</h3>
+ <label>账户编码（留空自动生成）<input id="bank_f_code" value="${escEmp(r?r.code:"")}" placeholder="如 001"></label>
+ <label>账户名称 *<input id="bank_f_name" value="${escEmp(r?r.name:"")}" placeholder="请输入账户名称，如 现金/银行存款"></label>
+ <label>期初余额<input id="bank_f_opening" type="number" step="0.01" value="${r?+r.opening||0:0}"></label>
+ <label>初始余额日期<input id="bank_f_initDate" type="date" value="${escEmp(r?r.initDate:bankToday())}"></label>
+ <label>备注<input id="bank_f_remark" value="${escEmp(r?r.remark:"")}" placeholder="备注"></label>
+ <label>启用状态<select id="bank_f_enabled"><option value="1" ${!r||r.enabled?"selected":""}>启用</option><option value="0" ${r&&!r.enabled?"selected":""}>禁用</option></select></label>
+ <label class="emplabel"><input type="checkbox" id="bank_f_default" ${r&&r.id==db._defaultBankId?"checked":""}>设为默认银行账户</label>
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)"><button onclick="bankSaveForm()">保存</button><button class="alt" onclick="bankCloseModal()">取消</button></div>
+ </div></div>`;
+ let n=document.getElementById("bank_f_name");if(n)n.focus()}
+function bankAdd(){bankForm(null)}
+function bankEdit(id){let r=bankNormalize().find(x=>x.id==id);if(r)bankForm(r)}
+function bankCloseModal(){let w=document.getElementById("bankModalWrap");if(w)w.innerHTML=""}
+function bankSaveForm(){if(db.closed)return alert("已结账，请先反结账");
+ let name=document.getElementById("bank_f_name").value.trim();if(!name)return alert("请填账户名称");
+ let code=document.getElementById("bank_f_code").value.trim();
+ let opening=parseFloat(document.getElementById("bank_f_opening").value)||0;
+ let initDate=document.getElementById("bank_f_initDate").value||bankToday();
+ let remark=document.getElementById("bank_f_remark").value.trim();
+ let enabled=document.getElementById("bank_f_enabled").value=="1";
+ let setDef=document.getElementById("bank_f_default").checked;
+ if(setDef&&!enabled)return alert("禁用账户不能设为默认银行账户，请先启用");
+ let list=bankNormalize();
+ if(code&&list.some(r=>r.code==code&&r.id!=bankEditId))return alert("账户编码已存在："+code);
+ let rec;
+ if(bankEditId){rec=list.find(r=>r.id==bankEditId);if(!rec)return;
+  Object.assign(rec,{code:code||rec.code,name,opening,initDate,remark,enabled});logOp("编辑账户 "+name)}
+ else{if(!code){let codes=new Set(list.map(r=>r.code));let n=1;
+   while(codes.has(String(n).padStart(3,"0")))n++;code=String(n).padStart(3,"0")}
+  rec={id:"bank"+Date.now()+"_"+Math.floor(Math.random()*1e6),code,name,opening,initDate,remark,enabled};
+  list.push(rec);logOp("新增账户 "+name)}
+ if(setDef)db._defaultBankId=rec.id;
+ bankNormalize();save();bankCloseModal();render()}
+function bankToggleEnabled(id){let r=bankNormalize().find(x=>x.id==id);if(!r)return;
+ r.enabled=!r.enabled;bankNormalize();save();logOp((r.enabled?"启用账户 ":"禁用账户 ")+r.name);render()}
+function bankSelected(){return bankNormalize().filter(r=>bankSel.has(r.id))}
+function bankBatchEnabled(on){let sel=bankSelected();if(!sel.length)return alert("请先勾选账户");
+ sel.forEach(r=>r.enabled=on);bankNormalize();save();
+ logOp((on?"批量启用账户 ":"批量禁用账户 ")+sel.length+"个");render()}
+function bankDelete(id){let list=bankNormalize();let i=list.findIndex(r=>r.id==id);if(i<0)return;
+ if(!confirm("删除账户「"+list[i].name+"」到回收站？"))return;
+ let r=list.splice(i,1)[0];r.from="账户管理";rows("_trash").push(r);bankSel.delete(id);
+ bankNormalize();save();logOp("删除账户 "+r.name);render()}
+function bankBatchDelete(){let sel=bankSelected();if(!sel.length)return alert("请先勾选账户");
+ if(!confirm("批量删除所选 "+sel.length+" 个账户到回收站？"))return;
+ let ids=new Set(sel.map(r=>r.id));
+ sel.forEach(r=>{r.from="账户管理";rows("_trash").push(r)});
+ db["账户管理"]=bankNormalize().filter(r=>!ids.has(r.id));bankSel.clear();
+ bankNormalize();save();logOp("批量删除账户 "+sel.length+"个");render()}
+function bankImportText(t){let items=[];t=(t||"").trim();if(!t)return{added:0,skipped:0};
+ if(t.startsWith("[")||t.startsWith("{")){let o=JSON.parse(t);items=Array.isArray(o)?o:(o["账户管理"]||o.accounts||[]);
+  items=items.map(r=>({code:r.code||r["账户编码"]||"",name:r.name||r["账户名称"]||"",opening:+(r.opening!=null?r.opening:r["期初余额"])||0,initDate:r.initDate||r["初始余额日期"]||"",remark:r.remark||r["备注"]||"",enabled:!(r.enabled===false||r.status=="禁用"||r["启用状态"]=="禁用")}))}
+ else{let lines=t.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return{added:0,skipped:0};
+  let head=empCsvSplit(lines[0]).map(x=>x.trim());
+  let hasHead=head.some(h=>["账户编码","账户名称","编码","名称","code","name"].includes(h));
+  let idx={code:0,name:1,opening:2,initDate:3,remark:4,status:5};
+  if(hasHead){head.forEach((h,i)=>{if(["账户编码","编码","code"].includes(h))idx.code=i;
+    if(["账户名称","名称","name"].includes(h))idx.name=i;
+    if(["期初余额","opening"].includes(h))idx.opening=i;
+    if(["初始余额日期","initDate"].includes(h))idx.initDate=i;
+    if(["备注","remark"].includes(h))idx.remark=i;
+    if(["启用状态","status"].includes(h))idx.status=i})}
+  items=lines.slice(hasHead?1:0).map(line=>{let c=empCsvSplit(line);
+   return{code:(c[idx.code]||"").trim(),name:(c[idx.name]||"").trim(),opening:parseFloat(c[idx.opening])||0,
+    initDate:(c[idx.initDate]||"").trim(),remark:(c[idx.remark]||"").trim(),
+    enabled:!["禁用","停用","0","false"].includes((c[idx.status]||"").trim())}})}
+ let list=bankNormalize();let codes=new Set(list.map(r=>r.code));let added=0,skipped=0;
+ items.forEach(it=>{if(!it.name||(it.code&&codes.has(it.code))){skipped++;return}
+  if(!it.code){let n=1;while(codes.has(String(n).padStart(3,"0")))n++;it.code=String(n).padStart(3,"0")}
+  codes.add(it.code);
+  list.push({id:"bank"+Date.now()+"_"+added+"_"+Math.floor(Math.random()*1e6),code:it.code,name:it.name,
+   opening:+it.opening||0,initDate:it.initDate||bankToday(),remark:it.remark||"",enabled:it.enabled!==false});
+  added++});
+ bankNormalize();save();logOp("导入账户 新增"+added+" 跳过"+skipped);
+ return{added,skipped}}
+function bankImport(inp){let f=inp.files[0];if(!f)return;
+ f.text().then(t=>{try{let r=bankImportText(t);render();
+   alert("导入完成：新增 "+r.added+" 个账户，跳过 "+r.skipped+" 条（名称为空或编码重复）")}
+  catch(e){alert("导入失败："+e.message)}}).catch(e=>alert("导入失败："+e.message));inp.value=""}
+function bankDownloadCsv(name,csv){let a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function bankTemplate(){bankDownloadCsv("账户导入模板.csv",
+ "账户编码,账户名称,期初余额,初始余额日期,备注,启用状态\n003,工商银行,10000,"+bankToday()+",对公账户,启用\n")}
+function bankExport(){let csv="账户编码,账户名称,当前余额,期初余额,初始余额日期,备注,启用状态\n"+
+ bankNormalize().map(r=>[r.code,r.name,bankFlow(r).toFixed(2),(+r.opening||0).toFixed(2),r.initDate,
+  '"'+String(r.remark||"").replace(/"/g,'""')+'"',r.enabled?"启用":"禁用"].join(",")).join("\n");
+ bankDownloadCsv("账户管理.csv",csv);logOp("导出账户CSV")}
+function bankColSettings(){bankColDraft=bankCols();bankColModal()}
+function bankColModal(){let w=document.getElementById("bankModalWrap");if(!w||!bankColDraft)return;
+ w.innerHTML=`<div class="empmodal" onclick="if(event.target==this)bankCloseModal()"><div class="box">
+ <h3>列设置（账户管理）</h3>
+ <p style="color:#888;margin:0 0 8px">别名留空显示原列名；关掉显示开关隐藏该列；前移/后移调整列顺序。</p>
+ ${bankColDraft.map((c,i)=>`<div class="empcolrow">
+   <span>${escEmp(c.label)}</span>
+   <input type="text" placeholder="别名（留空=原名）" value="${escEmp(c.alias)}" onchange="bankColAlias(${i},this.value)">
+   <label class="empswitch"><input type="checkbox" ${c.show?"checked":""} onchange="bankColShow(${i},this)">显示</label>
+   <button class="mv" ${i==0?"disabled":""} onclick="bankColMove(${i},-1)">↑前移</button>
+   <button class="mv" ${i==bankColDraft.length-1?"disabled":""} onclick="bankColMove(${i},1)">↓后移</button>
+  </div>`).join("")}
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)">
+  <button onclick="bankColConfirm()">确定</button>
+  <button class="alt" onclick="bankCloseModal()">取消</button>
+  <button class="alt" onclick="bankColSync()">同步到全部账套</button>
+  <button class="alt" onclick="bankColRestore()">恢复默认列</button>
+ </div>
+ <p style="color:#888">「确定」只保存到当前账套；「同步到全部账套」把这套列设置同步给全部账套并立即生效；「恢复默认列」先还原草稿，点确定后生效。</p>
+ </div></div>`}
+function bankColAlias(i,val){if(bankColDraft&&bankColDraft[i])bankColDraft[i].alias=val.trim()}
+function bankColShow(i,cb){if(bankColDraft&&bankColDraft[i])bankColDraft[i].show=cb.checked}
+function bankColMove(i,dir){if(!bankColDraft)return;let j=i+dir;
+ if(j<0||j>=bankColDraft.length)return;
+ let t=bankColDraft[i];bankColDraft[i]=bankColDraft[j];bankColDraft[j]=t;bankColModal()}
+function bankColRestore(){bankColDraft=BANK_COLS_DEF.map(x=>({key:x.key,label:x.label,alias:"",show:true}));bankColModal()}
+function bankColConfirm(){if(!bankColDraft)return;
+ if(!bankColDraft.some(c=>c.show))return alert("至少保留一列显示");
+ db._bankCols=bankColDraft;bankColDraft=null;save();bankCloseModal();render()}
+function bankColSync(){if(!bankColDraft)return;
+ if(!bankColDraft.some(c=>c.show))return alert("至少保留一列显示");
+ let cols=JSON.parse(JSON.stringify(bankColDraft));
+ acctStore.accounts.forEach(a=>{let d=workspace.dbs[a.id]||(workspace.dbs[a.id]={});d._bankCols=JSON.parse(JSON.stringify(cols))});
+ db._bankCols=cols;bankColDraft=null;save();bankCloseModal();render();
+ alert("列设置已同步到全部账套（"+acctStore.accounts.length+" 个）")}
+
+function render(){let v=document.getElementById("view");if(sub=="角色权限设置"){renderRolePerm(v);return}if(sub=="编码规则设置"){renderCodeRules(v);return}if(sub=="权限设置"){renderPerm(v);return}if(sub=="职员"){renderEmp(v);return}if(sub=="账户管理"){renderBank(v);return}if(sub=="本机数据管理"){renderLocal(v);return}
 if(sub=="缓存设置"){renderCache(v);return}
 if(sub=="账套管理"){v.innerHTML=`<div class="card"><div style="display:flex;gap:18px;align-items:center;margin-bottom:16px"><button class="newacct" onclick="newAccount()">新建账套</button><span>当前账套数量 <b style="color:#1a9be0">${acctStore.accounts.length}</b> 个</span></div>
 <div class="acctgrid">${acctStore.accounts.map(a=>`<div class="acctcard">${a.id==acctStore.currentId?'<div class="ribbon">使用中</div>':''}<h3>${a.name}${a.lock?' 🔒':''}</h3><p>服务类型：进销存</p><p>启用时间：${a.created}</p>
@@ -794,8 +1020,8 @@ if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].
 v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${(rows("商品").length+rows("商品资料").length)}</b></div><div class="metric">客户数量<br><b>${(rows("客户").length+rows("客户资料").length)}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库单')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','商品库存余额表')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="使用教程"){v.innerHTML=`<div class="card"><h2>使用教程（文档版）</h2><pre style="white-space:pre-wrap;line-height:1.8">${TUTORIAL}</pre><div class="btns"><button onclick="exportTutorial()">导出TXT</button><button class="alt" onclick="window.print()">打印教程</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
-if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v2.9.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.3.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留；v2.5.0 设置→缓存设置、缓存一键备份到各大云盘、打开弹窗提醒缓存设置、已设置跳过；v2.8.0 职员列表1:1复刻柠檬云（新增/导入/启用/批量删除/显示离职/搜索/编码名称手机号备注状态操作/分页300）+列设置弹窗（别名/显示开关/前移后移/同步到全部账套/恢复默认/确定）；权限设置页1:1复刻（新增用户/移交/角色/数据授权/授权/查看帮助/序号姓名手机号类型备注编辑删除）；v2.8.0 角色权限设置1:1（选择角色采购员/采购主管/销售员/销售主管/仓管员/新增角色，采购销售库存资金资料设置分组，查看/编辑/删除/审核/反审核/导入/导出/打印/查看金额/关闭等勾选保存）；编码规则设置（新增/批量删除，采购/销售/库存/资金/基础资料分组，单据类型/规则名称/编码/流水/创建时间/查看）；v2.9.0 编码规则超详细1:1（一级页签/左侧单据类型子集/新增规则/批量删除校验/刷新/点此查看帮助手册/表格规则名称编码规则流水号位数创建时间操作/使用中角标每类型一条/默认规则只读/基础资料组/自定义编辑删除/表单下拉+实时预览+校验）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v3.0.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.3.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留；v2.5.0 设置→缓存设置、缓存一键备份到各大云盘、打开弹窗提醒缓存设置、已设置跳过；v2.8.0 职员列表1:1复刻柠檬云（新增/导入/启用/批量删除/显示离职/搜索/编码名称手机号备注状态操作/分页300）+列设置弹窗（别名/显示开关/前移后移/同步到全部账套/恢复默认/确定）；权限设置页1:1复刻（新增用户/移交/角色/数据授权/授权/查看帮助/序号姓名手机号类型备注编辑删除）；v2.8.0 角色权限设置1:1（选择角色采购员/采购主管/销售员/销售主管/仓管员/新增角色，采购销售库存资金资料设置分组，查看/编辑/删除/审核/反审核/导入/导出/打印/查看金额/关闭等勾选保存）；编码规则设置（新增/批量删除，采购/销售/库存/资金/基础资料分组，单据类型/规则名称/编码/流水/创建时间/查看）；v3.0.0 编码规则超详细1:1（一级页签/左侧单据类型子集/新增规则/批量删除校验/刷新/点此查看帮助手册/表格规则名称编码规则流水号位数创建时间操作/使用中角标每类型一条/默认规则只读/基础资料组/自定义编辑删除/表单下拉+实时预览+校验）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};workspace.dbs[curAcct().id]=db;save();render()}">清空数据</button></div></div>`;return}
 if(sub=="库存查询"||sub=="库存报表"||sub=="商品库存余额表"){let stock={};[...rows("商品期初库存"),...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
@@ -893,8 +1119,8 @@ let k=sub,list=rows(k);
 v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
 function logOp(s){rows("_log").unshift({date:new Date().toLocaleString(),name:s});save()}
 function downloadJson(obj,name){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v2.9.0.json");logOp("导出当前账套备份")}
-function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"2.9.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v2.9.0.json");logOp("导出全部账套备份")}
+function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v3.0.0.json");logOp("导出当前账套备份")}
+function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"3.0.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v3.0.0.json");logOp("导出全部账套备份")}
 function restore(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{let o;try{o=JSON.parse(t)}catch(e){alert("导入失败：不是有效的备份JSON文件");return}
   let w=o&&o.workspace?o.workspace:o;
   if(validWorkspace(w)){if(!confirm("检测到全部账套备份（"+w.acctStore.accounts.length+" 个账套），导入将覆盖本机全部数据，确定吗？"))return;
@@ -908,8 +1134,8 @@ function addRow(k){if(db.closed)return alert("已结账，请先反结账");let 
 function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-const TUTORIAL=`晓寒进销存平台 v2.9.0 HTML单机版 使用教程
-一、打开就用：双击「晓寒进销存-v2.9.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
+const TUTORIAL=`晓寒进销存平台 v3.0.0 HTML单机版 使用教程
+一、打开就用：双击「晓寒进销存-v3.0.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
 二、数据存哪：全部数据自动保存在本机浏览器（localStorage），每次保存顶栏显示「已存本机+时间」。注意：数据跟浏览器走，换电脑/换浏览器/清理浏览器缓存前，必须先导出备份。
 三、备份恢复：设置→备份与恢复→导出全部账套备份（JSON文件存U盘/网盘）；新电脑打开单机版后在同一页导入恢复。设置→本机数据管理可看占用大小、立即保存、清空本机数据。
 缓存设置与云盘备份：打开单机版时弹窗提醒缓存设置（手机端为底部横幅，不强制弹窗），点「已设置，跳过」后不再每次提醒；设置→缓存设置可设默认云盘、备份提醒天数、开关提醒，并一键备份到百度网盘/阿里云盘/夸克网盘/腾讯微云/115网盘/迅雷网盘/Google云盘/OneDrive——点击后自动下载缓存备份文件并打开对应网盘网页，把刚下载的文件上传到网盘即可（网页不能替你登录网盘直接上传）；恢复时从网盘下载备份文件，再到设置→备份与恢复导入。
@@ -919,15 +1145,15 @@ const TUTORIAL=`晓寒进销存平台 v2.9.0 HTML单机版 使用教程
 七、库存：入库/出库/调拨/盘点/BOM/组装拆卸，库存=期初+入库-出库，调拨不改总量；负库存/有量无成本在结存成本异常查询里提示。
 八、资金：收款/付款/核销/转账/其他收支，应收=期初+销售-已收，应付=期初+采购-已付。
 九、资料：商品/仓库/客户/供应商/职员/账户/计量单位/价格/期初，先建资料再开单。职员列表（资料→职员）：新增/导入（CSV/JSON，可下载模板）/启用▾（启用所选、所选设为离职）/批量删除（进回收站）/显示离职职员开关/右上角按名称搜索（也可搜编码、手机号）/刷新；表格列职员编码、职员名称、手机号、备注、启用状态、操作（编辑/设为离职或启用/删除），勾选可批量操作；底部分页默认每页300条，可改10/20/50/100/300并跳页。表头右上角⚙列设置：每列可填别名、开关显示、前移/后移调顺序，确定保存到当前账套，同步到全部账套一键同步，恢复默认列还原。旧版职员数据自动补编码ZY001起、默认启用。
-十、角色权限设置：设置→权限设置→角色（或角色权限设置页签），选择角色：采购员/采购主管/销售员/销售主管/仓管员，下拉底部「⊕ 新增角色」可新增；采购/销售/库存/资金/资料/设置分组展开，每行单据/报表勾选查看/编辑/删除/审核/反审核/导入/导出/打印/查看金额/关闭等，行首勾选全选本行，右上「保存」存本机；「设置」可新增/重命名/复制/删除角色（预置角色不可删）。单机版记录分工不拦截操作。
+账户管理（资料→账户管理）：新增/导入▾（CSV/JSON导入、下载导入模板、导出账户CSV）/启用▾（启用所选、禁用所选）/批量删除（进回收站）/默认银行账户下拉（只能选启用账户，?看说明）/显示禁用账户开关/刷新/右上角按账户编码、名称、备注搜索；表格列账户编码、账户名称（默认账户有蓝色「默认」标记）、当前余额（期初余额+收款/其他收入−付款/其他支出，转账按转入转出账户增减）、期初余额、初始余额日期、备注、启用状态（蓝色开关点击启用/禁用，禁用默认账户会自动改选另一个启用账户）、操作（编辑/删除），勾选可批量操作；底部分页默认每页300条，可改10/20/50/100/300并跳页，左下显示起止条数。表头右上角⚙列设置：别名、显示开关、前移/后移，确定存当前账套，同步到全部账套，恢复默认列。首次打开自动建001现金、002银行存款两个账户，默认银行账户为现金；旧版账户数据自动补编码、期初余额与日期。\n十、角色权限设置：设置→权限设置→角色（或角色权限设置页签），选择角色：采购员/采购主管/销售员/销售主管/仓管员，下拉底部「⊕ 新增角色」可新增；采购/销售/库存/资金/资料/设置分组展开，每行单据/报表勾选查看/编辑/删除/审核/反审核/导入/导出/打印/查看金额/关闭等，行首勾选全选本行，右上「保存」存本机；「设置」可新增/重命名/复制/删除角色（预置角色不可删）。单机版记录分工不拦截操作。
 十一、编码规则设置：设置→编码规则设置。顶部一级页签采购/销售/库存/资金/基础资料，左侧子集选单据类型，右侧表格规则名称/编码规则/流水号位数/创建时间/操作；左上角蓝色角标为使用中（每类型仅一条，点设为使用中切换）；默认规则只读只能查看，自定义规则可编辑/删除；新增规则表单分组/单据类型/日期格式/分隔符/流水号位数下拉选择，填前缀/起始流水号实时预览编码，名称重名/前缀格式/起始超位会校验拦截；批量删除先勾选（默认/使用中不能删），删除进回收站；右上点此查看帮助手册，↻刷新。
 十二、设置：账套管理/系统参数/权限设置（新增用户/移交/角色/数据授权/授权/查看帮助，表格序号/姓名/手机号/类型/备注/编辑/删除；单机版记录分工不拦截操作，强制权限用PC服务器版）/打印模板/编码规则/日志/备份恢复/结账反结账/回收站/本机数据管理/缓存设置/使用教程。结账后不能新增单据，反结账恢复。
 十一、手机与折叠屏：手机单栏、二折叠展开双栏、三折叠展开宽屏，展开/折叠自动适配，内容不丢失；底部上滑/扫码/下滑。扫码摄像头在本地文件打开时可能被浏览器限制，可手动粘贴编码。
 十二、常见问题：数据不见了先确认是不是换了浏览器/清了缓存，有备份就导入恢复；保存失败多半是浏览器存储满，先导出备份再清理；不要同时开两个窗口改同一账套。`;
 function exportTutorial(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([TUTORIAL],{type:"text/plain"}));a.download="晓寒进销存-使用教程.txt";a.click()}
 function foldState(){let r=innerWidth/Math.max(innerHeight,1);document.body.classList.toggle("fold-open",innerWidth>820&&r>0.65);document.body.classList.toggle("fold-closed",innerWidth<=820)}addEventListener("resize",foldState);addEventListener("orientationchange",foldState);foldState();
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v2.9.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v2.9.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v3.0.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v3.0.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
 document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();if(sub=="职员"){empAdd()}else{let b=document.querySelector(".btns button");b&&b.click()}}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
 
@@ -1048,9 +1274,9 @@ function cacheShouldRemind(now){let s=cacheLoad();now=now||Date.now();
  if(!base)return true;
  return now-base>=s.freqDays*86400000}
 function cacheFileName(){let d=new Date(),p=n=>String(n).padStart(2,"0");
- return "晓寒进销存缓存备份-全部账套-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-v2.9.0.json"}
+ return "晓寒进销存缓存备份-全部账套-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-v3.0.0.json"}
 function cacheBackupObj(){workspace.dbs[curAcct().id]=db;save();
- return{app:"晓寒进销存平台",version:"2.9.0",kind:"standalone-all",cacheBackup:true,exportedAt:new Date().toISOString(),workspace}}
+ return{app:"晓寒进销存平台",version:"3.0.0",kind:"standalone-all",cacheBackup:true,exportedAt:new Date().toISOString(),workspace}}
 function cloudBackup(name){let c=CLOUDS250.find(x=>x[0]==name)||CLOUDS250[0];
  let fname=cacheFileName();
  try{window.open(c[1],"_blank")}catch(e){}
@@ -1214,11 +1440,11 @@ function settingsExtra280(){if(cur!="设置")return"";
  return extra?`<div class="card" style="padding:12px"><div class="btns" style="margin:0">${extra}</div></div>`:""}
 function restoreAll280(){let n=rows("_trash").length;if(!n)return alert("回收站为空");if(!confirm("恢复回收站全部 "+n+" 条？"))return;
  while(rows("_trash").length)restoreRow(0);alert("已全部恢复")}
-function enhance280(){let v=document.getElementById("view");if(!v||cur=="首页"||sub=="系统参数"||sub=="编码规则设置")return;
+function enhance280(){let v=document.getElementById("view");if(!v||cur=="首页"||sub=="系统参数"||sub=="编码规则设置"||sub=="账户管理")return;
  if(v.dataset.enh280==cur+sub)return;v.dataset.enh280=cur+sub;
  v.insertAdjacentHTML("afterbegin",subsetNav280()+pageTools280()+settingsExtra280());
  applyCols280();
- if(sub=="使用教程")v.insertAdjacentHTML("beforeend",`<div class="card"><h2>v2.9.0 新增说明</h2><p>编码规则设置超详细1:1：顶部一级页签采购/销售/库存/资金/基础资料，左侧单据类型子集，右侧表格规则名称/编码规则/流水号位数/创建时间/操作，使用中蓝色角标每类型一条，默认规则只读，自定义规则编辑/删除，新增规则表单下拉选择+实时预览+校验，批量删除校验，刷新与帮助手册。</p></div><div class="card"><h2>v2.8.0 新增说明</h2><p>首页：快捷工具12个、常用报表8个、今日/本月销售采购、毛利、应收应付、库存金额、近7天趋势、销售TOP5、待办预警。采购/销售/库存/资金/资料/设置每页顶部有子集导航（分组等分按钮）、刷新/⚙列设置（别名/显示开关/前移后移/同步全部账套/恢复默认）/导出CSV/打印/本页筛选。系统参数分基础功能/公司信息/成本设置/单据设置/打印设置五页签，保存存本账套。设置各页补齐导出/清空/全部恢复/结账前备份等按钮。</p></div>`)}
+ if(sub=="使用教程")v.insertAdjacentHTML("beforeend",`<div class="card"><h2>v3.0.0 新增说明</h2><p>编码规则设置超详细1:1：顶部一级页签采购/销售/库存/资金/基础资料，左侧单据类型子集，右侧表格规则名称/编码规则/流水号位数/创建时间/操作，使用中蓝色角标每类型一条，默认规则只读，自定义规则编辑/删除，新增规则表单下拉选择+实时预览+校验，批量删除校验，刷新与帮助手册。</p></div><div class="card"><h2>v2.8.0 新增说明</h2><p>首页：快捷工具12个、常用报表8个、今日/本月销售采购、毛利、应收应付、库存金额、近7天趋势、销售TOP5、待办预警。采购/销售/库存/资金/资料/设置每页顶部有子集导航（分组等分按钮）、刷新/⚙列设置（别名/显示开关/前移后移/同步全部账套/恢复默认）/导出CSV/打印/本页筛选。系统参数分基础功能/公司信息/成本设置/单据设置/打印设置五页签，保存存本账套。设置各页补齐导出/清空/全部恢复/结账前备份等按钮。</p></div>`)}
 const _render280=render;
 render=function(){let v=document.getElementById("view");
  if(cur=="首页"){renderHome280(v);return}
