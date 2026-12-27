@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v2.5.0 HTML版</title>
+<title>晓寒进销存平台 v2.6.0 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#eef2f8}
 #app{display:flex;min-height:100vh}nav{width:128px;background:linear-gradient(180deg,#0a2e63,#123f7d);color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -30,7 +30,7 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 .newacct{background:#1a9be0;color:#fff;border:0;border-radius:4px;padding:10px 22px;font-size:15px;cursor:pointer}
 @media(max-width:700px){nav{width:76px}.sub{left:100%}.btns,.form,.metrics{grid-template-columns:repeat(2,1fr)}}</style>
 <style id="mobile210">
-/* v2.5.0 手机比例适配 */
+/* v2.6.0 手机比例适配 */
 #mobileBar{display:none}
 @media(max-width:820px){
  body{font-size:15px;padding-bottom:64px}
@@ -68,7 +68,7 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 #scanModal{display:none;position:fixed;inset:0;background:#000a;z-index:100;align-items:center;justify-content:center}
 #scanModal .box{background:#fff;border-radius:8px;padding:16px;width:min(92vw,420px);max-height:90vh;overflow:auto}
 #scanVideo{width:100%;border-radius:6px;background:#000}
-/* v2.5.0 二折叠/三折叠屏适配 */
+/* v2.6.0 二折叠/三折叠屏适配 */
 @media (horizontal-viewport-segments:2){main{padding-right:env(viewport-segment-width 0 0,0)} .card{max-width:calc(100vw - 130px)}}
 @media (horizontal-viewport-segments:3){.metrics{grid-template-columns:repeat(4,1fr)} .btns{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:821px) and (max-width:1180px){nav{width:96px}.metrics{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:repeat(3,1fr)}}
@@ -76,9 +76,54 @@ input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 body.fold-open .metrics{grid-template-columns:repeat(4,1fr)}
 body.fold-closed .metrics{grid-template-columns:repeat(2,1fr)}
 </style>
+
+<style id="emp260">
+/* v2.6.0 职员列表1:1复刻柠檬云 */
+.empbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.empbar .ebtn{padding:8px 18px;background:#fff;border:1px solid #d9d9d9;border-radius:4px;font-size:14px;cursor:pointer;color:#333}
+.empbar .ebtn:hover{border-color:#1677ff;color:#1677ff}
+.empbar .ebtn.pri{background:#1677ff;border-color:#1677ff;color:#fff;padding:8px 26px}
+.empbar .ebtn.pri:hover{background:#4096ff;color:#fff}
+.empdrop{position:relative}
+.empmenu{display:none;position:absolute;left:0;top:calc(100% + 4px);background:#fff;border:1px solid #e5e5e5;border-radius:4px;box-shadow:0 4px 16px #0002;z-index:90;min-width:170px;padding:4px 0}
+.empmenu button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 16px;font-size:14px;cursor:pointer;color:#333}
+.empmenu button:hover{background:#e6f4ff;color:#1677ff}
+.emplabel{display:flex;align-items:center;gap:6px;color:#1677ff;font-size:14px;cursor:pointer}
+.emplabel input{width:auto}
+.emprefresh{background:none;border:0;font-size:18px;cursor:pointer;color:#333;padding:6px}
+.empsearch{margin-left:auto;position:relative;width:300px;max-width:100%}
+.empsearch input{padding:8px 34px 8px 12px}
+.empsearch span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#999;pointer-events:none}
+.emptable{min-width:820px}
+.emptable th{background:#f2f6fc;color:#333;font-weight:500;border-bottom:1px solid #e8e8e8;padding:12px 10px}
+.emptable td{padding:12px 10px;color:#333}
+.emptable input[type=checkbox]{width:auto}
+.empempty{height:320px;text-align:center!important;color:#999!important;vertical-align:middle}
+.empstatus-on{color:#159947}.empstatus-off{color:#999}
+.empops button{background:none;border:0;color:#1677ff;cursor:pointer;font-size:14px;padding:4px 6px}
+.empops button.del{color:#e5484d}
+.empfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:#333;font-size:14px}
+.empfoot .right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.empfoot select{padding:6px;border:1px solid #d9d9d9;border-radius:4px}
+.empfoot .pgbtn{background:#fff;border:1px solid #d9d9d9;border-radius:4px;padding:6px 10px;cursor:pointer}
+.empfoot .pgbtn:disabled{color:#bbb;cursor:not-allowed}
+.empfoot .pginput{width:52px;text-align:center;padding:6px}
+.empmodal{position:fixed;inset:0;background:#000a;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px}
+.empmodal .box{background:#fff;border-radius:8px;padding:20px;width:min(94vw,520px);max-height:92vh;overflow:auto}
+.empmodal h3{margin:0 0 14px}
+.empmodal label{display:block;margin:10px 0;font-size:14px;color:#333}
+.empmodal label input,.empmodal label select{margin-top:6px;padding:10px}
+.empcolrow{display:grid;grid-template-columns:1fr 130px auto auto auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}
+.empcolrow input[type=text]{padding:8px}
+.empcolrow .mv{background:#fff;border:1px solid #d9d9d9;border-radius:4px;padding:7px 10px;cursor:pointer}
+.empcolrow .mv:disabled{color:#bbb;cursor:not-allowed}
+.empswitch{display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.empswitch input{width:auto}
+@media(max-width:820px){.empbar .ebtn{min-height:44px}.empsearch{margin-left:0;width:100%}.empcolrow{grid-template-columns:1fr 110px auto auto}.empcolrow .mv{padding:7px 6px}}
+</style>
 </head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v2.5.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v2.6.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
 const GROUPS={
 "采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"]]],
@@ -90,7 +135,7 @@ const GROUPS={
 const MENUS={"首页":[]};for(let k in GROUPS)MENUS[k]=GROUPS[k].flatMap(g=>g[1]);
 let cur="首页",sub="",tabs=["首页"],subMenu="";
 
-/* ===== v2.5.0 HTML单机版：本地数据（localStorage），不连服务器、不登录、断网可用 ===== */
+/* ===== v2.6.0 HTML单机版：本地数据（localStorage），不连服务器、不登录、断网可用 ===== */
 const LS_KEY="xiaohan-jinxiaocun-standalone-workspace";
 let lsOK=true;try{localStorage.setItem("__jxc_test__","1");localStorage.removeItem("__jxc_test__")}catch(e){lsOK=false}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -147,12 +192,342 @@ function rows(k){return db[k]||(db[k]=[])}
 function money(n){return Number(n||0).toFixed(2)}
 function renderNav(){document.getElementById("nav").innerHTML=Object.keys(MENUS).map(k=>`<div class="navitem ${subMenu==k?'open':''}"><button class="${cur==k?'on':''}" data-menu="${k}">${k}</button>${MENUS[k].length?`<div class="sub cols" style="grid-template-columns:repeat(${Math.min(GROUPS[k].length,4)},150px)">${GROUPS[k].map(g=>`<div><h4>${g[0]}</h4>${g[1].map(x=>`<button class="${sub==x?'on':''}" data-menu="${k}" data-sub="${x}">${x}</button>`).join("")}</div>`).join("")}</div>`:""}</div>`).join("");
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();let k=b.dataset.menu,x=b.dataset.sub;if(x){go(k,x)}else if(MENUS[k].length){subMenu=subMenu==k?"":k;renderNav()}else go(k,"")}));
-renderAcctSel();document.getElementById("tabs").innerHTML=tabs.map(t=>`<span class="tab ${t==(sub||cur)?'on':''}" onclick="openTab('${t}')">${t}</span>`).join("")}
+renderAcctSel();document.getElementById("tabs").innerHTML=tabs.map(t=>`<span class="tab ${t==(sub||cur)?'on':''}" onclick="openTab('${t}')">${t=="职员"?"职员列表":t}${t!="首页"?` <span title="关闭页签" onclick="closeTab(event,'${t}')">×</span>`:""}</span>`).join("")}
 function showSub(k){subMenu=MENUS[k].length?k:"";renderNav()}
 function go(k,s){cur=k;sub=s;subMenu="";let t=s||k;if(!tabs.includes(t))tabs.push(t);renderNav();render();window.scrollTo(0,0)}
+function closeTab(e,t){e.stopPropagation();tabs=tabs.filter(x=>x!=t);if(!tabs.length)tabs=["首页"];if((sub||cur)==t){cur="首页";sub=""}renderNav();render()}
 function openTab(t){for(let k in MENUS)if(k==t||MENUS[k].includes(t)){cur=k;sub=k==t?"":t;break}renderNav();render()}
 function contact(e){if(e.detail>=3)go("设置","开发者文档");else{navigator.clipboard&&navigator.clipboard.writeText("710013903");alert("作者QQ 710013903 已复制，三击打开开发者文档")}}
-function render(){let v=document.getElementById("view");if(sub=="本机数据管理"){renderLocal(v);return}
+
+/* ===== v2.6.0 职员列表1:1复刻柠檬云 ===== */
+let empQ="",empShowLeft=true,empPage=1,empPageSize=300,empSel=new Set(),empEditId="",empPageIds=[],empColDraft=null;
+const EMP_COLS_DEF=[{key:"code",label:"职员编码"},{key:"name",label:"职员名称"},{key:"phone",label:"手机号"},{key:"remark",label:"备注"},{key:"status",label:"启用状态"},{key:"ops",label:"操作"}];
+function escEmp(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function empCols(){let c=db._empCols;
+ if(!Array.isArray(c)||!c.length)return EMP_COLS_DEF.map(x=>({key:x.key,label:x.label,alias:"",show:true}));
+ let out=c.filter(x=>x&&EMP_COLS_DEF.some(d=>d.key==x.key)).map(x=>{let d=EMP_COLS_DEF.find(d=>d.key==x.key);return{key:x.key,label:d.label,alias:x.alias||"",show:x.show!==false}});
+ EMP_COLS_DEF.forEach(d=>{if(!out.some(x=>x.key==d.key))out.push({key:d.key,label:d.label,alias:"",show:true})});
+ return out}
+function empNormalize(){let list=rows("职员");let codes=new Set(list.map(r=>r.code).filter(Boolean));let n=1;
+ list.forEach((r,i)=>{if(!r.id)r.id="emp"+Date.now()+"_"+i+"_"+Math.floor(Math.random()*1e6);
+  if(r.phone==null)r.phone=r.mobile||"";
+  if(r.remark==null)r.remark=(r.partner&&r.partner!=r.name)?r.partner:"";
+  if(r.enabled==null)r.enabled=!(r.status=="离职"||r.status=="停用"||r.left);
+  if(!r.code){while(codes.has("ZY"+String(n).padStart(3,"0")))n++;r.code="ZY"+String(n).padStart(3,"0");codes.add(r.code)}});
+ return list}
+function empFiltered(){let q=empQ.trim().toLowerCase();
+ return empNormalize().filter(r=>(empShowLeft||r.enabled)&&(!q||[r.code,r.name,r.phone,r.remark].join(" ").toLowerCase().includes(q)))}
+function empCell(r,key){
+ if(key=="code")return escEmp(r.code);
+ if(key=="name")return escEmp(r.name);
+ if(key=="phone")return escEmp(r.phone);
+ if(key=="remark")return escEmp(r.remark);
+ if(key=="status")return r.enabled?'<span class="empstatus-on">启用</span>':'<span class="empstatus-off">离职</span>';
+ if(key=="ops")return `<span class="empops"><button onclick="empEdit('${r.id}')">编辑</button><button onclick="empToggleEnabled('${r.id}')">${r.enabled?"设为离职":"启用"}</button><button class="del" onclick="empDelete('${r.id}')">删除</button></span>`;
+ return ""}
+function renderEmp(v){let list=empFiltered();let cols=empCols().filter(c=>c.show);
+ let pages=Math.max(1,Math.ceil(list.length/empPageSize));if(empPage>pages)empPage=pages;if(empPage<1)empPage=1;
+ let pageRows=list.slice((empPage-1)*empPageSize,empPage*empPageSize);empPageIds=pageRows.map(r=>r.id);
+ let allChecked=pageRows.length&&pageRows.every(r=>empSel.has(r.id));
+ v.innerHTML=`<div class="card">
+ <div class="empbar">
+  <button class="ebtn pri" onclick="empAdd()">新增</button>
+  <span class="empdrop"><button class="ebtn" onclick="empMenu('empMenuImport',event)">导入 ▾</button>
+   <span class="empmenu" id="empMenuImport">
+    <button onclick="document.getElementById('empImportFile').click()">导入职员（CSV/JSON）</button>
+    <button onclick="empTemplate()">下载导入模板</button>
+    <button onclick="empExport()">导出职员CSV</button>
+   </span></span>
+  <input type="file" id="empImportFile" accept=".csv,.json,text/csv,application/json" hidden onchange="empImport(this)">
+  <span class="empdrop"><button class="ebtn" onclick="empMenu('empMenuEnable',event)">启用 ▾</button>
+   <span class="empmenu" id="empMenuEnable">
+    <button onclick="empBatchEnabled(true)">启用所选职员</button>
+    <button onclick="empBatchEnabled(false)">所选设为离职</button>
+   </span></span>
+  <button class="ebtn" onclick="empBatchDelete()">批量删除</button>
+  <label class="emplabel"><input type="checkbox" ${empShowLeft?"checked":""} onchange="empToggleLeft(this)">显示离职职员</label>
+  <button class="emprefresh" title="刷新" onclick="render()">↻</button>
+  <span class="empsearch"><input id="empSearch" placeholder="输入名称搜索" value="${escEmp(empQ)}" oninput="empSearch(this)"><span>🔍</span></span>
+ </div>
+ <table class="emptable"><tr><th style="width:44px"><input type="checkbox" ${allChecked?"checked":""} onchange="empCheckAll(this)"></th>${cols.map(c=>`<th>${escEmp(c.alias||c.label)}</th>`).join("")}<th style="width:44px;text-align:center"><button class="emprefresh" title="列设置" onclick="empColSettings()">⚙</button></th></tr>
+ ${pageRows.map(r=>`<tr><td><input type="checkbox" ${empSel.has(r.id)?"checked":""} onchange="empCheck('${r.id}',this)"></td>${cols.map(c=>`<td>${empCell(r,c.key)}</td>`).join("")}<td></td></tr>`).join("")||`<tr><td class="empempty" colspan="${cols.length+2}">暂无数据</td></tr>`}
+ </table>
+ <div class="empfoot"><span>共${list.length}条数据${empSel.size?`，已选${empSel.size}条`:""}</span>
+  <span class="right">
+   <select onchange="empSetPageSize(this.value)">${[10,20,50,100,300].map(n=>`<option value="${n}" ${n==empPageSize?"selected":""}>${n}</option>`).join("")}</select>
+   <button class="pgbtn" ${empPage<=1?"disabled":""} onclick="empGoPage(1)">|◀</button>
+   <button class="pgbtn" ${empPage<=1?"disabled":""} onclick="empGoPage(${empPage-1})">◀</button>
+   <span>第 <input class="pginput" value="${empPage}" onchange="empJump(this)"> 页 共${pages}页</span>
+   <button class="pgbtn" ${empPage>=pages?"disabled":""} onclick="empGoPage(${empPage+1})">▶</button>
+   <button class="pgbtn" ${empPage>=pages?"disabled":""} onclick="empGoPage(${pages})">▶|</button>
+  </span></div>
+ <div id="empModalWrap"></div></div>`}
+function empMenu(id,e){if(e)e.stopPropagation();
+ ["empMenuImport","empMenuEnable"].forEach(x=>{let m=document.getElementById(x);if(m)m.style.display=(x==id&&m.style.display!="block")?"block":"none"})}
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest(".empdrop"))["empMenuImport","empMenuEnable"].forEach(x=>{let m=document.getElementById(x);if(m)m.style.display="none"})});
+function empSearch(el){empQ=el.value;empPage=1;let pos=el.selectionStart;render();
+ let n=document.getElementById("empSearch");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+function empToggleLeft(cb){empShowLeft=cb.checked;empPage=1;render()}
+function empSetPageSize(n){empPageSize=+n||300;empPage=1;render()}
+function empGoPage(p){empPage=p;render()}
+function empJump(inp){let p=parseInt(inp.value)||1;empPage=p;render()}
+function empCheck(id,cb){if(cb.checked)empSel.add(id);else empSel.delete(id);render()}
+function empCheckAll(cb){empPageIds.forEach(id=>cb.checked?empSel.add(id):empSel.delete(id));render()}
+function empForm(r){empEditId=r?r.id:"";let w=document.getElementById("empModalWrap");if(!w)return;
+ w.innerHTML=`<div class="empmodal" onclick="if(event.target==this)empCloseModal()"><div class="box">
+ <h3>${r?"编辑职员":"新增职员"}</h3>
+ <label>职员编码（留空自动生成）<input id="emp_f_code" value="${escEmp(r?r.code:"")}" placeholder="如 ZY001"></label>
+ <label>职员名称 *<input id="emp_f_name" value="${escEmp(r?r.name:"")}" placeholder="请输入职员名称"></label>
+ <label>手机号<input id="emp_f_phone" value="${escEmp(r?r.phone:"")}" placeholder="请输入手机号"></label>
+ <label>备注<input id="emp_f_remark" value="${escEmp(r?r.remark:"")}" placeholder="备注"></label>
+ <label>启用状态<select id="emp_f_enabled"><option value="1" ${!r||r.enabled?"selected":""}>启用</option><option value="0" ${r&&!r.enabled?"selected":""}>离职</option></select></label>
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)"><button onclick="empSaveForm()">保存</button><button class="alt" onclick="empCloseModal()">取消</button></div>
+ </div></div>`;
+ let n=document.getElementById("emp_f_name");if(n)n.focus()}
+function empAdd(){empForm(null)}
+function empEdit(id){let r=empNormalize().find(x=>x.id==id);if(r)empForm(r)}
+function empCloseModal(){let w=document.getElementById("empModalWrap");if(w)w.innerHTML=""}
+function empSaveForm(){if(db.closed)return alert("已结账，请先反结账");
+ let name=document.getElementById("emp_f_name").value.trim();if(!name)return alert("请填职员名称");
+ let code=document.getElementById("emp_f_code").value.trim();
+ let phone=document.getElementById("emp_f_phone").value.trim();
+ let remark=document.getElementById("emp_f_remark").value.trim();
+ let enabled=document.getElementById("emp_f_enabled").value=="1";
+ if(phone&&!/^[0-9+\-\s]{7,20}$/.test(phone))return alert("手机号格式不正确");
+ let list=empNormalize();
+ if(code&&list.some(r=>r.code==code&&r.id!=empEditId))return alert("职员编码已存在："+code);
+ if(empEditId){let r=list.find(x=>x.id==empEditId);if(!r)return;
+  if(code)r.code=code;r.name=name;r.phone=phone;r.remark=remark;r.partner=remark;r.enabled=enabled;
+  save();logOp("编辑职员 "+r.code+" "+name)}
+ else{let r={id:"emp"+Date.now()+"_"+Math.floor(Math.random()*1e6),date:new Date().toLocaleDateString(),code,name,phone,remark,partner:remark,enabled,qty:0,amt:0};
+  list.push(r);empNormalize();save();logOp("新增职员 "+r.code+" "+name)}
+ empCloseModal();render()}
+function empToggleEnabled(id){let r=empNormalize().find(x=>x.id==id);if(!r)return;
+ r.enabled=!r.enabled;save();logOp((r.enabled?"启用职员 ":"职员设为离职 ")+r.code+" "+r.name);render()}
+function empSelected(){return empNormalize().filter(r=>empSel.has(r.id))}
+function empBatchEnabled(flag){let sel=empSelected();if(!sel.length)return alert("请先勾选职员");
+ sel.forEach(r=>r.enabled=flag);save();logOp((flag?"批量启用职员 ":"批量设为离职 ")+sel.length+"人");
+ alert("已"+(flag?"启用":"设为离职")+" "+sel.length+" 名职员");render()}
+function empDelete(id){let list=empNormalize();let i=list.findIndex(x=>x.id==id);if(i<0)return;
+ if(!confirm("删除职员「"+list[i].name+"」？删除后进回收站，可恢复"))return;
+ let r=list.splice(i,1)[0];r.from="职员";rows("_trash").push(r);empSel.delete(id);
+ save();logOp("删除职员 "+r.code+" "+r.name);render()}
+function empBatchDelete(){let sel=empSelected();if(!sel.length)return alert("请先勾选要删除的职员");
+ if(!confirm("批量删除所选 "+sel.length+" 名职员？删除后进回收站，可恢复"))return;
+ let list=empNormalize();sel.forEach(r=>{let i=list.findIndex(x=>x.id==r.id);if(i>=0){let x=list.splice(i,1)[0];x.from="职员";rows("_trash").push(x)}});
+ empSel.clear();save();logOp("批量删除职员 "+sel.length+"人");render()}
+function empCsvSplit(line){let out=[],cur="",q=false;
+ for(let i=0;i<line.length;i++){let c=line[i];
+  if(q){if(c=='"'){if(line[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
+  else if(c=='"')q=true;else if(c==","){out.push(cur);cur=""}else cur+=c}
+ out.push(cur);return out.map(x=>x.trim())}
+function empImportText(t){let items=[];
+ t=String(t||"").replace(/^\ufeff/,"").trim();if(!t)return{added:0,skipped:0};
+ if(t.startsWith("[")||t.startsWith("{")){let o=JSON.parse(t);items=Array.isArray(o)?o:(o["职员"]||o.employees||[]);
+  items=items.map(r=>({code:r.code||r["职员编码"]||"",name:r.name||r["职员名称"]||"",phone:r.phone||r.mobile||r["手机号"]||"",remark:r.remark||r["备注"]||"",enabled:!(r.enabled===false||r.status=="离职"||r["启用状态"]=="离职")}))}
+ else{let lines=t.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return{added:0,skipped:0};
+  let head=empCsvSplit(lines[0]);let hasHead=head.some(h=>/编码|名称|手机号|备注|状态|code|name|phone/i.test(h));
+  let idx={code:0,name:1,phone:2,remark:3,status:4};
+  if(hasHead)head.forEach((h,i)=>{if(/编码|code/i.test(h))idx.code=i;else if(/名称|姓名|name/i.test(h))idx.name=i;else if(/手机|电话|phone|mobile/i.test(h))idx.phone=i;else if(/备注|remark/i.test(h))idx.remark=i;else if(/状态|status/i.test(h))idx.status=i});
+  items=lines.slice(hasHead?1:0).map(l=>{let c=empCsvSplit(l);return{code:c[idx.code]||"",name:c[idx.name]||"",phone:c[idx.phone]||"",remark:c[idx.remark]||"",enabled:!/离职|停用/.test(c[idx.status]||"")}})}
+ let list=empNormalize(),added=0,skipped=0;
+ items.forEach(it=>{let name=String(it.name||"").trim();if(!name){skipped++;return}
+  let code=String(it.code||"").trim();
+  if(code&&list.some(r=>r.code==code)){skipped++;return}
+  list.push({id:"emp"+Date.now()+"_"+added+"_"+Math.floor(Math.random()*1e6),date:new Date().toLocaleDateString(),code,name,phone:String(it.phone||"").trim(),remark:String(it.remark||"").trim(),partner:String(it.remark||"").trim(),enabled:it.enabled!==false,qty:0,amt:0});added++});
+ empNormalize();return{added,skipped}}
+function empImport(inp){let f=inp.files[0];if(!f)return;
+ f.text().then(t=>{let r;try{r=empImportText(t)}catch(e){alert("导入失败："+e.message);return}
+  save();logOp("导入职员 "+r.added+"人");empPage=1;render();
+  alert("导入完成：新增 "+r.added+" 名职员"+(r.skipped?"，跳过 "+r.skipped+" 条（名称为空或编码重复）":""))})
+ .catch(e=>alert("导入失败："+e.message));inp.value=""}
+function empDownloadCsv(text,name){let a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/csv"}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function empTemplate(){empDownloadCsv("职员编码,职员名称,手机号,备注,启用状态\nZY001,张三,13800000000,销售部,启用\n","职员导入模板.csv")}
+function empExport(){let list=empFiltered();
+ let csv="职员编码,职员名称,手机号,备注,启用状态\n"+list.map(r=>[r.code,r.name,r.phone,r.remark,r.enabled?"启用":"离职"].map(x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"').join(",")).join("\n");
+ empDownloadCsv(csv,"职员列表.csv");logOp("导出职员CSV "+list.length+"人")}
+/* 列设置弹窗：别名 / 显示开关 / 前移后移 / 同步 / 恢复 / 确定 */
+function empColSettings(){empColDraft=empCols();empColModal()}
+function empColModal(){let w=document.getElementById("empModalWrap");if(!w||!empColDraft)return;
+ w.innerHTML=`<div class="empmodal" onclick="if(event.target==this)empCloseModal()"><div class="box">
+ <h3>列设置（职员列表）</h3>
+ <p style="color:#888;margin:0 0 8px">别名留空显示原列名；关掉显示开关隐藏该列；前移/后移调整列顺序。</p>
+ ${empColDraft.map((c,i)=>`<div class="empcolrow">
+   <span>${escEmp(c.label)}</span>
+   <input type="text" placeholder="别名（留空=原名）" value="${escEmp(c.alias)}" onchange="empColAlias(${i},this.value)">
+   <label class="empswitch"><input type="checkbox" ${c.show?"checked":""} onchange="empColShow(${i},this)">显示</label>
+   <button class="mv" ${i==0?"disabled":""} onclick="empColMove(${i},-1)">↑前移</button>
+   <button class="mv" ${i==empColDraft.length-1?"disabled":""} onclick="empColMove(${i},1)">↓后移</button>
+  </div>`).join("")}
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)">
+  <button onclick="empColConfirm()">确定</button>
+  <button class="alt" onclick="empCloseModal()">取消</button>
+  <button class="alt" onclick="empColSync()">同步到全部账套</button>
+  <button class="alt" onclick="empColRestore()">恢复默认列</button>
+ </div>
+ <p style="color:#888">「确定」只保存到当前账套；「同步到全部账套」把这套列设置同步给全部账套并立即生效；「恢复默认列」先还原草稿，点确定后生效。</p>
+ </div></div>`}
+function empColAlias(i,val){if(empColDraft&&empColDraft[i])empColDraft[i].alias=val.trim()}
+function empColShow(i,cb){if(empColDraft&&empColDraft[i])empColDraft[i].show=cb.checked}
+function empColMove(i,dir){if(!empColDraft)return;let j=i+dir;
+ if(j<0||j>=empColDraft.length)return;
+ let t=empColDraft[i];empColDraft[i]=empColDraft[j];empColDraft[j]=t;empColModal()}
+function empColRestore(){empColDraft=EMP_COLS_DEF.map(x=>({key:x.key,label:x.label,alias:"",show:true}));empColModal()}
+function empColConfirm(){if(!empColDraft)return;
+ if(!empColDraft.some(c=>c.show))return alert("至少保留一列显示");
+ db._empCols=JSON.parse(JSON.stringify(empColDraft));save();logOp("职员列设置（别名/显示/顺序）");
+ empCloseModal();render()}
+function empColSync(){if(!empColDraft)return;
+ if(!empColDraft.some(c=>c.show))return alert("至少保留一列显示");
+ Object.keys(workspace.dbs).forEach(id=>{workspace.dbs[id]=workspace.dbs[id]||{};workspace.dbs[id]._empCols=JSON.parse(JSON.stringify(empColDraft))});
+ db._empCols=JSON.parse(JSON.stringify(empColDraft));save();logOp("职员列设置同步到全部账套");
+ empCloseModal();render();alert("列设置已同步到全部账套")}
+
+
+/* ===== v2.6.0 权限设置页1:1复刻：新增用户/移交/角色/数据授权/授权/查看帮助 ===== */
+const PERM_MODULES=["采购","销售","库存","资金","资料","设置"];
+function permTypes(){if(!Array.isArray(db.userTypes)||!db.userTypes.length)db.userTypes=["管理员","销售","采购","仓库","财务","普通用户"];return db.userTypes}
+function permRolePerms(){if(!db.rolePerms||typeof db.rolePerms!="object")db.rolePerms={};
+ permTypes().forEach(t=>{if(!db.rolePerms[t]){db.rolePerms[t]={};PERM_MODULES.forEach(m=>db.rolePerms[t][m]=true)}});
+ return db.rolePerms}
+function permUsers(){let list=rows("_users");
+ list.forEach((r,i)=>{if(!r.id)r.id="usr"+Date.now()+"_"+i+"_"+Math.floor(Math.random()*1e6);
+  if(r.type==null)r.type=r.role||"普通用户";if(r.phone==null)r.phone="";if(r.remark==null)r.remark="";
+  if(!r.dataAuth)r.dataAuth={accounts:"all",modules:PERM_MODULES.slice()}});
+ return list}
+function renderPerm(v){let list=permUsers();permTypes();permRolePerms();
+ v.innerHTML=`<div class="card">
+ <div class="empbar">
+  <button class="ebtn pri" onclick="permAdd()">新增用户</button>
+  <button class="ebtn" onclick="permTransfer()">移交</button>
+  <button class="ebtn" onclick="permRoles()">角色</button>
+  <button class="ebtn" onclick="permDataAuth()">数据授权</button>
+  <button class="ebtn" onclick="permAuthorize()">授权</button>
+  <button class="ebtn" onclick="permHelp()">查看帮助</button>
+  <button class="emprefresh" title="刷新" onclick="render()">↻</button>
+ </div>
+ <table class="emptable"><tr><th style="width:70px">序号</th><th>姓名</th><th>手机号</th><th>类型</th><th>备注</th><th>操作</th></tr>
+ ${list.map((r,i)=>`<tr><td>${i+1}</td><td>${escEmp(r.name)}</td><td>${escEmp(r.phone)}</td><td>${escEmp(r.type)}</td><td>${escEmp(r.remark)}</td>
+  <td><span class="empops"><button onclick="permEdit('${r.id}')">编辑</button><button class="del" onclick="permDelete('${r.id}')">删除</button></span></td></tr>`).join("")
+  ||'<tr><td class="empempty" colspan="6">暂无数据</td></tr>'}
+ </table>
+ <div class="empfoot"><span>共${list.length}条数据</span></div>
+ <div id="permModalWrap"></div></div>`}
+function permWrap(html){let w=document.getElementById("permModalWrap");if(w)w.innerHTML=html}
+function permClose(){permWrap("")}
+function permModal(title,body){permWrap(`<div class="empmodal" onclick="if(event.target==this)permClose()"><div class="box"><h3>${title}</h3>${body}</div></div>`)}
+let permEditId="";
+function permForm(r){permEditId=r?r.id:"";
+ permModal(r?"编辑用户":"新增用户",`
+ <label>姓名 *<input id="perm_f_name" value="${escEmp(r?r.name:"")}" placeholder="请输入姓名"></label>
+ <label>手机号<input id="perm_f_phone" value="${escEmp(r?r.phone:"")}" placeholder="请输入手机号"></label>
+ <label>类型<select id="perm_f_type">${permTypes().map(t=>`<option ${r&&r.type==t?"selected":""}>${escEmp(t)}</option>`).join("")}</select></label>
+ <label>备注<input id="perm_f_remark" value="${escEmp(r?r.remark:"")}" placeholder="备注"></label>
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)"><button onclick="permSaveForm()">保存</button><button class="alt" onclick="permClose()">取消</button></div>`);
+ let n=document.getElementById("perm_f_name");if(n)n.focus()}
+function permAdd(){permForm(null)}
+function permEdit(id){let r=permUsers().find(x=>x.id==id);if(r)permForm(r)}
+function permSaveForm(){let name=document.getElementById("perm_f_name").value.trim();
+ if(!name)return alert("请填姓名");
+ let phone=document.getElementById("perm_f_phone").value.trim();
+ if(phone&&!/^[0-9+\-\s]{7,20}$/.test(phone))return alert("手机号格式不正确");
+ let type=document.getElementById("perm_f_type").value;
+ let remark=document.getElementById("perm_f_remark").value.trim();
+ let list=permUsers();
+ if(phone&&list.some(r=>r.phone==phone&&r.id!=permEditId))return alert("该手机号已有用户");
+ if(permEditId){let r=list.find(x=>x.id==permEditId);if(!r)return;
+  r.name=name;r.phone=phone;r.type=type;r.remark=remark;save();logOp("编辑用户 "+name+"（"+type+"）")}
+ else{list.push({id:"usr"+Date.now()+"_"+Math.floor(Math.random()*1e6),name,phone,type,remark,date:new Date().toLocaleDateString(),dataAuth:{accounts:"all",modules:PERM_MODULES.slice()}});
+  save();logOp("新增用户 "+name+"（"+type+"）")}
+ permClose();render()}
+function permDelete(id){let list=permUsers();let i=list.findIndex(x=>x.id==id);if(i<0)return;
+ if(!confirm("删除用户「"+list[i].name+"」？"))return;
+ let r=list.splice(i,1)[0];r.from="_users";rows("_trash").push(r);
+ save();logOp("删除用户 "+r.name);render()}
+function permUserOptions(sel){return permUsers().map(r=>`<option value="${r.id}" ${r.id==sel?"selected":""}>${escEmp(r.name)}（${escEmp(r.type)}${r.phone?" "+escEmp(r.phone):""}）</option>`).join("")}
+function permNeedUsers(){if(!permUsers().length){alert("还没有用户，请先点「新增用户」");return true}return false}
+function permTransfer(){if(permNeedUsers())return;
+ permModal("移交",`<p style="color:#666;line-height:1.8">把管理员身份和数据授权移交给另一位用户：接收人变为管理员并接手原管理员的数据授权，原管理员变为普通用户。</p>
+ <label>原管理员（移交人）<select id="perm_t_from">${permUserOptions((permUsers().find(r=>r.type=="管理员")||{}).id)}</select></label>
+ <label>接收人<select id="perm_t_to">${permUserOptions("")}</select></label>
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)"><button onclick="permDoTransfer()">确认移交</button><button class="alt" onclick="permClose()">取消</button></div>`)}
+function permDoTransfer(){let from=permUsers().find(r=>r.id==document.getElementById("perm_t_from").value);
+ let to=permUsers().find(r=>r.id==document.getElementById("perm_t_to").value);
+ if(!from||!to)return alert("请选择移交人和接收人");
+ if(from.id==to.id)return alert("移交人和接收人不能是同一个人");
+ if(!confirm("确认把管理员移交给「"+to.name+"」？「"+from.name+"」将变为普通用户"))return;
+ to.dataAuth=JSON.parse(JSON.stringify(from.dataAuth||{accounts:"all",modules:PERM_MODULES.slice()}));
+ to.type="管理员";from.type="普通用户";
+ save();logOp("管理员移交 "+from.name+" → "+to.name);permClose();render();
+ alert("移交完成："+to.name+" 已是管理员，"+from.name+" 已变为普通用户")}
+function permRoles(){let perms=permRolePerms();
+ permModal("角色",`<p style="color:#666">勾选每个角色可操作的模块，保存后生效于角色权限记录。</p>
+ ${permTypes().map(t=>`<div style="border-bottom:1px solid #eee;padding:10px 0">
+   <b>${escEmp(t)}</b>
+   <span style="float:right"><button class="mv" onclick="permDelRole('${escEmp(t)}')">删除角色</button></span>
+   <div style="margin-top:8px">${PERM_MODULES.map(m=>`<label class="empswitch" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-role="${escEmp(t)}" data-mod="${m}" ${perms[t][m]?"checked":""}>${m}</label>`).join("")}</div>
+  </div>`).join("")}
+ <label>新增角色<input id="perm_new_role" placeholder="如 库管、会计"></label>
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)">
+  <button onclick="permAddRole()">新增角色</button>
+  <button onclick="permSaveRoles()">保存角色权限</button>
+  <button class="alt" onclick="permClose()">关闭</button>
+ </div>`)}
+function permAddRole(){let n=document.getElementById("perm_new_role").value.trim();
+ if(!n)return alert("请填角色名称");
+ if(permTypes().includes(n))return alert("已有该角色");
+ db.userTypes.push(n);permRolePerms();save();logOp("新增角色 "+n);permRoles();render()}
+function permDelRole(t){if(t=="管理员")return alert("管理员角色不能删除");
+ if(permUsers().some(r=>r.type==t))return alert("还有用户是「"+t+"」类型，先把他们改成其他类型再删角色");
+ if(!confirm("删除角色「"+t+"」？"))return;
+ db.userTypes=permTypes().filter(x=>x!=t);if(db.rolePerms)delete db.rolePerms[t];
+ save();logOp("删除角色 "+t);permRoles();render()}
+function permSaveRoles(){let perms=permRolePerms();
+ document.querySelectorAll("input[data-role]").forEach(cb=>{perms[cb.dataset.role][cb.dataset.mod]=cb.checked});
+ save();logOp("保存角色权限");permClose();render();alert("角色权限已保存")}
+function permDataAuth(){if(permNeedUsers())return;
+ permModal("数据授权",`<label>用户<select id="perm_da_user" onchange="permDataAuth()">${permUserOptions(permDataAuth._sel)}</select></label>
+ <div id="perm_da_body"></div>`);
+ let sel=document.getElementById("perm_da_user");if(sel)permDataAuth._sel=sel.value;
+ let u=permUsers().find(r=>r.id==permDataAuth._sel)||permUsers()[0];if(!u)return;
+ permDataAuth._sel=u.id;if(sel)sel.value=u.id;
+ let da=u.dataAuth||{accounts:"all",modules:PERM_MODULES.slice()};
+ let body=document.getElementById("perm_da_body");if(!body)return;
+ body.innerHTML=`<p style="color:#666">给「${escEmp(u.name)}」授权可看的账套和模块：</p>
+ <label class="empswitch"><input type="checkbox" id="perm_da_all" ${da.accounts=="all"?"checked":""}>全部账套</label>
+ <div style="margin:10px 0">${acctStore.accounts.map(a=>`<label class="empswitch" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-acct="${a.id}" ${da.accounts=="all"||(Array.isArray(da.accounts)&&da.accounts.includes(a.id))?"checked":""}>${escEmp(a.name)}</label>`).join("")}</div>
+ <div style="margin:10px 0">${PERM_MODULES.map(m=>`<label class="empswitch" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-damod="${m}" ${(da.modules||[]).includes(m)?"checked":""}>${m}</label>`).join("")}</div>
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)"><button onclick="permSaveDataAuth()">保存数据授权</button><button class="alt" onclick="permClose()">取消</button></div>`}
+function permSaveDataAuth(){let u=permUsers().find(r=>r.id==permDataAuth._sel);if(!u)return;
+ let all=document.getElementById("perm_da_all").checked;
+ let accts=[];document.querySelectorAll("input[data-acct]").forEach(cb=>{if(cb.checked)accts.push(cb.dataset.acct)});
+ let mods=[];document.querySelectorAll("input[data-damod]").forEach(cb=>{if(cb.checked)mods.push(cb.dataset.damod)});
+ u.dataAuth={accounts:all?"all":accts,modules:mods};
+ save();logOp("数据授权 "+u.name+" 账套"+(all?"全部":accts.length+"个")+" 模块"+mods.join("/"));
+ permClose();render();alert("已给「"+u.name+"」保存数据授权")}
+function permAuthorize(){if(permNeedUsers())return;
+ permModal("授权",`<p style="color:#666;line-height:1.8">给用户授权类型（角色）：授权后该用户按所选角色的模块权限记录执行分工。</p>
+ <label>用户<select id="perm_au_user">${permUserOptions("")}</select></label>
+ <label>授权类型<select id="perm_au_type">${permTypes().map(t=>`<option>${escEmp(t)}</option>`).join("")}</select></label>
+ <div class="btns" style="grid-template-columns:repeat(2,1fr)"><button onclick="permDoAuthorize()">确认授权</button><button class="alt" onclick="permClose()">取消</button></div>`)}
+function permDoAuthorize(){let u=permUsers().find(r=>r.id==document.getElementById("perm_au_user").value);
+ if(!u)return alert("请选择用户");
+ u.type=document.getElementById("perm_au_type").value;
+ save();logOp("授权 "+u.name+" 为 "+u.type);permClose();render();
+ alert("已授权「"+u.name+"」为"+u.type)}
+function permHelp(){permModal("权限设置帮助",`<div style="line-height:1.9">
+ <p><b>新增用户</b>：填姓名、手机号、类型（管理员/销售/采购/仓库/财务/普通用户，也可先在「角色」里新增）、备注。</p>
+ <p><b>编辑/删除</b>：表格操作列，删除进回收站可恢复。</p>
+ <p><b>移交</b>：把管理员身份和数据授权移交给另一位用户，原管理员变为普通用户，换负责人时用。</p>
+ <p><b>角色</b>：新增/删除角色，勾选每个角色可操作的模块（采购/销售/库存/资金/资料/设置）。</p>
+ <p><b>数据授权</b>：给某个用户授权可看的账套（全部或指定）和模块。</p>
+ <p><b>授权</b>：给某个用户授权类型（角色）。</p>
+ <p style="color:#888">说明：HTML单机版不用登录，权限设置用于记录人员分工和授权范围，不会拦截本机操作；需要多人登录强制权限，请用PC服务器版（管理员后台建账号分配账套）。</p>
+ </div><div class="btns"><button onclick="permClose()">知道了</button></div>`)}
+
+function render(){let v=document.getElementById("view");if(sub=="权限设置"){renderPerm(v);return}if(sub=="职员"){renderEmp(v);return}if(sub=="本机数据管理"){renderLocal(v);return}
 if(sub=="缓存设置"){renderCache(v);return}
 if(sub=="账套管理"){v.innerHTML=`<div class="card"><div style="display:flex;gap:18px;align-items:center;margin-bottom:16px"><button class="newacct" onclick="newAccount()">新建账套</button><span>当前账套数量 <b style="color:#1a9be0">${acctStore.accounts.length}</b> 个</span></div>
 <div class="acctgrid">${acctStore.accounts.map(a=>`<div class="acctcard">${a.id==acctStore.currentId?'<div class="ribbon">使用中</div>':''}<h3>${a.name}${a.lock?' 🔒':''}</h3><p>服务类型：进销存</p><p>启用时间：${a.created}</p>
@@ -162,8 +537,8 @@ if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].
 v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${(rows("商品").length+rows("商品资料").length)}</b></div><div class="metric">客户数量<br><b>${(rows("客户").length+rows("客户资料").length)}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库单')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','商品库存余额表')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="使用教程"){v.innerHTML=`<div class="card"><h2>使用教程（文档版）</h2><pre style="white-space:pre-wrap;line-height:1.8">${TUTORIAL}</pre><div class="btns"><button onclick="exportTutorial()">导出TXT</button><button class="alt" onclick="window.print()">打印教程</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
-if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v2.5.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.3.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留；v2.5.0 设置→缓存设置、缓存一键备份到各大云盘、打开弹窗提醒缓存设置、已设置跳过。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v2.6.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.3.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留；v2.5.0 设置→缓存设置、缓存一键备份到各大云盘、打开弹窗提醒缓存设置、已设置跳过；v2.6.0 职员列表1:1复刻柠檬云（新增/导入/启用/批量删除/显示离职/搜索/编码名称手机号备注状态操作/分页300）+列设置弹窗（别名/显示开关/前移后移/同步到全部账套/恢复默认/确定）；权限设置页1:1复刻（新增用户/移交/角色/数据授权/授权/查看帮助/序号姓名手机号类型备注编辑删除）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};workspace.dbs[curAcct().id]=db;save();render()}">清空数据</button></div></div>`;return}
 if(sub=="库存查询"||sub=="库存报表"||sub=="商品库存余额表"){let stock={};[...rows("商品期初库存"),...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
@@ -262,8 +637,8 @@ let k=sub,list=rows(k);
 v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
 function logOp(s){rows("_log").unshift({date:new Date().toLocaleString(),name:s});save()}
 function downloadJson(obj,name){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v2.5.0.json");logOp("导出当前账套备份")}
-function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"2.5.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v2.5.0.json");logOp("导出全部账套备份")}
+function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v2.6.0.json");logOp("导出当前账套备份")}
+function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"2.6.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v2.6.0.json");logOp("导出全部账套备份")}
 function restore(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{let o;try{o=JSON.parse(t)}catch(e){alert("导入失败：不是有效的备份JSON文件");return}
   let w=o&&o.workspace?o.workspace:o;
   if(validWorkspace(w)){if(!confirm("检测到全部账套备份（"+w.acctStore.accounts.length+" 个账套），导入将覆盖本机全部数据，确定吗？"))return;
@@ -277,8 +652,8 @@ function addRow(k){if(db.closed)return alert("已结账，请先反结账");let 
 function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-const TUTORIAL=`晓寒进销存平台 v2.5.0 HTML单机版 使用教程
-一、打开就用：双击「晓寒进销存-v2.5.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
+const TUTORIAL=`晓寒进销存平台 v2.6.0 HTML单机版 使用教程
+一、打开就用：双击「晓寒进销存-v2.6.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
 二、数据存哪：全部数据自动保存在本机浏览器（localStorage），每次保存顶栏显示「已存本机+时间」。注意：数据跟浏览器走，换电脑/换浏览器/清理浏览器缓存前，必须先导出备份。
 三、备份恢复：设置→备份与恢复→导出全部账套备份（JSON文件存U盘/网盘）；新电脑打开单机版后在同一页导入恢复。设置→本机数据管理可看占用大小、立即保存、清空本机数据。
 缓存设置与云盘备份：打开单机版时弹窗提醒缓存设置（手机端为底部横幅，不强制弹窗），点「已设置，跳过」后不再每次提醒；设置→缓存设置可设默认云盘、备份提醒天数、开关提醒，并一键备份到百度网盘/阿里云盘/夸克网盘/腾讯微云/115网盘/迅雷网盘/Google云盘/OneDrive——点击后自动下载缓存备份文件并打开对应网盘网页，把刚下载的文件上传到网盘即可（网页不能替你登录网盘直接上传）；恢复时从网盘下载备份文件，再到设置→备份与恢复导入。
@@ -287,15 +662,15 @@ const TUTORIAL=`晓寒进销存平台 v2.5.0 HTML单机版 使用教程
 六、销售：销售订单→出库单→退货单，报表看明细/汇总/收款一览/利润/排行；电商订单单独管理。
 七、库存：入库/出库/调拨/盘点/BOM/组装拆卸，库存=期初+入库-出库，调拨不改总量；负库存/有量无成本在结存成本异常查询里提示。
 八、资金：收款/付款/核销/转账/其他收支，应收=期初+销售-已收，应付=期初+采购-已付。
-九、资料：商品/仓库/客户/供应商/职员/账户/计量单位/价格/期初，先建资料再开单。
-十、设置：账套管理/系统参数/权限/打印模板/编码规则/日志/备份恢复/结账反结账/回收站/本机数据管理/缓存设置/使用教程。结账后不能新增单据，反结账恢复。
+九、资料：商品/仓库/客户/供应商/职员/账户/计量单位/价格/期初，先建资料再开单。职员列表（资料→职员）：新增/导入（CSV/JSON，可下载模板）/启用▾（启用所选、所选设为离职）/批量删除（进回收站）/显示离职职员开关/右上角按名称搜索（也可搜编码、手机号）/刷新；表格列职员编码、职员名称、手机号、备注、启用状态、操作（编辑/设为离职或启用/删除），勾选可批量操作；底部分页默认每页300条，可改10/20/50/100/300并跳页。表头右上角⚙列设置：每列可填别名、开关显示、前移/后移调顺序，确定保存到当前账套，同步到全部账套一键同步，恢复默认列还原。旧版职员数据自动补编码ZY001起、默认启用。
+十、设置：账套管理/系统参数/权限设置（新增用户/移交/角色/数据授权/授权/查看帮助，表格序号/姓名/手机号/类型/备注/编辑/删除；单机版记录分工不拦截操作，强制权限用PC服务器版）/打印模板/编码规则/日志/备份恢复/结账反结账/回收站/本机数据管理/缓存设置/使用教程。结账后不能新增单据，反结账恢复。
 十一、手机与折叠屏：手机单栏、二折叠展开双栏、三折叠展开宽屏，展开/折叠自动适配，内容不丢失；底部上滑/扫码/下滑。扫码摄像头在本地文件打开时可能被浏览器限制，可手动粘贴编码。
 十二、常见问题：数据不见了先确认是不是换了浏览器/清了缓存，有备份就导入恢复；保存失败多半是浏览器存储满，先导出备份再清理；不要同时开两个窗口改同一账套。`;
 function exportTutorial(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([TUTORIAL],{type:"text/plain"}));a.download="晓寒进销存-使用教程.txt";a.click()}
 function foldState(){let r=innerWidth/Math.max(innerHeight,1);document.body.classList.toggle("fold-open",innerWidth>820&&r>0.65);document.body.classList.toggle("fold-closed",innerWidth<=820)}addEventListener("resize",foldState);addEventListener("orientationchange",foldState);foldState();
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v2.5.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v2.5.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
-document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();let b=document.querySelector(".btns button");b&&b.click()}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v2.6.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v2.6.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();if(sub=="职员"){empAdd()}else{let b=document.querySelector(".btns button");b&&b.click()}}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
 
 let tplDoc="采购订单";
@@ -312,7 +687,7 @@ function delTpl(i){let list=tplList(tplDoc);if(list[i].def&&list.length>1){alert
 function defTpl(i){tplList(tplDoc).forEach((t,j)=>t.def=j==i);db.tpl=tplList(tplDoc)[i].name;save();logOp("设为默认打印模板 "+tplDoc);render()}
 function previewTpl(){let t=tplList(tplDoc).find(x=>x.def)||tplList(tplDoc)[0];if(!t){alert("暂无模板");return}let w=window.open("","_blank");w.document.write(`<h2>${t.head||db.company||""} ${tplDoc}</h2><p>模板：${t.name}</p><table border="1" cellspacing="0" cellpadding="8"><tr><th>商品</th><th>数量</th>${t.showAmt?"<th>金额</th>":""}${t.showDisc?"<th>折扣率</th><th>折扣额</th>":""}</tr><tr><td>示例商品</td><td>1</td>${t.showAmt?"<td>100.00</td>":""}${t.showDisc?"<td>0%</td><td>0.00</td>":""}</tr></table>`);w.document.close();w.print()}
 
-/* ===== v2.5.0 98页清单1:1复刻增强层 ===== */
+/* ===== 98页清单1:1复刻增强层 ===== */
 const DOCS200=["采购订单","采购入库单","采购退货单","销售订单","销售出库单","销售退货单","调拨单","盘点单","其他入库单","其他出库单","BOM表","组装单","拆卸单","成本调整单","收款单","付款单","核销单","其他收入单","其他支出单","转账单","电商订单列表","电商售后单列表"];
 const PARTNER200={"采购":"供应商","销售":"客户","资金":"往来单位/账户","库存":"仓库","资料":"分类/备注"};
 let page200=1;
@@ -327,7 +702,7 @@ function enhance200(){let v=document.getElementById("view");if(!v||v.dataset.enh
   v.insertAdjacentHTML("beforeend",`<div class="card"><h2>近7天采购/销售趋势</h2>${trend.map(t=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:70px">${t.d}</span><span style="background:#1677ff;height:14px;width:${Math.round(t.sale/mx*45)}%"></span>销售¥${money(t.sale)}<span style="background:#fa8c16;height:14px;width:${Math.round(t.buy/mx*45)}%"></span>采购¥${money(t.buy)}</div>`).join("")}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="card"><h2>销售排行 TOP5</h2><table><tr><th>商品</th><th>销售金额</th></tr>${top.map(x=>`<tr><td>${esc200(x[0])}</td><td>¥${money(x[1])}</td></tr>`).join("")||'<tr><td colspan="2">暂无销售数据</td></tr>'}</table></div><div class="card"><h2>预警</h2><p>低库存（≤5）：${low.length?low.map(x=>esc200(x[0])+"("+x[1]+")").join("、"):"无"}</p><p>应收余额：¥${money(recv)}　应付余额：¥${money(pay)}</p><div class="btns"><button onclick="go('库存','商品库存余额表')">查看库存</button><button class="alt" onclick="go('资金','往来单位欠款表')">往来欠款</button></div></div></div>`);return}
  if(DOCS200.includes(sub)&&document.getElementById("f_name")){let card=v.querySelector(".card");let fp=document.getElementById("f_partner");if(fp)fp.placeholder=PARTNER200[cur]||"往来单位";
   card.insertAdjacentHTML("afterbegin",`<div class="btns" style="grid-template-columns:repeat(4,1fr)"><button onclick="saveDoc200(false)">保存</button><button onclick="saveDoc200(true)">保存并新增</button><button class="alt" onclick="auditDoc200()">审核</button><button class="alt" onclick="printDoc200()">打印</button></div><div class="form"><input id="d_no" placeholder="单据编号（留空自动）"><input id="d_date" type="date"><input id="d_wh" placeholder="仓库"><input id="d_handler" placeholder="经手人"><input id="d_price" type="number" placeholder="单价" oninput="let q=+document.getElementById('f_qty').value||0;document.getElementById('f_amt').value=(q*this.value).toFixed(2)"><input id="d_remark" placeholder="备注"></div>`);return}
- if(cur=="资料"&&sub){let tree=GROUPS["资料"].map(g=>`<h4>${g[0]}</h4>${g[1].map(x=>`<button style="display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:${x==sub?"#1677ff":"#fff"};color:${x==sub?"#fff":"#222"};cursor:pointer" onclick="go('资料','${x}')">${x}</button>`).join("")}`).join("");let old=v.innerHTML;v.innerHTML=`<div style="display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:start"><div class="card" style="padding:10px">${tree}</div><div>${old}</div></div>`}
+ if(cur=="资料"&&sub&&sub!="职员"){let tree=GROUPS["资料"].map(g=>`<h4>${g[0]}</h4>${g[1].map(x=>`<button style="display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:${x==sub?"#1677ff":"#fff"};color:${x==sub?"#fff":"#222"};cursor:pointer" onclick="go('资料','${x}')">${x}</button>`).join("")}`).join("");let old=v.innerHTML;v.innerHTML=`<div style="display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:start"><div class="card" style="padding:10px">${tree}</div><div>${old}</div></div>`}
  let isList=sub.endsWith("列表"),isReport=/(表|对账单|一览|查询|重算成本|异常)/.test(sub);
  if((isList||isReport)&&v.querySelector("table")){let card=v.querySelector(".card");card.insertAdjacentHTML("afterbegin",`<div class="form"><input id="flt_q" placeholder="关键字筛选（名称/单位/编号）"><input id="flt_from" type="date"><input id="flt_to" type="date"><button onclick="page200=1;filterTable200()">查询</button></div><div class="btns">${isList?`<button onclick="go('${cur}','${sub.replace(/列表$/,"")}')">新增</button><button class="alt" onclick="batchAudit200()">批量审核</button>`:""}<button class="alt" onclick="exportCsv('${sub.replace(/列表$/,"")}')">导出CSV</button><button class="alt" onclick="printDoc200()">打印</button></div>`);
   let tbl=v.querySelector("table");let trs=[...tbl.querySelectorAll("tr")].slice(1);let cols=tbl.querySelectorAll("tr th").length;let sums=Array(cols).fill(0),has=Array(cols).fill(false);trs.forEach(tr=>[...tr.children].forEach((td,i)=>{let n=parseFloat(td.textContent.replace(/[¥,]/g,""));if(!isNaN(n)&&/^-?[\d.,¥]+$/.test(td.textContent.trim())){sums[i]+=n;has[i]=true}}));tbl.insertAdjacentHTML("beforeend",`<tr style="font-weight:bold;background:#e8f0fe"><td>合计</td>${sums.slice(1).map((n,i)=>`<td>${has[i+1]?money(n):""}</td>`).join("")}</tr>`);
@@ -365,7 +740,7 @@ function useScan210(txt){txt=(txt||'').trim();if(!txt)return alert('内容为空
 </script>
 
 <script>
-/* v2.5.0 单机版顶栏状态 + 本机数据管理 */
+/* v2.6.0 单机版顶栏状态 + 本机数据管理 */
 (function(){let topEl=document.querySelector(".top");if(topEl){let s=document.createElement("span");s.id="saveBadge";s.style.cssText="color:#159947;font-weight:bold;padding:8px 2px";s.textContent=lsOK?"● 单机版·数据存本机":"⚠ 本机存储不可用，请导出备份";topEl.appendChild(s)}})();
 save();
 function localStats(){let raw=lsGet(LS_KEY)||"";let rowsTotal=0,keys=0;
@@ -392,8 +767,8 @@ function localClearAll(){if(!confirm("清空本机全部账套数据？清空前
 </script>
 
 <script>
-/* ===== v2.5.0 缓存设置 + 一键备份各大云盘 + 打开弹窗提醒/已设置跳过 ===== */
-const CACHE_KEY="xiaohan-jinxiaocun-cache-settings-v250";
+/* ===== 缓存设置 + 一键备份各大云盘 + 打开弹窗提醒/已设置跳过 ===== */
+const CACHE_KEY="xiaohan-jinxiaocun-cache-settings-v250" /* 沿用v2.5.0键，缓存设置不丢失 */;
 const CLOUDS250=[
  ["百度网盘","https://pan.baidu.com/"],
  ["阿里云盘","https://www.alipan.com/"],
@@ -415,9 +790,9 @@ function cacheShouldRemind(now){let s=cacheLoad();now=now||Date.now();
  if(!base)return true;
  return now-base>=s.freqDays*86400000}
 function cacheFileName(){let d=new Date(),p=n=>String(n).padStart(2,"0");
- return "晓寒进销存缓存备份-全部账套-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-v2.5.0.json"}
+ return "晓寒进销存缓存备份-全部账套-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-v2.6.0.json"}
 function cacheBackupObj(){workspace.dbs[curAcct().id]=db;save();
- return{app:"晓寒进销存平台",version:"2.5.0",kind:"standalone-all",cacheBackup:true,exportedAt:new Date().toISOString(),workspace}}
+ return{app:"晓寒进销存平台",version:"2.6.0",kind:"standalone-all",cacheBackup:true,exportedAt:new Date().toISOString(),workspace}}
 function cloudBackup(name){let c=CLOUDS250.find(x=>x[0]==name)||CLOUDS250[0];
  let fname=cacheFileName();
  try{window.open(c[1],"_blank")}catch(e){}
