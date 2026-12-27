@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v1.4.0 HTML版</title>
+<title>晓寒进销存平台 v1.5.0 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f3f5f4}
 #app{display:flex;min-height:100vh}nav{width:118px;background:#06351f;color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -17,9 +17,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#eaf4ee;p
 input{padding:9px;border:1px solid #ccc;border-radius:4px;width:100%}
 .form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#fff;padding:18px;border-radius:6px}.metric b{font-size:26px;color:#159947}
+.acctsel{padding:8px;border:1px solid #ccc;border-radius:4px;min-width:200px;width:auto}
+.linkbtn{background:none;border:0;color:#1a7fd4;font-size:15px;cursor:pointer;padding:8px 4px}
+.acctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.acctcard{background:#fff;border:1px solid #e3e8e5;border-radius:6px;padding:20px;position:relative;overflow:hidden}
+.acctcard .ribbon{position:absolute;right:-34px;top:14px;transform:rotate(38deg);background:#fdebd7;color:#d98a2b;padding:4px 42px;font-size:13px}
+.acctcard h3{margin:0 0 18px;font-size:18px;font-weight:500}
+.acctcard p{color:#333;margin:8px 0}
+.acctcard .ops{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.acctcard .ops button{padding:8px 18px;background:#fff;border:1px solid #ccc;border-radius:4px;cursor:pointer}
+.acctcard .ops button:hover{border-color:#159947;color:#159947}
+.newacct{background:#1a9be0;color:#fff;border:0;border-radius:4px;padding:10px 22px;font-size:15px;cursor:pointer}
 @media(max-width:700px){nav{width:76px}.sub{left:100%}.btns,.form,.metrics{grid-template-columns:repeat(2,1fr)}}</style></head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v1.4.0</b><span>账套：默认公司</span><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v1.5.0</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
 const GROUPS={
 "采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"]]],
@@ -27,26 +38,64 @@ const GROUPS={
 "库存":[["库存单据",["调拨单","盘点单","其他入库单","其他出库单","BOM表","组装单","拆卸单"]],["库存列表",["调拨单列表","盘点单列表","其他入库单列表","其他出库单列表","BOM表列表","组装单列表","拆卸单列表"]],["库存报表",["商品库存余额表","纵向库存余额表","商品收发明细表","商品收发汇总表"]],["存货核算",["成本调整单","成本调整单列表","重算成本","成本计算表","入库成本调整","结存成本异常查询"]]],
 "资金":[["资金单据",["收款单","付款单","核销单","其他收入单","其他支出单","转账单"]],["资金列表",["收款单列表","付款单列表","核销单列表","其他收入单列表","其他支出单列表","转账单列表"]],["资金报表",["往来单位欠款表","往来单位一览表","客户对账单","供应商对账单","应收账款明细表","应付账款明细表","其他收支明细表","现金银行报表","利润表","采购销售费用表"]]],
 "资料":[["基础资料",["商品","仓库","客户","供应商","职员","账户管理","辅助资料","计量单位","辅助属性","客户商品资料"]],["价格设置",["商品价格资料","价格查询","价格取数规则"]],["期初录入",["商品期初库存","客户期初余额","供应商期初余额"]]],
-"设置":[["系统设置",["系统参数","权限设置","打印模板","编码规则设置","高级打印模板","操作日志","备份与恢复","结账/反结账","回收站","重新初始化","快捷键","帮助","开发者文档"]]]};
+"设置":[["系统设置",["账套管理","系统参数","权限设置","打印模板","编码规则设置","高级打印模板","操作日志","备份与恢复","结账/反结账","回收站","重新初始化","快捷键","帮助","开发者文档"]]]};
 const MENUS={"首页":[]};for(let k in GROUPS)MENUS[k]=GROUPS[k].flatMap(g=>g[1]);
 let cur="首页",sub="",tabs=["首页"],subMenu="";
-let db=JSON.parse(localStorage.getItem("jxc-v100")||"{}");
-function save(){localStorage.setItem("jxc-v100",JSON.stringify(db))}
+let acctStore=JSON.parse(localStorage.getItem("jxc-accounts-v150")||"null");
+if(!acctStore||!acctStore.accounts||!acctStore.accounts.length){
+  let oldDb=JSON.parse(localStorage.getItem("jxc-v100")||"{}");
+  let first={id:"a"+Date.now(),name:oldDb.company||"默认公司",created:new Date().toISOString().slice(0,10),lock:""};
+  acctStore={accounts:[first],currentId:first.id};
+  localStorage.setItem("jxc-data-"+first.id,JSON.stringify(oldDb));
+  localStorage.setItem("jxc-accounts-v150",JSON.stringify(acctStore));
+}
+let curAcct=()=>acctStore.accounts.find(a=>a.id==acctStore.currentId)||acctStore.accounts[0];
+let db=JSON.parse(localStorage.getItem("jxc-data-"+curAcct().id)||"{}");
+function save(){localStorage.setItem("jxc-data-"+curAcct().id,JSON.stringify(db));localStorage.setItem("jxc-accounts-v150",JSON.stringify(acctStore))}
+function hashPw(p){let h=0;for(let i=0;i<p.length;i++)h=(h*31+p.charCodeAt(i))>>>0;return "h"+h}
+function renderAcctSel(){let el=document.getElementById("acctSel");if(el)el.innerHTML=acctStore.accounts.map(a=>`<option value="${a.id}" ${a.id==acctStore.currentId?"selected":""}>${a.name}${a.lock?" 🔒":""}</option>`).join("")}
+function switchAccount(id){if(id==acctStore.currentId){renderAcctSel();return}
+  let a=acctStore.accounts.find(x=>x.id==id);if(!a)return;
+  if(a.lock){let p=prompt("账套「"+a.name+"」已设密码锁，请输入密码");if(p==null||hashPw(p)!=a.lock){alert("密码不正确，未切换");renderAcctSel();return}}
+  save();acctStore.currentId=id;db=JSON.parse(localStorage.getItem("jxc-data-"+id)||"{}");
+  localStorage.setItem("jxc-accounts-v150",JSON.stringify(acctStore));
+  cur="首页";sub="";tabs=["首页"];renderAcctSel();renderNav();render();alert("已切换到账套："+a.name)}
+function newAccount(){let name=prompt("新建账套名称（公司名称）");if(!name||!name.trim())return;name=name.trim();
+  if(acctStore.accounts.some(a=>a.name==name))return alert("已有同名账套");
+  save();let a={id:"a"+Date.now(),name,created:new Date().toISOString().slice(0,10),lock:""};
+  acctStore.accounts.push(a);localStorage.setItem("jxc-data-"+a.id,"{}");
+  acctStore.currentId=a.id;db={};localStorage.setItem("jxc-accounts-v150",JSON.stringify(acctStore));
+  cur="设置";sub="账套管理";if(!tabs.includes("账套管理"))tabs.push("账套管理");renderAcctSel();renderNav();render();alert("账套「"+name+"」已新建并切换，数据独立")}
+function lockAccount(id){let a=acctStore.accounts.find(x=>x.id==id);if(!a)return;
+  if(a.lock){let p=prompt("输入原密码（留空取消）");if(p==null||hashPw(p)!=a.lock)return alert("原密码不正确");
+    let n=prompt("输入新密码（留空=解除密码锁）");if(n==null)return;a.lock=n?hashPw(n):"";save();renderAcctSel();render();alert(n?"密码锁已更新":"密码锁已解除")}
+  else{let n=prompt("为账套「"+a.name+"」设置密码锁密码");if(!n)return;let n2=prompt("再次输入密码确认");if(n!=n2)return alert("两次密码不一致");a.lock=hashPw(n);save();renderAcctSel();render();alert("密码锁已设置，切换/删除此账套需输密码")}}
+function delAccount(id){let a=acctStore.accounts.find(x=>x.id==id);if(!a)return;
+  if(acctStore.accounts.length<=1)return alert("只剩一个账套，不能删除");
+  if(a.lock){let p=prompt("账套已设密码锁，输入密码后删除");if(p==null||hashPw(p)!=a.lock)return alert("密码不正确，未删除")}
+  if(!confirm("删除账套「"+a.name+"」？该账套全部单据资料一并删除，不可恢复"))return;
+  localStorage.removeItem("jxc-data-"+id);acctStore.accounts=acctStore.accounts.filter(x=>x.id!=id);
+  if(acctStore.currentId==id){acctStore.currentId=acctStore.accounts[0].id;db=JSON.parse(localStorage.getItem("jxc-data-"+acctStore.currentId)||"{}")}
+  localStorage.setItem("jxc-accounts-v150",JSON.stringify(acctStore));renderAcctSel();renderNav();render();alert("账套已删除，当前账套："+curAcct().name)}
 function rows(k){return db[k]||(db[k]=[])}
 function money(n){return Number(n||0).toFixed(2)}
 function renderNav(){document.getElementById("nav").innerHTML=Object.keys(MENUS).map(k=>`<div class="navitem ${subMenu==k?'open':''}"><button class="${cur==k?'on':''}" data-menu="${k}">${k}</button>${MENUS[k].length?`<div class="sub cols" style="grid-template-columns:repeat(${Math.min(GROUPS[k].length,4)},150px)">${GROUPS[k].map(g=>`<div><h4>${g[0]}</h4>${g[1].map(x=>`<button class="${sub==x?'on':''}" data-menu="${k}" data-sub="${x}">${x}</button>`).join("")}</div>`).join("")}</div>`:""}</div>`).join("");
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();let k=b.dataset.menu,x=b.dataset.sub;if(x){go(k,x)}else if(MENUS[k].length){subMenu=subMenu==k?"":k;renderNav()}else go(k,"")}));
-document.getElementById("tabs").innerHTML=tabs.map(t=>`<span class="tab ${t==(sub||cur)?'on':''}" onclick="openTab('${t}')">${t}</span>`).join("")}
+renderAcctSel();document.getElementById("tabs").innerHTML=tabs.map(t=>`<span class="tab ${t==(sub||cur)?'on':''}" onclick="openTab('${t}')">${t}</span>`).join("")}
 function showSub(k){subMenu=MENUS[k].length?k:"";renderNav()}
 function go(k,s){cur=k;sub=s;subMenu="";let t=s||k;if(!tabs.includes(t))tabs.push(t);renderNav();render();window.scrollTo(0,0)}
 function openTab(t){for(let k in MENUS)if(k==t||MENUS[k].includes(t)){cur=k;sub=k==t?"":t;break}renderNav();render()}
 function contact(e){if(e.detail>=3)go("设置","开发者文档");else{navigator.clipboard&&navigator.clipboard.writeText("710013903");alert("作者QQ 710013903 已复制，三击打开开发者文档")}}
 function render(){let v=document.getElementById("view");
+if(sub=="账套管理"){v.innerHTML=`<div class="card"><div style="display:flex;gap:18px;align-items:center;margin-bottom:16px"><button class="newacct" onclick="newAccount()">新建账套</button><span>当前账套数量 <b style="color:#1a9be0">${acctStore.accounts.length}</b> 个</span></div>
+<div class="acctgrid">${acctStore.accounts.map(a=>`<div class="acctcard">${a.id==acctStore.currentId?'<div class="ribbon">使用中</div>':''}<h3>${a.name}${a.lock?' 🔒':''}</h3><p>服务类型：进销存</p><p>启用时间：${a.created}</p>
+<div class="ops">${a.id!=acctStore.currentId?`<button onclick="switchAccount('${a.id}')">切换账套</button>`:''}<button onclick="lockAccount('${a.id}')">密码锁</button><button onclick="delAccount('${a.id}')">删除账套</button></div></div>`).join("")}</div>
+<p style="color:#888">每个账套数据独立隔离，切换账套后单据、资料、库存、资金互不影响。</p></div>`;return}
 if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].reduce((a,r)=>a+ +r.amt,0),buy=[...rows("采购入库"),...rows("采购入库单")].reduce((a,r)=>a+ +r.amt,0);
 v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${(rows("商品").length+rows("商品资料").length)}</b></div><div class="metric">客户数量<br><b>${(rows("客户").length+rows("客户资料").length)}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','库存查询')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
 if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除，数据保存在本机。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 修复子菜单按钮点击无反应，悬停/点击浮层真实跳转。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.5.0 账套管理（新建/切换/密码锁/删除，数据隔离）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};save();render()}">清空数据</button></div></div>`;return}
 if(sub=="库存查询"||sub=="库存报表"||sub=="商品库存余额表"){let stock={};[...rows("商品期初库存"),...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
@@ -144,15 +193,15 @@ v.innerHTML=`<div class="card"><h2>${sub}</h2><div class="btns"><button onclick=
 let k=sub,list=rows(k);
 v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
 function logOp(s){rows("_log").unshift({date:new Date().toLocaleString(),name:s});save()}
-function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));a.download="进销存备份.json";a.click();logOp("导出备份")}
+function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));a.download="进销存备份-"+curAcct().name+".json";a.click();logOp("导出备份")}
 function restore(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{db=JSON.parse(t);save();logOp("导入恢复");render();alert("恢复成功")})}
 function restoreRow(i){let r=rows("_trash").splice(i,1)[0];rows(r.from).push(r);save();render()}
 function addRow(k){if(db.closed)return alert("已结账，请先反结账");let name=document.getElementById("f_name").value.trim();if(!name)return alert("请填名称");rows(k).push({date:new Date().toLocaleDateString(),name,partner:document.getElementById("f_partner").value,qty:+document.getElementById("f_qty").value||0,amt:+document.getElementById("f_amt").value||0});save();render()}
 function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.4.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v1.4.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v1.5.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v1.5.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
 document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();let b=document.querySelector(".btns button");b&&b.click()}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
 </script></body></html>
