@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>晓寒进销存平台 v3.0.0 HTML版</title>
+<title>晓寒进销存平台 v3.1.0 HTML版</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#eef2f8}
 #app{display:flex;min-height:100vh}nav{width:128px;background:linear-gradient(180deg,#0a2e63,#123f7d);color:#fff;flex-shrink:0;padding:10px 0;position:relative}
 nav h1{font-size:15px;text-align:center;margin:8px 4px 16px;line-height:1.4}
@@ -151,9 +151,24 @@ body.fold-closed .metrics{grid-template-columns:repeat(2,1fr)}
 @media(max-width:820px){.codelayout{grid-template-columns:1fr}.codeside{display:flex;flex-wrap:wrap}.codeside h4{width:100%}.codeside button{width:auto;flex:1 1 33%;text-align:center;padding:12px 6px}.codetabs button{padding:10px 14px;flex:1}.codehelp{margin-left:0;width:100%}}
 </style>
 <style id="bank300">.bankswitch{position:relative;display:inline-block;width:44px;height:24px;vertical-align:middle;cursor:pointer}.bankswitch input{display:none}.bankswitch span{position:absolute;inset:0;background:#ccc;border-radius:24px;transition:.2s}.bankswitch span:before{content:"";position:absolute;width:20px;height:20px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.bankswitch input:checked+span{background:#1677ff}.bankswitch input:checked+span:before{transform:translateX(20px)}#bankDefault{padding:7px 10px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px;background:#fff}@media(max-width:820px){#bankDefault{min-height:44px}.bankswitch{width:52px;height:30px}.bankswitch span:before{width:26px;height:26px}.bankswitch input:checked+span:before{transform:translateX(22px)}}</style>
+<style id="unit310">
+/* v3.1.0 计量单位1:1复刻柠檬云 */
+.unittable{min-width:560px;width:100%}
+.unittable .ucode{color:#1677ff}
+.unitform label{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:10px;text-align:right}
+.unitform label input{margin-top:0!important;text-align:left}
+.unitform .req{color:#e5484d}
+.unitform .hint{grid-column:2;text-align:left;color:#999;font-size:12px;margin-top:-4px}
+.unitbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.unitbtns button{padding:9px 22px;background:#fff;border:1px solid #d9d9d9;border-radius:4px;font-size:14px;cursor:pointer;color:#333;min-height:40px}
+.unitbtns button:hover{border-color:#1677ff;color:#1677ff}
+.unitbtns button.pri{background:#1677ff;border-color:#1677ff;color:#fff}
+.unitbtns button.pri:hover{background:#4096ff;color:#fff}
+@media(max-width:820px){.unitform label{grid-template-columns:118px 1fr}.unitbtns button{min-height:44px;flex:1}.unittable{min-width:520px}}
+</style>
 </head>
 <body><div id="app"><nav><h1>晓寒<br>进销存平台</h1><div id="nav"></div><button onclick="contact(event)">联系作者</button></nav>
-<main><div class="top"><b>晓寒进销存平台 v3.0.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
+<main><div class="top"><b>晓寒进销存平台 v3.1.0 单机版</b><select class="acctsel" id="acctSel" onchange="switchAccount(this.value)"></select><button class="linkbtn" onclick="go('设置','账套管理')">账套管理</button><div class="tabs" id="tabs"></div></div><div id="view"></div></main></div>
 <script>
 const GROUPS={
 "采购":[["采购单据",["采购订单","采购入库单","采购退货单"]],["采购列表",["采购订单列表","采购入库单列表","采购退货单列表"]],["采购报表",["采购订单跟踪表","采购明细表","采购汇总表","采购付款一览表"]]],
@@ -552,7 +567,7 @@ const ROLE_GROUPS=[
 ["销售",[["销售订单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额","关闭","启用","锁定","解锁","变更","开具发票","手工关联"]],["销售出库单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额","查看成本","开具发票"]],["销售退货单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额","查看成本"]],["销售订单跟踪表",["查看","导出","打印"]],["销售明细表",["查看","导出","打印"]],["销售汇总表",["查看","导出","打印"]],["销售收款一览表",["查看","导出","打印"]],["销售利润表",["查看","导出","打印"]],["销售排行表",["查看","导出","打印"]],["电商订单列表",["查看","编辑","删除","导出","打印"]],["电商售后单列表",["查看","编辑","删除","导出","打印"]]]],
 ["库存",[["调拨单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额"]],["盘点单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额"]],["其他入库单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额"]],["其他出库单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额"]],["BOM表",["查看","编辑","删除","导入","导出","打印"]],["组装单",["查看","编辑","删除","审核","反审核","导出","打印"]],["拆卸单",["查看","编辑","删除","审核","反审核","导出","打印"]],["商品库存余额表",["查看","导出","打印","查看金额"]],["商品收发明细表",["查看","导出","打印"]],["商品收发汇总表",["查看","导出","打印"]],["成本调整单",["查看","编辑","删除","审核","反审核"]],["重算成本",["查看","编辑"]]]],
 ["资金",[["收款单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额"]],["付款单",["查看","编辑","删除","审核","反审核","导入","导出","打印","查看金额"]],["核销单",["查看","编辑","删除","审核","反审核","导出","打印"]],["其他收入单",["查看","编辑","删除","审核","反审核","导出","打印"]],["其他支出单",["查看","编辑","删除","审核","反审核","导出","打印"]],["转账单",["查看","编辑","删除","审核","反审核","导出","打印"]],["往来单位欠款表",["查看","导出","打印"]],["客户对账单",["查看","导出","打印"]],["供应商对账单",["查看","导出","打印"]],["应收账款明细表",["查看","导出","打印"]],["应付账款明细表",["查看","导出","打印"]],["现金银行报表",["查看","导出","打印"]],["利润表",["查看","导出","打印"]]]],
-["资料",[["商品",["查看","编辑","删除","导入","导出","打印"]],["仓库",["查看","编辑","删除","导入","导出"]],["客户",["查看","编辑","删除","导入","导出"]],["供应商",["查看","编辑","删除","导入","导出"]],["职员",["查看","编辑","删除","导入","导出"]],["账户管理",["查看","编辑","删除","导入","导出"]],["辅助资料",["查看","编辑","删除","导入","导出"]],["计量单位",["查看","编辑","删除"]],["辅助属性",["查看","编辑","删除"]],["客户商品资料",["查看","编辑","删除","导入","导出"]],["商品价格资料",["查看","编辑","删除","导入","导出"]],["价格查询",["查看"]],["商品期初库存",["查看","编辑","导入","导出"]]]],
+["资料",[["商品",["查看","编辑","删除","导入","导出","打印"]],["仓库",["查看","编辑","删除","导入","导出"]],["客户",["查看","编辑","删除","导入","导出"]],["供应商",["查看","编辑","删除","导入","导出"]],["职员",["查看","编辑","删除","导入","导出"]],["账户管理",["查看","编辑","删除","导入","导出"]],["辅助资料",["查看","编辑","删除","导入","导出"]],["计量单位",["查看","编辑","删除","导入","导出"]],["辅助属性",["查看","编辑","删除"]],["客户商品资料",["查看","编辑","删除","导入","导出"]],["商品价格资料",["查看","编辑","删除","导入","导出"]],["价格查询",["查看"]],["商品期初库存",["查看","编辑","导入","导出"]]]],
 ["设置",[["账套管理",["查看","编辑","删除"]],["系统参数",["查看","编辑"]],["权限设置",["查看","编辑","删除"]],["打印模板",["查看","编辑","删除"]],["编码规则设置",["查看","编辑","删除"]],["操作日志",["查看","导出"]],["备份与恢复",["查看","编辑","导出"]],["结账/反结账",["查看","编辑"]],["回收站",["查看","删除"]],["重新初始化",["查看","删除"]]]]
 ];
 let roleCur="采购员",roleDraft=null,roleOpen={};
@@ -602,7 +617,7 @@ function roleDelete(){if(ROLE_DEF.includes(roleCur))return alert("系统预置�
  if(!confirm("删除角色「"+roleCur+"」？"))return;db.roleNames=db.roleNames.filter(r=>r!=roleCur);delete db.rolePermDetail[roleCur];
  roleCur=db.roleNames[0];roleLoadDraft();save();permClose();render()}
 
-/* ===== v3.0.0 编码规则设置超详细1:1：一级页签/左侧子集/新增规则/批量删除校验/刷新/帮助/表格/使用中/默认只读/基础资料/编辑删除/表单预览下拉 ===== */
+/* ===== v3.1.0 编码规则设置超详细1:1：一级页签/左侧子集/新增规则/批量删除校验/刷新/帮助/表格/使用中/默认只读/基础资料/编辑删除/表单预览下拉 ===== */
 const CODE_GROUPS={"采购":["采购订单","采购入库单","采购退货单"],"销售":["销售订单","销售出库单","销售退货单"],"库存":["调拨单","盘点单","其他入库单","其他出库单","组装单","拆卸单","成本调整单"],"资金":["收款单","付款单","核销单","其他收入单","其他支出单","转账单"],"基础资料":["商品","仓库","客户","供应商","职员","账户管理"]};
 const CODE_PREFIX={"采购订单":"CGDD","采购入库单":"CGRK","采购退货单":"CGTH","销售订单":"XSDD","销售出库单":"XSCK","销售退货单":"XSTH","调拨单":"DB","盘点单":"PD","其他入库单":"QTRK","其他出库单":"QTCK","组装单":"ZZ","拆卸单":"CX","成本调整单":"CBTZ","收款单":"SK","付款单":"FK","核销单":"HX","其他收入单":"QTSR","其他支出单":"QTZC","转账单":"ZZD","商品":"SP","仓库":"CK","客户":"KH","供应商":"GYS","职员":"ZY","账户管理":"ZH"};
 let codeGroup="采购",codeType="采购订单",codeSel=new Set(),codeEditId="";
@@ -786,7 +801,7 @@ function codeBatchDel(){codeNormalize();
  save();logOp("批量删除编码规则 "+n+"条");render();alert("已批量删除 "+n+" 条编码规则，进回收站可恢复")}
 
 
-/* ===== v3.0.0 账户管理1:1复刻柠檬云 ===== */
+/* ===== v3.1.0 账户管理1:1复刻柠檬云 ===== */
 let bankQ="",bankShowOff=true,bankPage=1,bankPageSize=300,bankSel=new Set(),bankEditId="",bankPageIds=[],bankColDraft=null;
 const BANK_COLS_DEF=[{key:"code",label:"账户编码"},{key:"name",label:"账户名称"},{key:"balance",label:"当前余额"},{key:"opening",label:"期初余额"},{key:"initDate",label:"初始余额日期"},{key:"remark",label:"备注"},{key:"status",label:"启用状态"},{key:"ops",label:"操作"}];
 function bankCols(){let c=db._bankCols;
@@ -1010,7 +1025,164 @@ function bankColSync(){if(!bankColDraft)return;
  db._bankCols=cols;bankColDraft=null;save();bankCloseModal();render();
  alert("列设置已同步到全部账套（"+acctStore.accounts.length+" 个）")}
 
-function render(){let v=document.getElementById("view");if(sub=="角色权限设置"){renderRolePerm(v);return}if(sub=="编码规则设置"){renderCodeRules(v);return}if(sub=="权限设置"){renderPerm(v);return}if(sub=="职员"){renderEmp(v);return}if(sub=="账户管理"){renderBank(v);return}if(sub=="本机数据管理"){renderLocal(v);return}
+
+/* ===== v3.1.0 计量单位1:1复刻柠檬云：单/多页签/新增/导入/批量删除/刷新/搜索/编码名称编辑删除/新增弹窗SDW取消保存并新增保存/分页300 ===== */
+let unitTab="single",unitQ="",unitPage=1,unitPageSize=300,unitSel=new Set(),unitEditId="",unitPageIds=[];
+function unitPrefix(t){return t=="multi"?"DDW":"SDW"}
+function unitNextCode(t){let codes=new Set(rows("计量单位").map(r=>r.code).filter(Boolean));let n=1;
+ while(codes.has(unitPrefix(t)+String(n).padStart(3,"0")))n++;
+ return unitPrefix(t)+String(n).padStart(3,"0")}
+function unitNormalize(){let list=rows("计量单位");
+ list.forEach((r,i)=>{if(!r.id)r.id="unit"+Date.now()+"_"+i+"_"+Math.floor(Math.random()*1e6);
+  if(!r.type)r.type=(r.baseUnit||r.auxUnit)?"multi":"single";
+  if(!r.name)r.name=r.unit||r["计量单位名称"]||"";
+  if(r.type=="multi"){if(r.baseUnit==null)r.baseUnit="";if(r.auxUnit==null)r.auxUnit="";if(!( +r.rate>0))r.rate=1}});
+ list.forEach(r=>{if(!r.code)r.code=unitNextCode(r.type)});
+ return list}
+function unitFiltered(){let q=unitQ.trim().toLowerCase();
+ return unitNormalize().filter(r=>r.type==unitTab&&(!q||[r.code,r.name,r.baseUnit,r.auxUnit].join(" ").toLowerCase().includes(q)))}
+function renderUnit(v){let list=unitFiltered();let multi=unitTab=="multi";
+ let pages=Math.max(1,Math.ceil(list.length/unitPageSize));if(unitPage>pages)unitPage=pages;if(unitPage<1)unitPage=1;
+ let pageRows=list.slice((unitPage-1)*unitPageSize,unitPage*unitPageSize);unitPageIds=pageRows.map(r=>r.id);
+ let allChecked=pageRows.length&&pageRows.every(r=>unitSel.has(r.id));
+ let from=list.length?(unitPage-1)*unitPageSize+1:0,to=(unitPage-1)*unitPageSize+pageRows.length;
+ let cols=multi?6:4;
+ v.innerHTML=`<div class="card">
+ <div class="codetabs">
+  <button class="${!multi?"on":""}" onclick="unitTabGo('single')">单计量单位</button>
+  <button class="${multi?"on":""}" onclick="unitTabGo('multi')">多计量单位 👑</button>
+ </div>
+ <div class="empbar">
+  <button class="ebtn pri" onclick="unitAdd()">新增</button>
+  <span class="empdrop"><button class="ebtn" onclick="unitMenu(event)">导入 ▾</button>
+   <span class="empmenu" id="unitMenuImport">
+    <button onclick="document.getElementById('unitImportFile').click()">导入计量单位（CSV/JSON）</button>
+    <button onclick="unitTemplate()">下载导入模板</button>
+    <button onclick="unitExport()">导出计量单位CSV</button>
+   </span></span>
+  <input type="file" id="unitImportFile" accept=".csv,.json,text/csv,application/json" hidden onchange="unitImport(this)">
+  <button class="ebtn" onclick="unitBatchDelete()">批量删除</button>
+  <button class="emprefresh" title="刷新" onclick="render()">↻</button>
+  <span class="empsearch"><input id="unitSearch" placeholder="请输入单位编码/名称搜索" value="${escEmp(unitQ)}" oninput="unitSearch(this)"><span>🔍</span></span>
+ </div>
+ <table class="emptable unittable"><tr><th style="width:44px"><input type="checkbox" ${allChecked?"checked":""} onchange="unitCheckAll(this)"></th><th>编码</th><th>名称</th>${multi?"<th>基本单位</th><th>辅助单位</th><th>换算关系</th>":""}<th>操作</th></tr>
+ ${pageRows.map(r=>`<tr><td><input type="checkbox" ${unitSel.has(r.id)?"checked":""} onchange="unitCheck('${r.id}',this)"></td><td class="ucode">${escEmp(r.code)}</td><td>${escEmp(r.name)}</td>${multi?`<td>${escEmp(r.baseUnit)}</td><td>${escEmp(r.auxUnit)}</td><td>1${escEmp(r.auxUnit)} = ${+r.rate||1}${escEmp(r.baseUnit)}</td>`:""}<td><span class="empops"><button onclick="unitEdit('${r.id}')">编辑</button><button class="del" onclick="unitDelete('${r.id}')">删除</button></span></td></tr>`).join("")||`<tr><td class="empempty" colspan="${cols}">暂无数据</td></tr>`}
+ </table>
+ <div class="empfoot"><span>显示${from}-${to},共${list.length}条记录${unitSel.size?`，已选${unitSel.size}条`:""}</span>
+  <span class="right">
+   <select onchange="unitSetPageSize(this.value)">${[10,20,50,100,300].map(n=>`<option value="${n}" ${n==unitPageSize?"selected":""}>${n}</option>`).join("")}</select>
+   <button class="pgbtn" ${unitPage<=1?"disabled":""} onclick="unitGoPage(1)">|◀</button>
+   <button class="pgbtn" ${unitPage<=1?"disabled":""} onclick="unitGoPage(${unitPage-1})">◀</button>
+   <span>第 <input class="pginput" value="${unitPage}" onchange="unitJump(this)"> 页 共${pages}页</span>
+   <button class="pgbtn" ${unitPage>=pages?"disabled":""} onclick="unitGoPage(${unitPage+1})">▶</button>
+   <button class="pgbtn" ${unitPage>=pages?"disabled":""} onclick="unitGoPage(${pages})">▶|</button>
+  </span></div>
+ <div id="unitModalWrap"></div></div>`}
+function unitTabGo(t){unitTab=t;unitPage=1;unitSel.clear();render()}
+function unitMenu(e){if(e)e.stopPropagation();let m=document.getElementById("unitMenuImport");
+ if(m)m.style.display=m.style.display=="block"?"none":"block"}
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest(".empdrop")){let m=document.getElementById("unitMenuImport");if(m)m.style.display="none"}});
+function unitSearch(el){unitQ=el.value;unitPage=1;let pos=el.selectionStart;render();
+ let n=document.getElementById("unitSearch");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+function unitSetPageSize(n){unitPageSize=+n||300;unitPage=1;render()}
+function unitGoPage(p){unitPage=p;render()}
+function unitJump(inp){unitPage=parseInt(inp.value)||1;render()}
+function unitCheck(id,cb){if(cb.checked)unitSel.add(id);else unitSel.delete(id);render()}
+function unitCheckAll(cb){unitPageIds.forEach(id=>cb.checked?unitSel.add(id):unitSel.delete(id));render()}
+function unitForm(r){unitEditId=r?r.id:"";let w=document.getElementById("unitModalWrap");if(!w)return;
+ let multi=(r?r.type:unitTab)=="multi";
+ w.innerHTML=`<div class="empmodal" onclick="if(event.target==this)unitCloseModal()"><div class="box">
+ <h3>${r?(multi?"编辑多计量单位":"编辑计量单位"):(multi?"新增多计量单位":"新增计量单位")} <span style="float:right;cursor:pointer;color:#999" onclick="unitCloseModal()">×</span></h3>
+ <div class="unitform">
+ <label><span><span class="req">*</span>计量单位编码:</span><input id="unit_f_code" value="${escEmp(r?r.code:unitNextCode(multi?"multi":"single"))}"></label>
+ <label><span><span class="req">*</span>计量单位名称:</span><input id="unit_f_name" value="${escEmp(r?r.name:"")}" placeholder="请输入"></label>
+ ${multi?`<label><span><span class="req">*</span>基本单位:</span><input id="unit_f_base" value="${escEmp(r?r.baseUnit:"")}" placeholder="请输入，如 个"></label>
+ <label><span><span class="req">*</span>辅助单位:</span><input id="unit_f_aux" value="${escEmp(r?r.auxUnit:"")}" placeholder="请输入，如 箱"></label>
+ <label><span><span class="req">*</span>换算率:</span><input id="unit_f_rate" type="number" min="0" step="any" value="${r?+r.rate||1:""}" placeholder="请输入，如 12"></label>
+ <div class="hint">换算关系：1辅助单位 = 换算率 × 基本单位（如 1箱 = 12个）</div>`:""}
+ </div>
+ <div class="unitbtns"><button onclick="unitCloseModal()">取消</button>${r?"":`<button onclick="unitSaveForm(true)">保存并新增</button>`}<button class="pri" onclick="unitSaveForm(false)">保存</button></div>
+ </div></div>`;
+ let n=document.getElementById("unit_f_name");if(n)n.focus()}
+function unitAdd(){unitForm(null)}
+function unitEdit(id){let r=unitNormalize().find(x=>x.id==id);if(r)unitForm(r)}
+function unitCloseModal(){let w=document.getElementById("unitModalWrap");if(w)w.innerHTML=""}
+function unitSaveForm(again){if(db.closed)return alert("已结账，请先反结账");
+ let code=document.getElementById("unit_f_code").value.trim();
+ let name=document.getElementById("unit_f_name").value.trim();
+ if(!code)return alert("请填计量单位编码");
+ if(!name)return alert("请填计量单位名称");
+ let list=unitNormalize();
+ if(list.some(r=>r.code==code&&r.id!=unitEditId))return alert("计量单位编码已存在："+code);
+ let type=unitEditId?(list.find(r=>r.id==unitEditId)||{}).type||unitTab:unitTab;
+ let extra={};
+ if(type=="multi"){let base=document.getElementById("unit_f_base").value.trim();
+  let aux=document.getElementById("unit_f_aux").value.trim();
+  let rate=parseFloat(document.getElementById("unit_f_rate").value);
+  if(!base)return alert("请填基本单位");
+  if(!aux)return alert("请填辅助单位");
+  if(base==aux)return alert("基本单位和辅助单位不能相同");
+  if(!(rate>0))return alert("换算率必须大于0");
+  extra={baseUnit:base,auxUnit:aux,rate}}
+ if(unitEditId){let rec=list.find(r=>r.id==unitEditId);if(!rec)return;
+  Object.assign(rec,{code,name},extra);logOp("编辑计量单位 "+name)}
+ else{list.push(Object.assign({id:"unit"+Date.now()+"_"+Math.floor(Math.random()*1e6),code,name,type},extra));
+  logOp("新增计量单位 "+name)}
+ save();
+ if(again&&!unitEditId){render();unitAdd()}
+ else{unitCloseModal();render()}}
+function unitSelected(){return unitNormalize().filter(r=>unitSel.has(r.id))}
+function unitDelete(id){let list=unitNormalize();let i=list.findIndex(r=>r.id==id);if(i<0)return;
+ if(!confirm("删除计量单位「"+list[i].name+"」到回收站？"))return;
+ let r=list.splice(i,1)[0];r.from="计量单位";rows("_trash").push(r);unitSel.delete(id);
+ save();logOp("删除计量单位 "+r.name);render()}
+function unitBatchDelete(){let sel=unitSelected();if(!sel.length)return alert("请选择一条数据！");
+ if(!confirm("批量删除所选 "+sel.length+" 个计量单位到回收站？"))return;
+ let ids=new Set(sel.map(r=>r.id));
+ sel.forEach(r=>{r.from="计量单位";rows("_trash").push(r)});
+ db["计量单位"]=unitNormalize().filter(r=>!ids.has(r.id));unitSel.clear();
+ save();logOp("批量删除计量单位 "+sel.length+"个");render()}
+function unitImportText(t){let items=[];t=String(t||"").replace(/^\ufeff/,"").trim();
+ if(!t)return{added:0,skipped:0};
+ if(t.startsWith("[")||t.startsWith("{")){let o=JSON.parse(t);
+  items=Array.isArray(o)?o:(o["计量单位"]||o.units||[]);
+  items=items.map(r=>({code:r.code||r["计量单位编码"]||r["编码"]||"",name:r.name||r["计量单位名称"]||r["名称"]||"",
+   baseUnit:r.baseUnit||r["基本单位"]||"",auxUnit:r.auxUnit||r["辅助单位"]||"",rate:r.rate||r["换算率"]||""}))}
+ else{let lines=t.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return{added:0,skipped:0};
+  let head=empCsvSplit(lines[0]);
+  let hasHead=head.some(h=>/编码|名称|基本|辅助|换算|code|name/i.test(h));
+  let idx={code:0,name:1,baseUnit:2,auxUnit:3,rate:4};
+  if(hasHead)head.forEach((h,i)=>{if(/编码|code/i.test(h))idx.code=i;
+   else if(/基本/.test(h))idx.baseUnit=i;else if(/辅助/.test(h))idx.auxUnit=i;
+   else if(/换算|rate/i.test(h))idx.rate=i;else if(/名称|name/i.test(h))idx.name=i});
+  items=lines.slice(hasHead?1:0).map(l=>{let c=empCsvSplit(l);
+   return{code:c[idx.code]||"",name:c[idx.name]||"",baseUnit:c[idx.baseUnit]||"",auxUnit:c[idx.auxUnit]||"",rate:c[idx.rate]||""}})}
+ let list=unitNormalize(),added=0,skipped=0;
+ items.forEach(it=>{let name=String(it.name||"").trim();if(!name){skipped++;return}
+  let code=String(it.code||"").trim();
+  if(code&&list.some(r=>r.code==code)){skipped++;return}
+  let rec={id:"unit"+Date.now()+"_"+added+"_"+Math.floor(Math.random()*1e6),
+   code:code||unitNextCode(unitTab),name,type:unitTab};
+  if(unitTab=="multi"){let base=String(it.baseUnit||"").trim(),aux=String(it.auxUnit||"").trim(),rate=parseFloat(it.rate);
+   if(!base||!aux||base==aux||!(rate>0)){skipped++;return}
+   rec.baseUnit=base;rec.auxUnit=aux;rec.rate=rate}
+  list.push(rec);added++});
+ return{added,skipped}}
+function unitImport(inp){let f=inp.files[0];if(!f)return;
+ f.text().then(t=>{let r;try{r=unitImportText(t)}catch(e){alert("导入失败："+e.message);return}
+  save();logOp("导入计量单位 "+r.added+"个");unitPage=1;render();
+  alert("导入完成：新增 "+r.added+" 个计量单位"+(r.skipped?"，跳过 "+r.skipped+" 条（名称为空、编码重复或多单位换算不完整）":""))})
+ .catch(e=>alert("导入失败："+e.message));inp.value=""}
+function unitTemplate(){if(unitTab=="multi")
+  empDownloadCsv("计量单位编码,计量单位名称,基本单位,辅助单位,换算率\nDDW001,数量组,个,箱,12\n","计量单位导入模板-多计量单位.csv");
+ else empDownloadCsv("计量单位编码,计量单位名称\nSDW001,个\nSDW002,箱\n","计量单位导入模板.csv")}
+function unitExport(){let list=unitFiltered();
+ let csv=unitTab=="multi"
+  ?"计量单位编码,计量单位名称,基本单位,辅助单位,换算率\n"+list.map(r=>[r.code,r.name,r.baseUnit,r.auxUnit,+r.rate||1].join(",")).join("\n")
+  :"计量单位编码,计量单位名称\n"+list.map(r=>[r.code,r.name].join(",")).join("\n");
+ empDownloadCsv(csv+"\n","计量单位.csv")}
+
+function render(){let v=document.getElementById("view");if(sub=="角色权限设置"){renderRolePerm(v);return}if(sub=="编码规则设置"){renderCodeRules(v);return}if(sub=="权限设置"){renderPerm(v);return}if(sub=="职员"){renderEmp(v);return}if(sub=="账户管理"){renderBank(v);return}if(sub=="计量单位"){renderUnit(v);return}if(sub=="本机数据管理"){renderLocal(v);return}
 if(sub=="缓存设置"){renderCache(v);return}
 if(sub=="账套管理"){v.innerHTML=`<div class="card"><div style="display:flex;gap:18px;align-items:center;margin-bottom:16px"><button class="newacct" onclick="newAccount()">新建账套</button><span>当前账套数量 <b style="color:#1a9be0">${acctStore.accounts.length}</b> 个</span></div>
 <div class="acctgrid">${acctStore.accounts.map(a=>`<div class="acctcard">${a.id==acctStore.currentId?'<div class="ribbon">使用中</div>':''}<h3>${a.name}${a.lock?' 🔒':''}</h3><p>服务类型：进销存</p><p>启用时间：${a.created}</p>
@@ -1020,8 +1192,8 @@ if(cur=="首页"){let sale=[...rows("销售出库单"),...rows("销售出库")].
 v.innerHTML=`<div class="metrics"><div class="metric">采购金额<br><b>¥${money(buy)}</b></div><div class="metric">销售金额<br><b>¥${money(sale)}</b></div><div class="metric">商品种类<br><b>${(rows("商品").length+rows("商品资料").length)}</b></div><div class="metric">客户数量<br><b>${(rows("客户").length+rows("客户资料").length)}</b></div></div><div class="card"><h2>快捷入口</h2><div class="btns"><button onclick="go('采购','采购入库单')">采购入库</button><button onclick="go('销售','销售出库单')">销售出库</button><button onclick="go('库存','商品库存余额表')">库存查询</button><button onclick="go('资金','收款单')">收款单</button></div></div>`;return}
 if(sub=="使用教程"){v.innerHTML=`<div class="card"><h2>使用教程（文档版）</h2><pre style="white-space:pre-wrap;line-height:1.8">${TUTORIAL}</pre><div class="btns"><button onclick="exportTutorial()">导出TXT</button><button class="alt" onclick="window.print()">打印教程</button></div></div>`;return}
 if(sub=="快捷键"){v.innerHTML=`<div class="card"><h2>快捷键表</h2><table><tr><th>按键</th><th>功能</th></tr>${[["F2","新增单据"],["F3","查询刷新"],["Ctrl+S","保存"],["Alt+1~6","切换采购/销售/库存/资金/资料/设置"],["Esc","关闭子菜单"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;return}
-if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v3.0.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
-if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.3.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留；v2.5.0 设置→缓存设置、缓存一键备份到各大云盘、打开弹窗提醒缓存设置、已设置跳过；v2.8.0 职员列表1:1复刻柠檬云（新增/导入/启用/批量删除/显示离职/搜索/编码名称手机号备注状态操作/分页300）+列设置弹窗（别名/显示开关/前移后移/同步到全部账套/恢复默认/确定）；权限设置页1:1复刻（新增用户/移交/角色/数据授权/授权/查看帮助/序号姓名手机号类型备注编辑删除）；v2.8.0 角色权限设置1:1（选择角色采购员/采购主管/销售员/销售主管/仓管员/新增角色，采购销售库存资金资料设置分组，查看/编辑/删除/审核/反审核/导入/导出/打印/查看金额/关闭等勾选保存）；编码规则设置（新增/批量删除，采购/销售/库存/资金/基础资料分组，单据类型/规则名称/编码/流水/创建时间/查看）；v3.0.0 编码规则超详细1:1（一级页签/左侧单据类型子集/新增规则/批量删除校验/刷新/点此查看帮助手册/表格规则名称编码规则流水号位数创建时间操作/使用中角标每类型一条/默认规则只读/基础资料组/自定义编辑删除/表单下拉+实时预览+校验）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
+if(sub=="帮助"){v.innerHTML=`<div class="card"><h2>帮助</h2><p>左侧菜单进入采购、销售、库存、资金、资料；单据可新增、编辑、删除。v3.1.0 HTML单机版：双击文件直接打开，不用连接服务器、不用登录、断网可用；全部数据保存在本机浏览器（localStorage），换电脑/换浏览器前请到 设置→备份与恢复 导出备份再导入。库存=采购入库-销售出库自动计算。</p></div>`;return}
+if(sub=="开发者文档"){v.innerHTML=`<div class="card"><h2>开发者文档</h2><p>开发进度：v1.0.0 二端HTML+PC；v1.4.0 采购三列补齐；v1.6.0 账套管理；v2.1.0 手机适配+安卓鸿蒙苹果源码；v2.3.0 PC服务器版另有版本；v2.4.0 HTML单机版：本地数据（localStorage 自动迁移旧单机账套）、免连接免登录、断网可用、全部账套备份导出/导入、本机数据管理、手机与二折叠/三折叠适配保留；v2.5.0 设置→缓存设置、缓存一键备份到各大云盘、打开弹窗提醒缓存设置、已设置跳过；v2.8.0 职员列表1:1复刻柠檬云（新增/导入/启用/批量删除/显示离职/搜索/编码名称手机号备注状态操作/分页300）+列设置弹窗（别名/显示开关/前移后移/同步到全部账套/恢复默认/确定）；权限设置页1:1复刻（新增用户/移交/角色/数据授权/授权/查看帮助/序号姓名手机号类型备注编辑删除）；v2.8.0 角色权限设置1:1（选择角色采购员/采购主管/销售员/销售主管/仓管员/新增角色，采购销售库存资金资料设置分组，查看/编辑/删除/审核/反审核/导入/导出/打印/查看金额/关闭等勾选保存）；编码规则设置（新增/批量删除，采购/销售/库存/资金/基础资料分组，单据类型/规则名称/编码/流水/创建时间/查看）；v3.0.0 编码规则超详细1:1（一级页签/左侧单据类型子集/新增规则/批量删除校验/刷新/点此查看帮助手册/表格规则名称编码规则流水号位数创建时间操作/使用中角标每类型一条/默认规则只读/基础资料组/自定义编辑删除/表单下拉+实时预览+校验）；v3.1.0 计量单位1:1复刻柠檬云（单计量单位/多计量单位👑页签、新增/导入▾/批量删除/刷新/搜索、编码/名称/操作编辑删除、新增弹窗编码SDW自动生成+取消/保存并新增/保存、分页300、多计量单位基本/辅助单位换算）。</p><div class="btns"><button onclick="exportDoc()">导出文档</button><button class="alt" onclick="shareDoc()">一键分享</button></div></div>`;return}
 if(sub=="系统设置"){v.innerHTML=`<div class="card"><h2>系统设置</h2><div class="form"><input id="co" placeholder="公司名称" value="${db.company||''}"></div><div class="btns"><button onclick="db.company=document.getElementById('co').value;save();alert('已保存')">保存设置</button><button class="alt" onclick="if(confirm('清空全部数据？')){db={};workspace.dbs[curAcct().id]=db;save();render()}">清空数据</button></div></div>`;return}
 if(sub=="库存查询"||sub=="库存报表"||sub=="商品库存余额表"){let stock={};[...rows("商品期初库存"),...rows("采购入库"),...rows("采购入库单")].forEach(r=>stock[r.name]=(stock[r.name]||0)+ +r.qty);[...rows("销售出库单"),...rows("销售出库")].forEach(r=>stock[r.name]=(stock[r.name]||0)- +r.qty);
 v.innerHTML=`<div class="card"><h2>${sub}</h2><table><tr><th>商品</th><th>库存数量</th></tr>${Object.entries(stock).map(([n,q])=>`<tr><td>${n}</td><td>${q}</td></tr>`).join("")||'<tr><td colspan="2">暂无库存，先做采购入库</td></tr>'}</table></div>`;return}
@@ -1119,8 +1291,8 @@ let k=sub,list=rows(k);
 v.innerHTML=`<div class="card"><h2>${k}</h2><div class="form"><input id="f_name" placeholder="名称/商品"><input id="f_partner" placeholder="客户/供应商"><input id="f_qty" type="number" placeholder="数量" value="1"><input id="f_amt" type="number" placeholder="金额" value="0"></div><div class="btns"><button onclick="addRow('${k}')">新增保存 (F2)</button><button class="alt" onclick="render()">查询刷新 (F3)</button><button class="alt" onclick="exportCsv('${k}')">导出CSV</button><button class="alt" onclick="go('首页','')">返回首页</button></div><table><tr><th>日期</th><th>名称</th><th>往来单位</th><th>数量</th><th>金额</th><th>操作</th></tr>${list.map((r,i)=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.partner||''}</td><td>${r.qty}</td><td>${money(r.amt)}</td><td><button onclick="editRow('${k}',${i})">编辑</button> <button onclick="delRow('${k}',${i})">删除</button></td></tr>`).join("")}</table><p>合计金额：¥${money(list.reduce((a,r)=>a+ +r.amt,0))}</p></div>`}
 function logOp(s){rows("_log").unshift({date:new Date().toLocaleString(),name:s});save()}
 function downloadJson(obj,name){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v3.0.0.json");logOp("导出当前账套备份")}
-function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"3.0.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v3.0.0.json");logOp("导出全部账套备份")}
+function backup(){workspace.dbs[curAcct().id]=db;downloadJson(db,"晓寒进销存单机备份-当前账套-"+curAcct().name+"-v3.1.0.json");logOp("导出当前账套备份")}
+function backupAll(){workspace.dbs[curAcct().id]=db;save();downloadJson({app:"晓寒进销存平台",version:"3.0.0",kind:"standalone-all",exportedAt:new Date().toISOString(),workspace},"晓寒进销存单机备份-全部账套-v3.1.0.json");logOp("导出全部账套备份")}
 function restore(inp){let f=inp.files[0];if(!f)return;f.text().then(t=>{let o;try{o=JSON.parse(t)}catch(e){alert("导入失败：不是有效的备份JSON文件");return}
   let w=o&&o.workspace?o.workspace:o;
   if(validWorkspace(w)){if(!confirm("检测到全部账套备份（"+w.acctStore.accounts.length+" 个账套），导入将覆盖本机全部数据，确定吗？"))return;
@@ -1134,8 +1306,8 @@ function addRow(k){if(db.closed)return alert("已结账，请先反结账");let 
 function delRow(k,i){if(confirm("删除到回收站？")){let r=rows(k).splice(i,1)[0];r.from=k;rows("_trash").push(r);save();logOp("删除 "+k);render()}}
 function editRow(k,i){let r=rows(k)[i],n=prompt("名称",r.name);if(n==null)return;r.name=n;let a=prompt("金额",r.amt);if(a!=null)r.amt=+a||0;save();render()}
 function exportCsv(k){let csv="日期,名称,往来单位,数量,金额\n"+rows(k).map(r=>[r.date,r.name,r.partner,r.qty,r.amt].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=k+".csv";a.click()}
-const TUTORIAL=`晓寒进销存平台 v3.0.0 HTML单机版 使用教程
-一、打开就用：双击「晓寒进销存-v3.0.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
+const TUTORIAL=`晓寒进销存平台 v3.1.0 HTML单机版 使用教程
+一、打开就用：双击「晓寒进销存-v3.1.0-HTML单机版.html」用浏览器打开即可，不用连接服务器、不用登录、没有网络也能用。多人同时用请用 PC服务器版，单机版适合一个人一台电脑记账。
 二、数据存哪：全部数据自动保存在本机浏览器（localStorage），每次保存顶栏显示「已存本机+时间」。注意：数据跟浏览器走，换电脑/换浏览器/清理浏览器缓存前，必须先导出备份。
 三、备份恢复：设置→备份与恢复→导出全部账套备份（JSON文件存U盘/网盘）；新电脑打开单机版后在同一页导入恢复。设置→本机数据管理可看占用大小、立即保存、清空本机数据。
 缓存设置与云盘备份：打开单机版时弹窗提醒缓存设置（手机端为底部横幅，不强制弹窗），点「已设置，跳过」后不再每次提醒；设置→缓存设置可设默认云盘、备份提醒天数、开关提醒，并一键备份到百度网盘/阿里云盘/夸克网盘/腾讯微云/115网盘/迅雷网盘/Google云盘/OneDrive——点击后自动下载缓存备份文件并打开对应网盘网页，把刚下载的文件上传到网盘即可（网页不能替你登录网盘直接上传）；恢复时从网盘下载备份文件，再到设置→备份与恢复导入。
@@ -1149,12 +1321,13 @@ const TUTORIAL=`晓寒进销存平台 v3.0.0 HTML单机版 使用教程
 十一、编码规则设置：设置→编码规则设置。顶部一级页签采购/销售/库存/资金/基础资料，左侧子集选单据类型，右侧表格规则名称/编码规则/流水号位数/创建时间/操作；左上角蓝色角标为使用中（每类型仅一条，点设为使用中切换）；默认规则只读只能查看，自定义规则可编辑/删除；新增规则表单分组/单据类型/日期格式/分隔符/流水号位数下拉选择，填前缀/起始流水号实时预览编码，名称重名/前缀格式/起始超位会校验拦截；批量删除先勾选（默认/使用中不能删），删除进回收站；右上点此查看帮助手册，↻刷新。
 十二、设置：账套管理/系统参数/权限设置（新增用户/移交/角色/数据授权/授权/查看帮助，表格序号/姓名/手机号/类型/备注/编辑/删除；单机版记录分工不拦截操作，强制权限用PC服务器版）/打印模板/编码规则/日志/备份恢复/结账反结账/回收站/本机数据管理/缓存设置/使用教程。结账后不能新增单据，反结账恢复。
 十一、手机与折叠屏：手机单栏、二折叠展开双栏、三折叠展开宽屏，展开/折叠自动适配，内容不丢失；底部上滑/扫码/下滑。扫码摄像头在本地文件打开时可能被浏览器限制，可手动粘贴编码。
-十二、常见问题：数据不见了先确认是不是换了浏览器/清了缓存，有备份就导入恢复；保存失败多半是浏览器存储满，先导出备份再清理；不要同时开两个窗口改同一账套。`;
+十二、常见问题：数据不见了先确认是不是换了浏览器/清了缓存，有备份就导入恢复；保存失败多半是浏览器存储满，先导出备份再清理；不要同时开两个窗口改同一账套。
+计量单位（资料→计量单位）：顶部单计量单位/多计量单位👑页签切换；工具栏新增/导入▾（导入计量单位CSV/JSON、下载导入模板、导出计量单位CSV）/批量删除（先勾选，未勾选提示请选择一条数据，删除进回收站可恢复）/↻刷新；右上角搜索框按单位编码/名称搜索。单计量单位表格列：勾选框、编码（SDW001起）、名称、操作（编辑/删除）；多计量单位另有基本单位、辅助单位、换算关系（1辅助单位=换算率×基本单位，如1箱=12个），编码DDW001起。新增弹窗：计量单位编码自动生成（可改，不可重复）、计量单位名称必填，按钮取消/保存并新增（存完继续新增下一个，编码自动递增）/保存；编辑弹窗改编码名称（多单位改基本/辅助/换算率，基本与辅助不能相同、换算率须大于0）。底部分页默认每页300条，可改10/20/50/100/300并跳页，左下显示起止条数与已选数。旧版计量单位数据自动补SDW编码，不丢数据。导入不支持.xlsx，需先另存CSV。`;
 function exportTutorial(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([TUTORIAL],{type:"text/plain"}));a.download="晓寒进销存-使用教程.txt";a.click()}
 function foldState(){let r=innerWidth/Math.max(innerHeight,1);document.body.classList.toggle("fold-open",innerWidth>820&&r>0.65);document.body.classList.toggle("fold-closed",innerWidth<=820)}addEventListener("resize",foldState);addEventListener("orientationchange",foldState);foldState();
-function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v3.0.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
-function shareDoc(){let t="晓寒进销存平台 v3.0.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
-document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();if(sub=="职员"){empAdd()}else{let b=document.querySelector(".btns button");b&&b.click()}}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
+function exportDoc(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["晓寒进销存平台 v3.1.0 开发者文档"],{type:"text/plain"}));a.download="开发者文档.txt";a.click()}
+function shareDoc(){let t="晓寒进销存平台 v3.1.0";if(navigator.share)navigator.share({title:t,text:t});else{navigator.clipboard.writeText(t);alert("分享文案已复制")}}
+document.addEventListener("keydown",e=>{if(e.key=="F2"){e.preventDefault();if(sub=="计量单位"){unitAdd()}else if(sub=="职员"){empAdd()}else{let b=document.querySelector(".btns button");b&&b.click()}}if(e.key=="F3"){e.preventDefault();render()}if(e.key=="Escape"){subMenu="";renderNav()}if(e.altKey&&e.key>="1"&&e.key<="6"){let ks=Object.keys(MENUS).slice(1);go(ks[+e.key-1],MENUS[ks[+e.key-1]][0])}});
 renderNav();render();
 
 let tplDoc="采购订单";
@@ -1274,7 +1447,7 @@ function cacheShouldRemind(now){let s=cacheLoad();now=now||Date.now();
  if(!base)return true;
  return now-base>=s.freqDays*86400000}
 function cacheFileName(){let d=new Date(),p=n=>String(n).padStart(2,"0");
- return "晓寒进销存缓存备份-全部账套-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-v3.0.0.json"}
+ return "晓寒进销存缓存备份-全部账套-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-v3.1.0.json"}
 function cacheBackupObj(){workspace.dbs[curAcct().id]=db;save();
  return{app:"晓寒进销存平台",version:"3.0.0",kind:"standalone-all",cacheBackup:true,exportedAt:new Date().toISOString(),workspace}}
 function cloudBackup(name){let c=CLOUDS250.find(x=>x[0]==name)||CLOUDS250[0];
@@ -1440,11 +1613,11 @@ function settingsExtra280(){if(cur!="设置")return"";
  return extra?`<div class="card" style="padding:12px"><div class="btns" style="margin:0">${extra}</div></div>`:""}
 function restoreAll280(){let n=rows("_trash").length;if(!n)return alert("回收站为空");if(!confirm("恢复回收站全部 "+n+" 条？"))return;
  while(rows("_trash").length)restoreRow(0);alert("已全部恢复")}
-function enhance280(){let v=document.getElementById("view");if(!v||cur=="首页"||sub=="系统参数"||sub=="编码规则设置"||sub=="账户管理")return;
+function enhance280(){let v=document.getElementById("view");if(!v||cur=="首页"||sub=="系统参数"||sub=="编码规则设置"||sub=="账户管理"||sub=="计量单位")return;
  if(v.dataset.enh280==cur+sub)return;v.dataset.enh280=cur+sub;
  v.insertAdjacentHTML("afterbegin",subsetNav280()+pageTools280()+settingsExtra280());
  applyCols280();
- if(sub=="使用教程")v.insertAdjacentHTML("beforeend",`<div class="card"><h2>v3.0.0 新增说明</h2><p>编码规则设置超详细1:1：顶部一级页签采购/销售/库存/资金/基础资料，左侧单据类型子集，右侧表格规则名称/编码规则/流水号位数/创建时间/操作，使用中蓝色角标每类型一条，默认规则只读，自定义规则编辑/删除，新增规则表单下拉选择+实时预览+校验，批量删除校验，刷新与帮助手册。</p></div><div class="card"><h2>v2.8.0 新增说明</h2><p>首页：快捷工具12个、常用报表8个、今日/本月销售采购、毛利、应收应付、库存金额、近7天趋势、销售TOP5、待办预警。采购/销售/库存/资金/资料/设置每页顶部有子集导航（分组等分按钮）、刷新/⚙列设置（别名/显示开关/前移后移/同步全部账套/恢复默认）/导出CSV/打印/本页筛选。系统参数分基础功能/公司信息/成本设置/单据设置/打印设置五页签，保存存本账套。设置各页补齐导出/清空/全部恢复/结账前备份等按钮。</p></div>`)}
+ if(sub=="使用教程")v.insertAdjacentHTML("beforeend",`<div class="card"><h2>v3.1.0 新增说明</h2><p>计量单位1:1复刻柠檬云：资料→计量单位，顶部单计量单位/多计量单位👑页签，工具栏新增/导入▾/批量删除/↻刷新，右上角按单位编码/名称搜索；表格编码/名称/操作（编辑/删除），多计量单位另有基本单位/辅助单位/换算关系；新增弹窗计量单位编码自动生成SDW001起、名称必填，取消/保存并新增/保存；分页默认每页300条。</p></div><div class="card"><h2>v3.0.0 新增说明</h2><p>编码规则设置超详细1:1：顶部一级页签采购/销售/库存/资金/基础资料，左侧单据类型子集，右侧表格规则名称/编码规则/流水号位数/创建时间/操作，使用中蓝色角标每类型一条，默认规则只读，自定义规则编辑/删除，新增规则表单下拉选择+实时预览+校验，批量删除校验，刷新与帮助手册。</p></div><div class="card"><h2>v2.8.0 新增说明</h2><p>首页：快捷工具12个、常用报表8个、今日/本月销售采购、毛利、应收应付、库存金额、近7天趋势、销售TOP5、待办预警。采购/销售/库存/资金/资料/设置每页顶部有子集导航（分组等分按钮）、刷新/⚙列设置（别名/显示开关/前移后移/同步全部账套/恢复默认）/导出CSV/打印/本页筛选。系统参数分基础功能/公司信息/成本设置/单据设置/打印设置五页签，保存存本账套。设置各页补齐导出/清空/全部恢复/结账前备份等按钮。</p></div>`)}
 const _render280=render;
 render=function(){let v=document.getElementById("view");
  if(cur=="首页"){renderHome280(v);return}
